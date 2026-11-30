@@ -34,7 +34,8 @@ const RATES_DEF = { intenseDaily: 678.77, highDaily: 368.67, iuUnit: 7.07, igUni
 const $k  = n => n.toLocaleString("en-US", { style:"currency", currency:"USD", maximumFractionDigits:0 });
 const $d  = n => `$${n.toFixed(2)}`;
 const pct = n => `${(n * 100).toFixed(1)}%`;
-const mc  = p => p > 0.62 ? "#00e5aa" : p > 0.52 ? "#22c55e" : p > 0.42 ? "#f59e0b" : p > 0.30 ? "#fb923c" : "#f87171";
+// Margin color — same four bands as getApprovalStatus / the sidebar Margin Guide.
+const mc  = p => p >= APPROVAL_THRESHOLDS.approved ? RATING_BANDS.approved.color : p >= APPROVAL_THRESHOLDS.marginal ? RATING_BANDS.needs_review.color : p >= APPROVAL_THRESHOLDS.concerning ? RATING_BANDS.concerning.color : RATING_BANDS.rejected.color;
 const nmc = p => p > 0.45 ? "#00e5aa" : p > 0.35 ? "#22c55e" : p > 0.25 ? "#f59e0b" : p > 0.12 ? "#fb923c" : "#f87171";
 
 /* ══════════════════════════════════════════════════════════
