@@ -1573,7 +1573,8 @@ function Sidebar({ entityType, setEntityType, ownerRate, setOwnerRate, mgmtFeePc
 
       <div>
         <SL>Margin Guide</SL>
-        {[["Excellent >62%","#00e5aa"],["Strong 52–62%","#22c55e"],["Good 42–52%","#f59e0b"],["Tight 30–42%","#fb923c"],["At Risk <30%","#f87171"]].map(([l,c])=>(
+        <div style={{ fontSize:9, color:"#5a4020", fontFamily:"'DM Mono',monospace", marginBottom:6 }}>Labor % of revenue · gross margin</div>
+        {[["approved","Efficient <47% · GM ≥45%"],["needs_review","Watch 47–58% · GM 34–45%"],["concerning","Cost-Heavy 58–62% · GM 30–34%"],["rejected","Unsustainable ≥62% · GM <30%"]].map(([k,l])=>[l,RATING_BANDS[k].color]).map(([l,c])=>(
           <div key={l} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
             <div style={{ width:9, height:9, borderRadius:3, background:c, flexShrink:0, boxShadow:`0 0 6px ${c}50` }}/>
             <span style={{ fontSize:10, color:"#5a4020", fontFamily:"'DM Mono',monospace" }}>{l}</span>
@@ -2045,7 +2046,7 @@ const FAQ_DATA = [
         a:"Management fees (default 5%) represent what a management company or corporate entity charges for administrative oversight, compliance management, and operational support — common in multi-site provider organizations. Billing fees (default 1%) cover EVV compliance, claims submission, denial management, and Medicaid billing administration. These are often contracted out to specialized firms." },
       { minTier:4, maxTier:7,
         q:"Why are values shown as percentages instead of dollar amounts?",
-        a:"Your access level is configured to show financial performance as margins and ratios rather than raw dollar figures. This gives you the information you need to assess performance relative to revenue without exposing company-level financials. The Margin Guide in the sidebar (Excellent >62%, Strong 52–62%, Good 42–52%, Tight 30–42%, At Risk <30%) translates those percentages into actionable color-coded health states." },
+        a:"Your access level is configured to show financial performance as margins and ratios rather than raw dollar figures. This gives you the information you need to assess performance relative to revenue without exposing company-level financials. The Margin Guide in the sidebar (Efficient, Watch, Cost-Heavy, Unsustainable — based on labor as a % of revenue, with matching gross margin ranges) translates those percentages into actionable color-coded health states." },
     ]
   },
   {
@@ -2060,7 +2061,7 @@ const FAQ_DATA = [
       { q:"How does the Budget Builder work?",
         a:"The Budget Builder shows the operational budget for each category based on your participant count. Each row is assigned to the role responsible for that budget line — your access level determines which rows you see and in what form. Rows at your tier are shown in dollar amounts. Rows below your tier are shown as a percentage of net revenue. Rows above your tier are hidden entirely." },
       { q:"What does the Margin Guide mean?",
-        a:"The Margin Guide on the left side of the screen translates gross margin percentages into operational health states: Excellent (>62%), Strong (52–62%), Good (42–52%), Tight (30–42%), and At Risk (<30%). Excellent means the home is running efficiently with strong grouping and optimal client mix. At Risk means labor costs are consuming most of the revenue — typically caused by insufficient group hours, low occupancy, or inefficient staffing patterns." },
+        a:"The Margin Guide on the left side of the screen uses the same four ratings as every home: Efficient (labor under 47% of revenue, margin 45%+), Watch (labor 47–58%), Cost-Heavy (labor 58–62%), and Unsustainable (labor 62%+, margin under 30%). Efficient means the home is running efficiently with strong grouping and optimal client mix. Unsustainable means labor costs are consuming most of the revenue — typically caused by insufficient group hours, low occupancy, or inefficient staffing patterns." },
     ]
   },
 ];
