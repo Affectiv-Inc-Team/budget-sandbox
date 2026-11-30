@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { supabase, resendSetupLink, fetchEmailDeliveryStatus } from "../supabase.js";
 import ResetPasswordControl from "../components/ResetPasswordControl.jsx";
 import DeliveryStatus from "../components/DeliveryStatus.jsx";
 import { ROLE_TIERS, ROLE_LABELS } from "../lib/access.js";
 import InviteEmailHistory from "../components/InviteEmailHistory.jsx";
+import { memberAccountState, effectiveInviteStatus } from "../lib/memberAccountStatus.js";
 
 const wrap    = { minHeight: "100vh", background: "#0b1220", color: "#e2e8f0", fontFamily: "system-ui, sans-serif", padding: 24 };
 const card    = { background: "#111a2e", border: "1px solid #1f2a44", borderRadius: 10, padding: 20, marginBottom: 20 };
@@ -16,6 +17,17 @@ const table   = { width: "100%", borderCollapse: "collapse", fontSize: 13 };
 const th      = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #1f2a44", color: "#94a3b8", fontWeight: 600 };
 const td      = { padding: "8px 10px", borderBottom: "1px solid #1f2a44", verticalAlign: "middle" };
 const label   = { fontSize: 11, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 };
+
+const ACCOUNT_LABELS = {
+  active: "● Signed up",
+  confirmed: "Email confirmed — not signed in",
+  invited: "○ Invited — not signed up",
+  not_signed_up: "○ Not signed up",
+  unavailable: "Status unavailable",
+};
+function statusDate(value) {
+  return value ? new Date(value).toLocaleString() : "—";
+}
 
 const ACCESS_ROLES = ["admin", "editor", "read_only"];
 const ACCESS_ROLE_HELP = {
@@ -106,6 +118,8 @@ export default function AdminPanel({ onExit }) {
   const [loading, setLoading]       = useState(true);
   const [err, setErr]               = useState(null);
   const [notice, setNotice]         = useState(null);
+  const [updatedAt, setUpdatedAt] = useState(null);
+  const reloadInFlight = useRef(false);
 
   // Quick-add (combined) form
   const [qaEmail, setQaEmail]   = useState("");
@@ -116,9 +130,12 @@ export default function AdminPanel({ onExit }) {
   // Company create
   const [coName, setCoName] = useState("");
 
-  const reload = useCallback(async () => {
-    setLoading(true);
+  const reload = useCallback(async (background = false) => {
+    if (reloadInFlight.current) return;
+    reloadInFlight.current = true;
+    if (!background) setLoading(true);
     setErr(null);
+    try {
     const [c, l, lc, p, inv] = await Promise.all([
       supabase.from("companies").select("id, name, archived, created_at, config->serviceLines").order("created_at"),
       supabase.from("licensees").select("id, name, created_at").order("created_at"),
@@ -127,7 +144,7 @@ export default function AdminPanel({ onExit }) {
       supabase.rpc("admin_list_invites"),
     ]);
     const e = c.error || l.error || lc.error || p.error || inv.error;
-    if (e) setErr(e.message);
+    if (e) throw e;
     setCompanies(c.data ?? []);
     setLicensees(l.data ?? []);
     setAssigns(lc.data ?? []);
@@ -137,10 +154,15 @@ export default function AdminPanel({ onExit }) {
     const cos = c.data ?? [];
     const results = await Promise.all(cos.map(co =>
       supabase.rpc("get_company_member_status", { p_company_id: co.id })
-        .then(r => [co.id, r.data ?? []])
+        .then(r => [co.id, r.data ?? [], r.error])
     ));
     const byCo = {};
-    for (const [coId, rows] of results) {
+    const statusErrors = [];
+    for (const [coId, rows, error] of results) {
+      if (error) {
+        statusErrors.push(`${cos.find(co => co.id === coId)?.name ?? coId}: ${error.message}`);
+        continue;
+      }
       const m = {};
       rows.forEach(r => { if (r.email) m[r.email.toLowerCase()] = r; });
       byCo[coId] = m;
@@ -148,10 +170,30 @@ export default function AdminPanel({ onExit }) {
     setOrgRolesByCo(byCo);
     setInvites(inv.data ?? []);
     setDeliveryByEmail(await fetchEmailDeliveryStatus());
-    setLoading(false);
+    if (statusErrors.length) setErr(`Account status could not be refreshed. ${statusErrors.join("; ")}`);
+    else setUpdatedAt(new Date());
+    } catch (error) {
+      setErr(`Admin data could not be refreshed: ${error.message ?? "Please try again."}`);
+    } finally {
+      reloadInFlight.current = false;
+      setLoading(false);
+    }
   }, []);
 
-  useEffect(() => { reload(); }, [reload]);
+  useEffect(() => {
+    reload();
+    const refreshVisible = () => {
+      if (document.visibilityState === "visible") reload(true);
+    };
+    const timer = setInterval(refreshVisible, 30000);
+    window.addEventListener("focus", refreshVisible);
+    document.addEventListener("visibilitychange", refreshVisible);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refreshVisible);
+      document.removeEventListener("visibilitychange", refreshVisible);
+    };
+  }, [reload]);
 
   const licByEmail = useMemo(
     () => Object.fromEntries(licensees.map(l => [l.name.toLowerCase(), l])),
@@ -348,7 +390,13 @@ export default function AdminPanel({ onExit }) {
             Intrinsic-level access. Create companies and grant users access across the platform.
           </div>
         </div>
-        <button style={btnGhost} onClick={onExit}>← Back to tool</button>
+        <div>
+          <button style={btnGhost} disabled={loading} onClick={() => reload()}>
+            {loading ? "Refreshing…" : "↻ Refresh status"}
+          </button>{" "}
+          <button style={btnGhost} onClick={onExit}>← Back to tool</button>
+          {updatedAt && <div style={{ ...label, marginTop: 8 }}>Updated {updatedAt.toLocaleString()}</div>}
+        </div>
       </div>
 
       {err && <div style={{ ...card, background: "#3b1220", borderColor: "#7f1d1d", color: "#fca5a5" }}>{err}</div>}
@@ -509,6 +557,8 @@ export default function AdminPanel({ onExit }) {
                   <thead><tr>
                     <th style={th}>Email</th>
                     <th style={th}>Account</th>
+                    <th style={th}>Email confirmed</th>
+                    <th style={th}>Last sign-in</th>
                     <th style={th}>Access</th>
                     <th style={th}>Org role</th>
                     <th style={th}>Last email</th>
@@ -519,9 +569,10 @@ export default function AdminPanel({ onExit }) {
                       const lic = licensees.find(l => l.id === a.licensee_id);
                       const email = lic?.name ?? a.licensee_id;
                       const prof = profileByEmail[email.toLowerCase()];
-                      const status = orgMap[email.toLowerCase()] ?? {};
-                      const orgRole = status.org_role ?? status.pending_org_role ?? "";
-                      const isPending = !prof || (!status.org_role && status.pending_org_role);
+                      const status = orgMap[email.toLowerCase()];
+                      const accountState = memberAccountState(status);
+                      const orgRole = status?.org_role ?? status?.pending_org_role ?? "";
+                      const isPending = !status?.org_role && status?.pending_org_role;
                       return (
                         <tr key={a.licensee_id + a.company_id}>
                           <td style={td}>
@@ -531,12 +582,10 @@ export default function AdminPanel({ onExit }) {
                             )}
                           </td>
                           <td style={td}>
-                            {prof ? (
-                              <span style={{ color: "#4ade80", fontSize: 12 }}>● Active</span>
-                            ) : (
-                              <span style={{ color: "#fbbf24", fontSize: 12 }}>○ Not signed up</span>
-                            )}
+                            <span style={label}>{ACCOUNT_LABELS[accountState]}</span>
                           </td>
+                          <td style={td}>{statusDate(status?.confirmed_at)}</td>
+                          <td style={td}>{status?.last_sign_in_at ? statusDate(status.last_sign_in_at) : status ? "Never" : "Unavailable"}</td>
                           <td style={td}>
                             <select style={{ ...input, marginRight: 0 }}
                               value={a.role} onChange={e => changeAccess(a.licensee_id, a.company_id, e.target.value)}>
@@ -648,11 +697,12 @@ export default function AdminPanel({ onExit }) {
           </thead>
           <tbody>
             {invites.map(i => {
-              const revocable = ["pending", "sent", "failed"].includes(i.effective_status);
+              const inviteStatus = effectiveInviteStatus(i, orgRolesByCo[i.company_id]?.[i.email?.toLowerCase()]);
+              const revocable = ["pending", "sent", "failed"].includes(inviteStatus);
               const statusColor =
-                i.effective_status === "accepted" ? "#4ade80"
-                : i.effective_status === "revoked" ? "#94a3b8"
-                : i.effective_status === "failed" ? "#fca5a5"
+                inviteStatus === "accepted" ? "#4ade80"
+                : inviteStatus === "revoked" ? "#94a3b8"
+                : inviteStatus === "failed" ? "#fca5a5"
                 : "#fbbf24";
               return (
                 <tr key={i.id}>
@@ -675,7 +725,7 @@ export default function AdminPanel({ onExit }) {
                   </td>
 
                   <td style={td}>{i.invited_by_email}</td>
-                  <td style={{ ...td, color: statusColor }}>{i.effective_status}</td>
+                  <td style={{ ...td, color: statusColor }}>{inviteStatus}</td>
                   <td style={td}>
                     <DeliveryStatus
                       record={deliveryByEmail[i.email?.toLowerCase()]}

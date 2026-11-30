@@ -16,6 +16,21 @@ function, template, migration, or DB helper in the email path.
 
 ## 1. Sender identity
 
+### Admin account activity (2026-11-30)
+
+The Admin roster uses `get_company_member_status` to show email confirmation
+and last sign-in timestamps in the viewer's local time. A profile or auth account
+can be created when sending an invite; neither means the recipient signed up.
+The roster distinguishes invited/unconfirmed, confirmed but never signed in,
+and signed-up users with recorded sign-in activity. Invitation acceptance in the
+Admin display is based on recorded sign-in, not account creation; revoked invites
+remain revoked. Last sign-in is the auth service's recorded sign-in timestamp,
+not a last-page-visit or token-refresh timestamp.
+
+The Admin panel refreshes every 30 seconds while visible, when returning to the
+tab, and on demand with **Refresh status**. Failed account-status lookups show
+an error and unavailable status rather than incorrectly claiming no signup.
+
 | Setting | Value |
 |---|---|
 | Product name (`SITE_NAME`) | `budget-playpen` |
