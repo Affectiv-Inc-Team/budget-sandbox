@@ -82,12 +82,15 @@ const TSC_RATE_TABLE = [
 let _tscUid = 0;
 const tscUid = () => ++_tscUid;
 
-export function mkParticipant(name = "New Participant", unitsCoord = 16) {
+export const TSC_DEFAULT_COORD_UNITS = 18;   // G9002 units per month for every new participant
+export const TSC_DEFAULT_PLAN_DEV_UNITS = 48; // G9007 units per year for every new participant
+
+export function mkParticipant(name = "New Participant", unitsCoord = TSC_DEFAULT_COORD_UNITS) {
   return {
     id: `tscp_${tscUid()}`,
     name,
     unitsCoord,
-    unitsPlanDev: 0,
+    unitsPlanDev: TSC_DEFAULT_PLAN_DEV_UNITS,
     unitsCrisis: 0,
     isParapro: false,
   };
@@ -120,7 +123,7 @@ export function defaultTSCConfig() {
   return {
     coordinators: [],
     payrollBurdenPct: 22,
-    defaultUnitsPerParticipant: 16,
+    defaultUnitsPerParticipant: TSC_DEFAULT_COORD_UNITS,
     defaultHourlyWage: 22,
     defaultAdminHrsPerWeek: 5,
     adminStaff: [],
@@ -592,7 +595,7 @@ export function TSCRosterTab({ config, onUpdate, userRole }) {
     ...config,
     coordinators: config.coordinators.map(c =>
       c.id === coordId
-        ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${c.participants.length + 1}`, config.defaultUnitsPerParticipant)] }
+        ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${c.participants.length + 1}`, TSC_DEFAULT_COORD_UNITS)] }
         : c
     ),
   });
@@ -751,7 +754,7 @@ function TSCCoordinatorsTab({ config, onUpdate, userRole }) {
     ...config,
     coordinators: config.coordinators.map(c =>
       c.id === coordId
-        ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${c.participants.length + 1}`, config.defaultUnitsPerParticipant)] }
+        ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${c.participants.length + 1}`, TSC_DEFAULT_COORD_UNITS)] }
         : c
     ),
   });
@@ -837,7 +840,7 @@ export function bulkAddParticipants(config, names, target = "spread") {
     if (target === "spread" || !adds[target]) {
       id = coords.reduce((best, c) => counts[c.id] < counts[best] ? c.id : best, coords[0].id);
     }
-    adds[id].push(mkParticipant(name, config.defaultUnitsPerParticipant));
+    adds[id].push(mkParticipant(name, TSC_DEFAULT_COORD_UNITS));
     counts[id] += 1;
   });
   return { ...config, coordinators: coords.map(c => adds[c.id].length ? { ...c, participants: [...(c.participants ?? []), ...adds[c.id]] } : c) };
@@ -941,7 +944,7 @@ function TSCParticipantsTab({ config, onUpdate, userRole }) {
       ...config,
       coordinators: config.coordinators.map(c =>
         c.id === firstCoord.id
-          ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${allParticipants.length + 1}`, config.defaultUnitsPerParticipant)] }
+          ? { ...c, participants: [...c.participants, mkParticipant(`Participant ${allParticipants.length + 1}`, TSC_DEFAULT_COORD_UNITS)] }
           : c
       ),
     });

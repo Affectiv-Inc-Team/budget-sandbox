@@ -134,7 +134,7 @@ export const SERVICE_LINE_DEFS = {
     status: 'active',
     defaultConfig: () => ({
       coordinators: [],
-      defaultUnitsPerParticipantPerMonth: 16,
+      defaultUnitsPerParticipantPerMonth: 18,
       defaultParaproRatio: 0,
     }),
   },

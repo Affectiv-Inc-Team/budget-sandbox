@@ -541,3 +541,10 @@ describe("bulk add participants", () => {
     expect(out.coordinators[1].participants).toHaveLength(3);
   });
 });
+
+import { mkParticipant as mkP18 } from "../tsc.jsx";
+test("new participants get 18 coordination units/month and 48 plan development units/year", () => {
+  const p = mkP18("New");
+  expect(p.unitsCoord).toBe(18);
+  expect(p.unitsPlanDev).toBe(48);
+});

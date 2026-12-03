@@ -17,7 +17,7 @@ function withCoordinator() {
   return {
     ...defaultTSCConfig(),
     coordinators: [
-      { ...mkCoordinator("Alice", 22), id: "c1", participants: [mkParticipant("P1", 16)] },
+      { ...mkCoordinator("Alice", 22), id: "c1", participants: [{ ...mkParticipant("P1", 16), unitsPlanDev: 0 }] },
     ],
   };
 }

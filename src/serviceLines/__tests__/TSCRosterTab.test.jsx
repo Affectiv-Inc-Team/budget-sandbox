@@ -92,7 +92,7 @@ describe("TSCRosterTab", () => {
     const coord = {
       ...mkCoordinator("Alice", 22),
       id: "c1",
-      participants: [mkParticipant("P1", 16)],  // 16 G9002 units/mo
+      participants: [{ ...mkParticipant("P1", 16), unitsPlanDev: 0 }],  // 16 G9002 units/mo
     };
     // Default coord rate is $20.97 → 16 × $20.97 ≈ $336/mo. Override to $10 → $160/mo.
     render(
