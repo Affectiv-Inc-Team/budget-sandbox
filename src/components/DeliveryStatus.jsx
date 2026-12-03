@@ -4,12 +4,12 @@
  */
 const STATUS_STYLE = {
   sent:       { label: "Accepted by sender · inbox not confirmed", color: "var(--success-mid)", dot: "●" },
-  pending:    { label: "Queued",                     color: "#fbbf24", dot: "◐" },
-  dlq:        { label: "Failed",                     color: "#fca5a5", dot: "✕" },
-  failed:     { label: "Failed",                     color: "#fca5a5", dot: "✕" },
-  bounced:    { label: "Bounced",                    color: "#fca5a5", dot: "✕" },
-  complained: { label: "Marked as spam",             color: "#fca5a5", dot: "!" },
-  suppressed: { label: "Suppressed",                 color: "#fbbf24", dot: "⊘" },
+  pending:    { label: "Queued",                     color: "#b45309", dot: "◐" },
+  dlq:        { label: "Failed",                     color: "#b91c1c", dot: "✕" },
+  failed:     { label: "Failed",                     color: "#b91c1c", dot: "✕" },
+  bounced:    { label: "Bounced",                    color: "#b91c1c", dot: "✕" },
+  complained: { label: "Marked as spam",             color: "#b91c1c", dot: "!" },
+  suppressed: { label: "Suppressed",                 color: "#b45309", dot: "⊘" },
 };
 
 export default function DeliveryStatus({ record, fallbackSentAt = null }) {
@@ -22,7 +22,7 @@ export default function DeliveryStatus({ record, fallbackSentAt = null }) {
   }
 
   const status = record?.status ?? "sent";
-  const meta = STATUS_STYLE[status] ?? { label: status, color: "#94a3b8", dot: "●" };
+  const meta = STATUS_STYLE[status] ?? { label: status, color: "#64748b", dot: "●" };
   const when = record?.sentAt ?? fallbackSentAt;
   const stamp = when ? new Date(when) : null;
 
@@ -41,7 +41,7 @@ export default function DeliveryStatus({ record, fallbackSentAt = null }) {
         </span>
       )}
       {record?.errorMessage && (
-        <span style={{ display: "block", color: "#fca5a5", fontSize: 11 }}>
+        <span style={{ display: "block", color: "#b91c1c", fontSize: 11 }}>
           {record.errorMessage}
         </span>
       )}

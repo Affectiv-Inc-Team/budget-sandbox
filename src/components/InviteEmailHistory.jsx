@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchInviteEmailHistory } from "../supabase.js";
 
-const card  = { background: "#111a2e", border: "1px solid #1f2a44", borderRadius: 10, padding: 20, marginBottom: 20 };
-const h2    = { fontSize: 15, fontWeight: 700, margin: "0 0 12px", letterSpacing: 0.5, textTransform: "uppercase", color: "#94a3b8", display: "flex", alignItems: "center", gap: 8 };
+const card  = { background: "#111a2e", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, marginBottom: 20 };
+const h2    = { fontSize: 15, fontWeight: 700, margin: "0 0 12px", letterSpacing: 0.5, textTransform: "uppercase", color: "#64748b", display: "flex", alignItems: "center", gap: 8 };
 const table = { width: "100%", borderCollapse: "collapse", fontSize: 13 };
-const th    = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #1f2a44", color: "#94a3b8", fontWeight: 600 };
-const td    = { padding: "8px 10px", borderBottom: "1px solid #1f2a44", verticalAlign: "middle" };
-const input = { background: "#0b1220", border: "1px solid #334155", color: "#f1f5f9", padding: "6px 10px", borderRadius: 6, fontSize: 13 };
-const btnGhost = { background: "transparent", border: "1px solid #334155", color: "#e2e8f0", padding: "6px 12px", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" };
+const th    = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #e2e8f0", color: "#64748b", fontWeight: 600 };
+const td    = { padding: "8px 10px", borderBottom: "1px solid #e2e8f0", verticalAlign: "middle" };
+const input = { background: "#f8fafc", border: "1px solid #d5dbe3", color: "#0f172a", padding: "6px 10px", borderRadius: 6, fontSize: 13 };
+const btnGhost = { background: "transparent", border: "1px solid #d5dbe3", color: "#1e293b", padding: "6px 12px", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" };
 
-const STATUS_COLOR = { sent: "#4ade80", failed: "#fca5a5", skipped: "#fbbf24" };
+const STATUS_COLOR = { sent: "#15803d", failed: "#b91c1c", skipped: "#b45309" };
 
 const KIND_LABEL = { invite: "Initial invite", resend: "Resend" };
 
@@ -57,7 +57,7 @@ export default function InviteEmailHistory({ companyId = null, companyNames = {}
       <h2 style={h2}>
         Invite email history ({visible.length})
       </h2>
-      <div style={{ color: "#94a3b8", fontSize: 12, marginBottom: 10 }}>
+      <div style={{ color: "#64748b", fontSize: 12, marginBottom: 10 }}>
         Every invitation and resend attempt, newest first — when it went out, whether it sent,
         and who triggered it.
       </div>
@@ -81,7 +81,7 @@ export default function InviteEmailHistory({ companyId = null, companyNames = {}
         </button>
       </div>
 
-      {error && <div style={{ color: "#fca5a5", fontSize: 13, marginBottom: 8 }}>{error}</div>}
+      {error && <div style={{ color: "#b91c1c", fontSize: 13, marginBottom: 8 }}>{error}</div>}
 
       <div style={{ overflowX: "auto" }}>
         <table style={table}>
@@ -98,26 +98,26 @@ export default function InviteEmailHistory({ companyId = null, companyNames = {}
           <tbody>
             {visible.map(r => (
               <tr key={r.id}>
-                <td style={{ ...td, whiteSpace: "nowrap", color: "#cbd5e1" }}>
+                <td style={{ ...td, whiteSpace: "nowrap", color: "#334155" }}>
                   {new Date(r.created_at).toLocaleString()}
                 </td>
                 <td style={td}>{r.email}</td>
                 {!companyId && (
-                  <td style={{ ...td, color: "#94a3b8" }}>
+                  <td style={{ ...td, color: "#64748b" }}>
                     {r.company_id ? (companyNames[r.company_id] ?? r.company_id) : "—"}
                   </td>
                 )}
-                <td style={{ ...td, color: "#94a3b8" }}>
+                <td style={{ ...td, color: "#64748b" }}>
                   {KIND_LABEL[r.kind] ?? r.kind}
                   {r.email_action ? ` · ${r.email_action}` : ""}
                 </td>
-                <td style={{ ...td, color: STATUS_COLOR[r.status] ?? "#94a3b8" }}>
+                <td style={{ ...td, color: STATUS_COLOR[r.status] ?? "#64748b" }}>
                   {r.status}
                   {r.error_message && (
                     <div style={{ color: "#64748b", fontSize: 11 }}>{r.error_message}</div>
                   )}
                 </td>
-                <td style={{ ...td, color: "#cbd5e1" }}>{r.triggered_by_email || "—"}</td>
+                <td style={{ ...td, color: "#334155" }}>{r.triggered_by_email || "—"}</td>
               </tr>
             ))}
             {!visible.length && !loading && (

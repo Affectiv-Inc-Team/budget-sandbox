@@ -6,17 +6,33 @@ import { ROLE_TIERS, ROLE_LABELS } from "../lib/access.js";
 import InviteEmailHistory from "../components/InviteEmailHistory.jsx";
 import { memberAccountState, effectiveInviteStatus } from "../lib/memberAccountStatus.js";
 
-const wrap    = { minHeight: "100vh", background: "#0b1220", color: "#e2e8f0", fontFamily: "system-ui, sans-serif", padding: 24 };
-const card    = { background: "#111a2e", border: "1px solid #1f2a44", borderRadius: 10, padding: 20, marginBottom: 20 };
-const h1      = { fontSize: 22, fontWeight: 700, margin: 0 };
-const h2      = { fontSize: 15, fontWeight: 700, margin: "0 0 12px", letterSpacing: 0.5, textTransform: "uppercase", color: "#94a3b8", display: "flex", alignItems: "center", gap: 8 };
-const input   = { background: "#0b1220", border: "1px solid #334155", color: "#f1f5f9", padding: "8px 10px", borderRadius: 6, fontSize: 13, marginRight: 8 };
-const btn     = { background: "#0E6B78", color: "#fff", border: "none", padding: "8px 14px", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" };
-const btnGhost= { ...btn, background: "transparent", border: "1px solid #334155", color: "#e2e8f0" };
-const table   = { width: "100%", borderCollapse: "collapse", fontSize: 13 };
-const th      = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #1f2a44", color: "#94a3b8", fontWeight: 600 };
-const td      = { padding: "8px 10px", borderBottom: "1px solid #1f2a44", verticalAlign: "middle" };
-const label   = { fontSize: 11, color: "#94a3b8", textTransform: "uppercase", letterSpacing: 0.5, marginBottom: 4, display: "flex", alignItems: "center", gap: 6 };
+const FONT    = "'Inter', system-ui, -apple-system, sans-serif";
+const wrap    = { minHeight: "100vh", background: "#f6f7f9", color: "#0f172a", fontFamily: FONT };
+const card    = { background: "#ffffff", border: "1px solid #e6e9ef", borderRadius: 14, padding: 24, marginBottom: 20, boxShadow: "0 1px 2px rgba(15,23,42,0.04), 0 4px 16px -8px rgba(15,23,42,0.08)" };
+const h1      = { fontSize: 24, fontWeight: 700, margin: 0, letterSpacing: -0.4 };
+const h2      = { fontSize: 16, fontWeight: 650, margin: "0 0 16px", color: "#0f172a", display: "flex", alignItems: "center", gap: 8, letterSpacing: -0.2 };
+const input   = { background: "#ffffff", border: "1px solid #d5dbe3", color: "#0f172a", padding: "9px 12px", borderRadius: 9, fontSize: 13, marginRight: 8, fontFamily: FONT, outlineColor: "#0E6B78" };
+const btn     = { background: "#0E6B78", color: "#fff", border: "1px solid #0E6B78", padding: "9px 16px", borderRadius: 9, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: FONT, boxShadow: "0 1px 2px rgba(14,107,120,0.25)" };
+const btnGhost= { ...btn, background: "#ffffff", border: "1px solid #d5dbe3", color: "#334155", boxShadow: "none" };
+const table   = { width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 13 };
+const th      = { textAlign: "left", padding: "10px 8px", borderBottom: "1px solid #e6e9ef", background: "#f8fafc", color: "#64748b", fontWeight: 600, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.4 };
+const td      = { padding: "10px 8px", borderBottom: "1px solid #eef1f5", verticalAlign: "middle" };
+const label   = { fontSize: 12, color: "#475569", fontWeight: 500, marginBottom: 6, display: "flex", alignItems: "center", gap: 6 };
+
+function StatCard({ label: l, value, hint, accent = "#0E6B78" }) {
+  return (
+    <div style={{ ...card, marginBottom: 0, padding: 18, flex: 1, minWidth: 160 }}>
+      <div style={{ fontSize: 12, color: "#64748b", fontWeight: 500 }}>{l}</div>
+      <div style={{ fontSize: 28, fontWeight: 700, color: accent, letterSpacing: -0.6, marginTop: 4 }}>{value}</div>
+      {hint && <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 2 }}>{hint}</div>}
+    </div>
+  );
+}
+
+const ADMIN_TABS = [
+  ["overview", "Overview"], ["companies", "Companies"], ["access", "Who has access"],
+  ["invites", "Invitations"], ["help", "Help"],
+];
 
 const ACCOUNT_LABELS = {
   active: "● Signed up",
@@ -65,16 +81,16 @@ function Info({ text, width = 280 }) {
       <span style={{
         display: "inline-flex", alignItems: "center", justifyContent: "center",
         width: 15, height: 15, borderRadius: "50%",
-        background: "#1f2a44", color: "#94a3b8",
+        background: "#e2e8f0", color: "#64748b",
         fontSize: 10, fontWeight: 700, fontFamily: "serif",
-        border: "1px solid #334155",
+        border: "1px solid #d5dbe3",
       }}>i</span>
       {open && (
         <span style={{
           position: "absolute", bottom: "calc(100% + 6px)", left: "50%",
           transform: "translateX(-50%)", zIndex: 100,
-          background: "#0b1220", border: "1px solid #334155", borderRadius: 6,
-          padding: "8px 10px", width, fontSize: 12, color: "#e2e8f0",
+          background: "#f8fafc", border: "1px solid #d5dbe3", borderRadius: 6,
+          padding: "8px 10px", width, fontSize: 12, color: "#1e293b",
           fontWeight: 400, textTransform: "none", letterSpacing: 0,
           boxShadow: "0 4px 12px rgba(0,0,0,0.4)", lineHeight: 1.5,
           textAlign: "left", pointerEvents: "none",
@@ -88,8 +104,8 @@ function Info({ text, width = 280 }) {
 function Step({ n, title, desc }) {
   return (
     <div style={{
-      flex: 1, minWidth: 200, background: "#0b1220",
-      border: "1px solid #1f2a44", borderRadius: 8, padding: 14,
+      flex: 1, minWidth: 200, background: "#f8fafc",
+      border: "1px solid #e2e8f0", borderRadius: 8, padding: 14,
     }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
         <span style={{
@@ -99,7 +115,7 @@ function Step({ n, title, desc }) {
         }}>{n}</span>
         <div style={{ fontWeight: 600, fontSize: 13 }}>{title}</div>
       </div>
-      <div style={{ color: "#94a3b8", fontSize: 12, lineHeight: 1.5 }}>{desc}</div>
+      <div style={{ color: "#64748b", fontSize: 12, lineHeight: 1.5 }}>{desc}</div>
     </div>
   );
 }
@@ -107,6 +123,7 @@ function Step({ n, title, desc }) {
 export default function AdminPanel({ onExit }) {
   const [companies, setCompanies]   = useState([]);
   const [emailLogKey, setEmailLogKey] = useState(0);
+  const [tab, setTab]               = useState("overview");
   const [licensees, setLicensees]   = useState([]);
   const [assigns, setAssigns]       = useState([]);
   const [profiles, setProfiles]     = useState([]);
@@ -383,28 +400,50 @@ export default function AdminPanel({ onExit }) {
 
   return (
     <div style={wrap}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-        <div>
-          <h1 style={h1}>Super Admin Panel</h1>
-          <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 4 }}>
-            Intrinsic-level access. Create companies and grant users access across the platform.
+      <header style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(255,255,255,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid #e6e9ef" }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "18px 32px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+            <div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: "#0E6B78", letterSpacing: 0.3 }}>Intrinsic · Super Admin</div>
+              <h1 style={h1}>Admin portal</h1>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              {updatedAt && <span style={{ fontSize: 12, color: "#94a3b8", marginRight: 4 }}>Updated {updatedAt.toLocaleTimeString()}</span>}
+              <button style={btnGhost} disabled={loading} onClick={() => reload()}>
+                {loading ? "Refreshing…" : "↻ Refresh"}
+              </button>
+              <button style={btnGhost} onClick={onExit}>← Back to tool</button>
+            </div>
           </div>
+          <nav role="tablist" style={{ display: "flex", gap: 4, marginTop: 14, overflowX: "auto" }}>
+            {ADMIN_TABS.map(([k, l]) => (
+              <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
+                style={{ background: "none", border: "none", borderBottom: `2px solid ${tab === k ? "#0E6B78" : "transparent"}`,
+                  color: tab === k ? "#0f172a" : "#64748b", fontWeight: tab === k ? 600 : 500, fontSize: 14,
+                  padding: "10px 14px", cursor: "pointer", fontFamily: FONT, whiteSpace: "nowrap" }}>
+                {l}
+                {k === "invites" && invites.length > 0 && (
+                  <span style={{ marginLeft: 6, fontSize: 11, background: "#e6f3f4", color: "#0E6B78", borderRadius: 999, padding: "1px 7px", fontWeight: 600 }}>{invites.length}</span>
+                )}
+              </button>
+            ))}
+          </nav>
         </div>
-        <div>
-          <button style={btnGhost} disabled={loading} onClick={() => reload()}>
-            {loading ? "Refreshing…" : "↻ Refresh status"}
-          </button>{" "}
-          <button style={btnGhost} onClick={onExit}>← Back to tool</button>
-          {updatedAt && <div style={{ ...label, marginTop: 8 }}>Updated {updatedAt.toLocaleString()}</div>}
-        </div>
+      </header>
+
+      <main style={{ maxWidth: 1240, margin: "0 auto", padding: "28px 32px 48px" }}>
+      {err && <div style={{ ...card, padding: 14, background: "#fef2f2", borderColor: "#fecaca", color: "#b91c1c" }}>{err}</div>}
+      {notice && <div style={{ ...card, padding: 14, background: "#f0fdf4", borderColor: "#bbf7d0", color: "#166534" }}>{notice}</div>}
+      {loading && !companies.length && <div style={card}>Loading…</div>}
+
+      {tab === "overview" && (<>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
+        <StatCard label="Active companies" value={companies.filter(c => !c.archived).length} hint={`${companies.filter(c => c.archived).length} archived`} />
+        <StatCard label="Users" value={licensees.length} hint={`${orphans.length} not assigned`} accent="#0f172a" />
+        <StatCard label="Invitations" value={invites.length} hint="sent from Team screens" accent="#0f172a" />
       </div>
-
-      {err && <div style={{ ...card, background: "#3b1220", borderColor: "#7f1d1d", color: "#fca5a5" }}>{err}</div>}
-      {notice && <div style={{ ...card, background: "#0f2a1a", borderColor: "#166534", color: "#86efac" }}>{notice}</div>}
-      {loading && <div style={card}>Loading…</div>}
-
       {/* ── Workflow banner ───────────────────────────────────────────────── */}
-      <div style={{ ...card, background: "#0f1a30" }}>
+      <div style={card}>
         <h2 style={h2}>How onboarding works</h2>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Step n={1} title="Create the company"
@@ -485,11 +524,14 @@ export default function AdminPanel({ onExit }) {
           </div>
           <button style={btn} type="submit">+ Add user</button>
         </form>
-        <div style={{ color: "#94a3b8", fontSize: 12, marginTop: 12, lineHeight: 1.6 }}>
+        <div style={{ color: "#64748b", fontSize: 12, marginTop: 12, lineHeight: 1.6 }}>
           Access hint: <b>{qaAccess}</b> — {ACCESS_ROLE_HELP[qaAccess]}
         </div>
       </div>
 
+      </>)}
+
+      {tab === "companies" && (<>
       {/* ── Companies ─────────────────────────────────────────────────────── */}
       <div style={card}>
         <h2 style={h2}>
@@ -515,14 +557,14 @@ export default function AdminPanel({ onExit }) {
                 <td style={td}>{(assignsByCo[c.id] ?? []).length}</td>
                 <td style={td}>
                   {c.archived
-                    ? <span style={{ color: "#94a3b8" }}>Archived</span>
-                    : <span style={{ color: "#4ade80" }}>● Active</span>}
+                    ? <span style={{ color: "#64748b" }}>Archived</span>
+                    : <span style={{ color: "#15803d" }}>● Active</span>}
                 </td>
                 <td style={{ ...td, fontFamily: "monospace", color: "#64748b", fontSize: 11 }}>{c.id}</td>
                 <td style={{ ...td, whiteSpace: "nowrap" }}>
                   <button style={{ ...btnGhost, marginRight: 6 }} onClick={() => renameCompany(c.id, c.name)}>Rename</button>
                   <button style={{ ...btnGhost, marginRight: 6 }} onClick={() => archiveCompany(c.id, c.archived)}>{c.archived ? "Unarchive" : "Archive"}</button>
-                  <button style={{ ...btnGhost, borderColor: "#7f1d1d", color: "#fca5a5" }} onClick={() => deleteCompany(c.id, c.name)}>Delete</button>
+                  <button style={{ ...btnGhost, borderColor: "#fecaca", color: "#b91c1c" }} onClick={() => deleteCompany(c.id, c.name)}>Delete</button>
                 </td>
               </tr>
             ))}
@@ -531,8 +573,11 @@ export default function AdminPanel({ onExit }) {
         </table>
       </div>
 
+      </>)}
+
+      {tab === "access" && (<>
       {/* ── Access by company (the main management view) ──────────────────── */}
-      <div style={card}>
+      <div style={{ ...card, overflowX: "auto" }}>
         <h2 style={h2}>
           Who has access
           <Info width={340} text="Grouped by company. Each row shows a user's Access role (what they can do) and Org role (what they see). Change either inline. Use 'Remove' to revoke access to that company only — the licensee record stays." />
@@ -545,11 +590,11 @@ export default function AdminPanel({ onExit }) {
           const orgMap = orgRolesByCo[c.id] ?? {};
           return (
             <div key={c.id} style={{ marginBottom: 24 }}>
-              <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8, color: "#f1f5f9" }}>
+              <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8, color: "#0f172a" }}>
                 {c.name} <span style={{ color: "#64748b", fontSize: 12, fontWeight: 400 }}>· {rows.length} member{rows.length === 1 ? "" : "s"}</span>
               </div>
               {rows.length === 0 ? (
-                <div style={{ color: "#64748b", fontSize: 12, padding: "6px 10px", background: "#0b1220", borderRadius: 6 }}>
+                <div style={{ color: "#64748b", fontSize: 12, padding: "6px 10px", background: "#f8fafc", borderRadius: 6 }}>
                   No members yet. Use "Add a user" above.
                 </div>
               ) : (
@@ -578,7 +623,7 @@ export default function AdminPanel({ onExit }) {
                           <td style={td}>
                             {email}
                             {prof?.is_super_admin && (
-                              <span style={{ marginLeft: 6, fontSize: 10, color: "#fbbf24", border: "1px solid #7c5a10", padding: "1px 5px", borderRadius: 3 }}>SUPER</span>
+                              <span style={{ marginLeft: 6, fontSize: 10, color: "#b45309", border: "1px solid #7c5a10", padding: "1px 5px", borderRadius: 3 }}>SUPER</span>
                             )}
                           </td>
                           <td style={td}>
@@ -603,7 +648,7 @@ export default function AdminPanel({ onExit }) {
                               ))}
                             </select>
                             {isPending && orgRole && (
-                              <div style={{ color: "#fbbf24", fontSize: 11, marginTop: 4 }}>Pending — applies at first sign-in</div>
+                              <div style={{ color: "#b45309", fontSize: 11, marginTop: 4 }}>Pending — applies at first sign-in</div>
                             )}
                           </td>
                           <td style={td}>
@@ -617,7 +662,7 @@ export default function AdminPanel({ onExit }) {
                               {resendingEmails.has(email.toLowerCase()) ? "Sending…" : "Resend email"}
                             </button>
                             <ResetPasswordControl email={email} companyId={c.id} />
-                            <button style={{ ...btnGhost, borderColor: "#7f1d1d", color: "#fca5a5" }}
+                            <button style={{ ...btnGhost, borderColor: "#fecaca", color: "#b91c1c" }}
                               onClick={() => unassign(a.licensee_id, a.company_id)}>Remove</button>
                           </td>
                         </tr>
@@ -631,6 +676,9 @@ export default function AdminPanel({ onExit }) {
         })}
       </div>
 
+      </>)}
+
+      {tab === "companies" && (<>
       {/* ── Orphaned licensees (registered but not assigned anywhere) ─────── */}
       {orphans.length > 0 && (
         <div style={card}>
@@ -646,9 +694,9 @@ export default function AdminPanel({ onExit }) {
                 return (
                   <tr key={l.id}>
                     <td style={td}>{l.name}</td>
-                    <td style={td}>{p ? <span style={{ color: "#4ade80" }}>✓ signed up</span> : <span style={{ color: "#fbbf24" }}>○ not yet</span>}</td>
+                    <td style={td}>{p ? <span style={{ color: "#15803d" }}>✓ signed up</span> : <span style={{ color: "#b45309" }}>○ not yet</span>}</td>
                     <td style={td}>
-                      <button style={{ ...btnGhost, borderColor: "#7f1d1d", color: "#fca5a5" }}
+                      <button style={{ ...btnGhost, borderColor: "#fecaca", color: "#b91c1c" }}
                         onClick={() => deleteLicensee(l.id, l.name)}>Delete</button>
                     </td>
                   </tr>
@@ -659,26 +707,32 @@ export default function AdminPanel({ onExit }) {
         </div>
       )}
 
+      </>)}
+
+      {tab === "help" && (<>
       {/* ── Glossary ──────────────────────────────────────────────────────── */}
-      <div style={{ ...card, background: "#0f1a30" }}>
+      <div style={card}>
         <h2 style={h2}>Terms cheat sheet</h2>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, fontSize: 12, lineHeight: 1.6 }}>
           <div>
-            <b style={{ color: "#f1f5f9" }}>Company</b> — a portfolio entity being modeled (e.g. RHI-Boise). Not the Intrinsic subscriber.<br/>
-            <b style={{ color: "#f1f5f9" }}>Licensee</b> — a user record, keyed by email. Must match their sign-in email exactly.<br/>
-            <b style={{ color: "#f1f5f9" }}>Assignment</b> — the link between a licensee and a company, with an access role.
+            <b style={{ color: "#0f172a" }}>Company</b> — a portfolio entity being modeled (e.g. RHI-Boise). Not the Intrinsic subscriber.<br/>
+            <b style={{ color: "#0f172a" }}>Licensee</b> — a user record, keyed by email. Must match their sign-in email exactly.<br/>
+            <b style={{ color: "#0f172a" }}>Assignment</b> — the link between a licensee and a company, with an access role.
           </div>
           <div>
-            <b style={{ color: "#f1f5f9" }}>Access role</b> — what they can DO in the app (admin / editor / read_only). Set per company.<br/>
-            <b style={{ color: "#f1f5f9" }}>Org role</b> — what they can SEE inside the model. Tier 1 (Owner) → Tier 8 (House Lead). Gates dollars, wages, referral tracker, SSN unmask.<br/>
-            <b style={{ color: "#f1f5f9" }}>Super admin</b> — Intrinsic-level. Sees this panel and every company. Managed at the database level.
+            <b style={{ color: "#0f172a" }}>Access role</b> — what they can DO in the app (admin / editor / read_only). Set per company.<br/>
+            <b style={{ color: "#0f172a" }}>Org role</b> — what they can SEE inside the model. Tier 1 (Owner) → Tier 8 (House Lead). Gates dollars, wages, referral tracker, SSN unmask.<br/>
+            <b style={{ color: "#0f172a" }}>Super admin</b> — Intrinsic-level. Sees this panel and every company. Managed at the database level.
           </div>
         </div>
       </div>
 
+      </>)}
+
+      {tab === "invites" && (<>
       <div style={card}>
         <h2 style={h2}>Invitations ({invites.length})</h2>
-        <div style={{ color: "#94a3b8", fontSize: 12, marginBottom: 10 }}>
+        <div style={{ color: "#64748b", fontSize: 12, marginBottom: 10 }}>
           Owner-delegated invites, read-only. Licensees send these from their Team screen;
           Intrinsic sees every one here and can revoke any that haven't been accepted yet.
         </div>
@@ -700,10 +754,10 @@ export default function AdminPanel({ onExit }) {
               const inviteStatus = effectiveInviteStatus(i, orgRolesByCo[i.company_id]?.[i.email?.toLowerCase()]);
               const revocable = ["pending", "sent", "failed"].includes(inviteStatus);
               const statusColor =
-                inviteStatus === "accepted" ? "#4ade80"
-                : inviteStatus === "revoked" ? "#94a3b8"
-                : inviteStatus === "failed" ? "#fca5a5"
-                : "#fbbf24";
+                inviteStatus === "accepted" ? "#15803d"
+                : inviteStatus === "revoked" ? "#64748b"
+                : inviteStatus === "failed" ? "#b91c1c"
+                : "#b45309";
               return (
                 <tr key={i.id}>
                   <td style={td}>{i.company_name}</td>
@@ -713,7 +767,7 @@ export default function AdminPanel({ onExit }) {
                       ? `${ROLE_LABELS[i.org_role]} (T${ROLE_TIERS[i.org_role]})`
                       : i.org_role}
                   </td>
-                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, color: "#94a3b8" }}>
+                  <td style={{ ...td, fontFamily: "monospace", fontSize: 11, color: "#64748b" }}>
                     {i.service_line_scope
                       ? String(i.service_line_scope)
                           .split(",")
@@ -744,7 +798,7 @@ export default function AdminPanel({ onExit }) {
                           {resendingEmails.has(i.email?.toLowerCase()) ? "Sending…" : "Resend"}
                         </button>
                         <button
-                          style={{ ...btnGhost, borderColor: "#7f1d1d", color: "#fca5a5" }}
+                          style={{ ...btnGhost, borderColor: "#fecaca", color: "#b91c1c" }}
                           disabled={revokingIds.has(i.id)}
                           onClick={() => revokeInvite(i.id, i.email)}
                         >
@@ -767,6 +821,8 @@ export default function AdminPanel({ onExit }) {
         companyNames={Object.fromEntries(companies.map(c => [c.id, c.name]))}
         refreshKey={emailLogKey}
       />
+      </>)}
+      </main>
     </div>
   );
 }

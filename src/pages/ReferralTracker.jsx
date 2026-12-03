@@ -14,7 +14,7 @@ import {
 import { COMMON_MEDICATIONS, MEDICATION_FREQUENCIES } from "../data/medications.js";
 import posthog from "../lib/posthog.js";
 
-const M = { fontFamily: "'DM Mono',monospace" };
+const M = { fontFamily: "'Inter',system-ui,sans-serif" };
 
 // Fields stored on first-class columns; everything else goes into details jsonb.
 const COLUMN_KEYS = [
@@ -62,13 +62,13 @@ function buildPayload(draft) {
 // ─── Small styled primitives ────────────────────────────────────────────────
 
 const inputStyle = {
-  width: "100%", padding: "8px 10px", borderRadius: 7, border: "1px solid #d5c898",
-  background: "#fff", fontSize: 13, color: "#3a2800", boxSizing: "border-box",
-  fontFamily: "'Sora',sans-serif",
+  width: "100%", padding: "9px 12px", borderRadius: 9, border: "1px solid #e2e8f0",
+  background: "#fff", fontSize: 13, color: "#0f172a", boxSizing: "border-box",
+  fontFamily: "'Inter',system-ui,sans-serif",
 };
 const labelStyle = {
-  fontSize: 9, color: "#7a6030", textTransform: "uppercase", letterSpacing: 1.1,
-  fontWeight: 600, marginBottom: 4, display: "block",
+  fontSize: 12, color: "#475569",
+  fontWeight: 500, marginBottom: 4, display: "block",
 };
 
 function Field({ label, children }) {
@@ -125,9 +125,9 @@ function TriToggle({ label, value, onChange }) {
           <button key={lbl} type="button" onClick={() => onChange(val)}
             style={{
               flex: 1, padding: "7px 0", borderRadius: 6, fontSize: 11, cursor: "pointer",
-              border: "1px solid #d5c898", ...M,
-              background: value === val ? "#D4A520" : "#fff",
-              color: value === val ? "#fff" : "#7a6030", fontWeight: 700,
+              border: "1px solid #e2e8f0", ...M,
+              background: value === val ? "#0E6B78" : "#fff",
+              color: value === val ? "#fff" : "#64748b", fontWeight: 700,
             }}>{lbl}</button>
         ))}
       </div>
@@ -137,18 +137,18 @@ function TriToggle({ label, value, onChange }) {
 
 function Section({ title, hint, open, onToggle, children }) {
   return (
-    <div style={{ background: "#f8f6f0", borderRadius: 11, border: "1px solid #d0dae8", overflow: "hidden", marginBottom: 10 }}>
+    <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid #e6e9ef", overflow: "hidden", marginBottom: 12, boxShadow: "0 1px 2px rgba(15,23,42,0.04)" }}>
       <button type="button" onClick={onToggle}
         style={{
           width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-          padding: "11px 14px", background: "none", border: "none", cursor: "pointer",
+          padding: "14px 18px", background: "none", border: "none", cursor: "pointer",
         }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: "#5a3800", textTransform: "uppercase", letterSpacing: 1.3, ...M }}>{title}</span>
-        <span style={{ color: "#b5a880", fontSize: 13 }}>{open ? "▾" : "▸"}</span>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "#0f172a", ...M }}>{title}</span>
+        <span style={{ color: "#94a3b8", fontSize: 13 }}>{open ? "▾" : "▸"}</span>
       </button>
       {open && (
-        <div style={{ padding: "4px 14px 16px", display: "flex", flexDirection: "column", gap: 12 }}>
-          {hint && <div style={{ fontSize: 10.5, color: "#6b4c10" }}>{hint}</div>}
+        <div style={{ padding: "4px 18px 18px", display: "flex", flexDirection: "column", gap: 12 }}>
+          {hint && <div style={{ fontSize: 10.5, color: "#64748b" }}>{hint}</div>}
           {children}
         </div>
       )}
@@ -192,7 +192,7 @@ function SSNField({ role, referralId, value, onChange }) {
         )}
       </div>
       {!canUnmask && (
-        <span style={{ fontSize: 9.5, color: "#6b4c10", marginTop: 4, display: "block" }}>
+        <span style={{ fontSize: 9.5, color: "#64748b", marginTop: 4, display: "block" }}>
           Your role can store but not unmask a full SSN.
         </span>
       )}
@@ -211,21 +211,21 @@ function ConversionSummary({ items }) {
   const rows = Object.entries(byOutcome).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div style={{ background: "#FAF4E8", borderRadius: 10, border: "1px solid #d5c898", padding: "11px 13px" }}>
-      <div style={{ fontSize: 9, color: "#7a6030", textTransform: "uppercase", letterSpacing: 1.3, fontWeight: 700, ...M }}>Conversion</div>
+    <div style={{ background: "#ffffff", borderRadius: 14, border: "1px solid #e6e9ef", padding: "16px 18px", boxShadow: "0 1px 2px rgba(15,23,42,0.04)" }}>
+      <div style={{ fontSize: 12, color: "#64748b", fontWeight: 500, ...M }}>Conversion rate</div>
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 5 }}>
-        <span style={{ fontSize: 20, fontWeight: 800, color: rate == null ? "#9a8050" : rate >= 50 ? "#0f9d70" : "#C9921A" }}>
+        <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: -0.6, color: rate == null ? "#94a3b8" : rate >= 50 ? "#0f9d70" : "#C9921A" }}>
           {rate == null ? "—" : `${rate}%`}
         </span>
-        <span style={{ fontSize: 10, color: "#7a6030", ...M }}>{won.length} converted / {closed.length} closed</span>
+        <span style={{ fontSize: 10, color: "#64748b", ...M }}>{won.length} converted / {closed.length} closed</span>
       </div>
       {rows.length > 0 && (
-        <div style={{ marginTop: 8, borderTop: "1px dashed #d5c898", paddingTop: 7 }}>
-          <div style={{ fontSize: 9, color: "#7a6030", marginBottom: 4, ...M }}>Why we didn't get them</div>
+        <div style={{ marginTop: 8, borderTop: "1px dashed #e2e8f0", paddingTop: 7 }}>
+          <div style={{ fontSize: 9, color: "#64748b", marginBottom: 4, ...M }}>Why we didn't get them</div>
           {rows.map(([val, n]) => (
             <div key={val} style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "2px 0" }}>
-              <span style={{ fontSize: 10.5, color: outcomeMeta(val)?.color ?? "#7a6030" }}>{labelFor("outcome", val)}</span>
-              <span style={{ fontSize: 10.5, fontWeight: 700, color: "#3a2800", ...M }}>{n}</span>
+              <span style={{ fontSize: 10.5, color: outcomeMeta(val)?.color ?? "#64748b" }}>{labelFor("outcome", val)}</span>
+              <span style={{ fontSize: 10.5, fontWeight: 700, color: "#0f172a", ...M }}>{n}</span>
             </div>
           ))}
         </div>
@@ -250,7 +250,7 @@ function ReferralList({ items, onSelect, onNew }) {
   return (
     <div style={{ width: 320, flexShrink: 0, display: "flex", flexDirection: "column", gap: 8 }}>
       <button type="button" onClick={onNew}
-        style={{ padding: "10px", borderRadius: 8, border: "none", background: "#D4A520", color: "#fff", fontWeight: 700, fontSize: 12, cursor: "pointer", letterSpacing: 0.5, ...M }}>
+        style={{ padding: "11px", borderRadius: 10, border: "none", background: "#0E6B78", color: "#fff", fontWeight: 600, fontSize: 13, cursor: "pointer", boxShadow: "0 1px 2px rgba(14,107,120,0.3)", ...M }}>
         + New Referral
       </button>
 
@@ -261,15 +261,15 @@ function ReferralList({ items, onSelect, onNew }) {
           <button key={k} type="button" onClick={() => setView(k)}
             style={{
               flex: 1, padding: "6px 0", borderRadius: 7, fontSize: 11, cursor: "pointer", fontWeight: 700, ...M,
-              border: `1px solid ${view === k ? "#D4A520" : "#d5c898"}`,
-              background: view === k ? "#D4A520" : "#fff",
-              color: view === k ? "#fff" : "#7a6030",
+              border: `1px solid ${view === k ? "#0E6B78" : "#e2e8f0"}`,
+              background: view === k ? "#0E6B78" : "#fff",
+              color: view === k ? "#fff" : "#64748b",
             }}>{lbl} {counts[k]}</button>
         ))}
       </div>
 
       {shown.length === 0 && (
-        <div style={{ padding: 16, fontSize: 12, color: "#6b4c10", textAlign: "center" }}>
+        <div style={{ padding: 16, fontSize: 12, color: "#64748b", textAlign: "center" }}>
           {items.length === 0 ? "No referrals yet. Capture one with a single detail." : `No ${view === "closed" ? "closed" : "active"} referrals.`}
         </div>
       )}
@@ -280,15 +280,15 @@ function ReferralList({ items, onSelect, onNew }) {
         return (
           <button key={r.id} type="button" onClick={() => onSelect(r)}
             style={{
-              textAlign: "left", padding: "10px 12px", borderRadius: 8, cursor: "pointer",
-              background: closed ? "#f4f1e8" : "#FAF4E8", border: "1px solid #d5c898",
-              borderLeft: `3px solid ${closed ? (meta?.color ?? "#94a3b8") : r.priority === "crisis" ? "#f87171" : r.priority === "high" ? "#fb923c" : "#D4A520"}`,
+              textAlign: "left", padding: "12px 14px", borderRadius: 12, cursor: "pointer", boxShadow: "0 1px 2px rgba(15,23,42,0.04)",
+              background: closed ? "#f8fafc" : "#ffffff", border: "1px solid #e2e8f0",
+              borderLeft: `3px solid ${closed ? (meta?.color ?? "#94a3b8") : r.priority === "crisis" ? "#f87171" : r.priority === "high" ? "#fb923c" : "#0E6B78"}`,
               opacity: closed ? 0.82 : 1,
             }}>
-            <div style={{ color: "#3a2800", fontSize: 13, fontWeight: 700 }}>
+            <div style={{ color: "#0f172a", fontSize: 13, fontWeight: 700 }}>
               {r.display_label || buildDisplayLabel(r)}
             </div>
-            <div style={{ color: "#7a6030", fontSize: 10, marginTop: 3, ...M }}>
+            <div style={{ color: "#64748b", fontSize: 12, marginTop: 3, ...M }}>
               {labelFor("stage", r.stage)}{r.city ? ` · ${r.city}` : ""}{age != null && !closed ? ` · ${age}d in stage` : ""}
             </div>
             {meta && (
@@ -299,7 +299,7 @@ function ReferralList({ items, onSelect, onNew }) {
               </div>
             )}
             {closed && r.outcome_reason && (
-              <div style={{ fontSize: 9.5, color: "#8a7040", marginTop: 4 }}>{r.outcome_reason}</div>
+              <div style={{ fontSize: 9.5, color: "#64748b", marginTop: 4 }}>{r.outcome_reason}</div>
             )}
           </button>
         );
@@ -377,21 +377,21 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
   return (
     <div style={{ flex: 1, minWidth: 0 }}>
       {/* live label preview + save bar */}
-      <div style={{ position: "sticky", top: 0, zIndex: 2, background: "#FAF4E8", borderRadius: 11, border: "1px solid #d5c898", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: "12px 16px", marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+      <div style={{ position: "sticky", top: 0, zIndex: 2, background: "#ffffff", borderRadius: 11, border: "1px solid #e2e8f0", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", padding: "12px 16px", marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: 8.5, color: "#7a6030", textTransform: "uppercase", letterSpacing: 1.5, ...M }}>Display label</div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: "#3a2800", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</div>
+          <div style={{ fontSize: 8.5, color: "#64748b", textTransform: "uppercase", letterSpacing: 1.5, ...M }}>Display label</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: "#0f172a", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</div>
         </div>
         <button type="button" onClick={save} disabled={!saveable || saving}
-          style={{ padding: "10px 18px", borderRadius: 8, border: "none", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", ...M, cursor: saveable && !saving ? "pointer" : "not-allowed", background: saveable ? "#00e5aa" : "#e8dcc8", color: saveable ? "#06281f" : "#9a8050" }}>
+          style={{ padding: "10px 18px", borderRadius: 8, border: "none", fontSize: 12, fontWeight: 700, whiteSpace: "nowrap", ...M, cursor: saveable && !saving ? "pointer" : "not-allowed", background: saveable ? "#00e5aa" : "#e2e8f0", color: saveable ? "#06281f" : "#94a3b8" }}>
           {saving ? "Saving…" : existing ? "Save changes" : "Save referral"}
         </button>
       </div>
 
       {warnings.length > 0 && (
-        <div style={{ background: "#fff7e6", border: "1px solid #f0d28a", borderRadius: 9, padding: "9px 12px", marginBottom: 12, fontSize: 11, color: "#8a6010" }}>
+        <div style={{ background: "#f0fdfa", border: "1px solid #99f6e4", borderRadius: 9, padding: "9px 12px", marginBottom: 12, fontSize: 11, color: "#475569" }}>
           {warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
-          <div style={{ fontSize: 10, color: "#b59030", marginTop: 3 }}>These are reminders only — you can still save.</div>
+          <div style={{ fontSize: 10, color: "#0b5a65", marginTop: 3 }}>These are reminders only — you can still save.</div>
         </div>
       )}
 
@@ -405,8 +405,8 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
           <Select label="Priority" value={draft.priority} onChange={v => set("priority", v)} options={PRIORITIES} blank="Normal" />
           <Select label="Pipeline stage" value={draft.stage} onChange={v => set("stage", v)} options={ALL_STAGES} blank="New / Inquiry" />
         </Row>
-        <div style={{ borderTop: "1px dashed #d5c898", paddingTop: 10 }}>
-          <div style={{ ...labelStyle, color: "#5a3800" }}>Referring party (can be the whole record)</div>
+        <div style={{ borderTop: "1px dashed #e2e8f0", paddingTop: 10 }}>
+          <div style={{ ...labelStyle, color: "#0f172a" }}>Referring party (can be the whole record)</div>
           <Row>
             <Text label="Name" value={draft.referring_party.name} onChange={v => setNested("referring_party", "name", v)} />
             <Text label="Organization" value={draft.referring_party.organization} onChange={v => setNested("referring_party", "organization", v)} />
@@ -467,8 +467,8 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
           <Text label="Authorized units / budget" value={draft.authorized_units} onChange={v => set("authorized_units", v)} />
           <Text label="Target start date" type="date" value={draft.target_start_date} onChange={v => set("target_start_date", v)} />
         </Row>
-        <div style={{ borderTop: "1px dashed #d5c898", paddingTop: 10 }}>
-          <div style={{ ...labelStyle, color: "#5a3800" }}>TSC / Plan developer</div>
+        <div style={{ borderTop: "1px dashed #e2e8f0", paddingTop: 10 }}>
+          <div style={{ ...labelStyle, color: "#0f172a" }}>TSC / Plan developer</div>
           <Row>
             <Text label="Name" value={draft.tsc.name} onChange={v => setNested("tsc", "name", v)} />
             <Text label="Agency" value={draft.tsc.agency} onChange={v => setNested("tsc", "agency", v)} />
@@ -518,7 +518,7 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
           <Text label="Next follow-up date" type="date" value={draft.next_followup_date} onChange={v => set("next_followup_date", v)} />
         </Row>
         {existing && <ActivityLog referral={existing} />}
-        {!existing && <div style={{ fontSize: 10.5, color: "#6b4c10" }}>Activity log & status history appear once the referral is saved.</div>}
+        {!existing && <div style={{ fontSize: 10.5, color: "#64748b" }}>Activity log & status history appear once the referral is saved.</div>}
       </Section>
 
       <Section title="10 · Outcome / conversion" hint="Closing a referral out moves it off the Active list and records why."
@@ -539,9 +539,9 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
                   }))}
                   style={{
                     padding: "6px 12px", borderRadius: 20, fontSize: 11, cursor: "pointer", fontWeight: 700, ...M,
-                    border: `1px solid ${active ? o.color : "#d5c898"}`,
+                    border: `1px solid ${active ? o.color : "#e2e8f0"}`,
                     background: active ? o.color : "#fff",
-                    color: active ? "#fff" : "#7a6030",
+                    color: active ? "#fff" : "#64748b",
                   }}>
                   {o.won ? "✓ " : ""}{o.label}
                 </button>
@@ -549,7 +549,7 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
             })}
           </div>
           {draft.outcome && (
-            <div style={{ fontSize: 10.5, color: "#6b4c10", marginTop: 7 }}>
+            <div style={{ fontSize: 10.5, color: "#64748b", marginTop: 7 }}>
               Stage set to <strong>{labelFor("stage", draft.stage)}</strong>
               {isClosedOutcome(draft.outcome) ? " · this referral will show under Closed." : " · stays on the Active list."}
             </div>
@@ -574,14 +574,14 @@ function ReferralForm({ role, companyId, existing, onSaved }) {
 }
 
 function Chip({ active, danger, onClick, children }) {
-  const activeBg = danger ? "#f87171" : "#D4A520";
+  const activeBg = danger ? "#f87171" : "#0E6B78";
   return (
     <button type="button" onClick={onClick}
       style={{
         padding: "5px 11px", borderRadius: 20, fontSize: 11, cursor: "pointer", ...M,
-        border: `1px solid ${active ? activeBg : "#d5c898"}`,
+        border: `1px solid ${active ? activeBg : "#e2e8f0"}`,
         background: active ? activeBg : "#fff",
-        color: active ? "#fff" : "#7a6030", fontWeight: 600,
+        color: active ? "#fff" : "#64748b", fontWeight: 600,
       }}>{children}</button>
   );
 }
@@ -591,13 +591,13 @@ function RepeatableContacts({ contacts, onChange }) {
   const upd = (i, k, v) => onChange(contacts.map((c, j) => j === i ? { ...c, [k]: v } : c));
   const rm = i => onChange(contacts.filter((_, j) => j !== i));
   return (
-    <div style={{ borderTop: "1px dashed #d5c898", paddingTop: 10 }}>
+    <div style={{ borderTop: "1px dashed #e2e8f0", paddingTop: 10 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ ...labelStyle, color: "#5a3800", marginBottom: 0 }}>Family / emergency contacts</span>
+        <span style={{ ...labelStyle, color: "#0f172a", marginBottom: 0 }}>Family / emergency contacts</span>
         <button type="button" onClick={add} style={{ fontSize: 11, color: "#C9921A", background: "none", border: "none", cursor: "pointer", fontWeight: 700, ...M }}>+ Add</button>
       </div>
       {contacts.map((c, i) => (
-        <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid #e3dcc6", padding: 10, marginTop: 8 }}>
+        <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0", padding: 10, marginTop: 8 }}>
           <div style={{ display: "flex", gap: 6, marginBottom: 8 }}>
             {REPEATABLE_CONTACT_KINDS.map(k => (
               <Chip key={k.value} active={c.kind === k.value} onClick={() => upd(i, "kind", k.value)}>{k.label}</Chip>
@@ -628,14 +628,14 @@ function RepeatableMedications({ medications, onChange }) {
   const upd = (i, k, v) => onChange(list.map((m, j) => (j === i ? { ...m, [k]: v } : m)));
   const rm = i => onChange(list.filter((_, j) => j !== i));
   return (
-    <div style={{ borderTop: "1px dashed #d5c898", paddingTop: 10 }}>
+    <div style={{ borderTop: "1px dashed #e2e8f0", paddingTop: 10 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ ...labelStyle, color: "#5a3800", marginBottom: 0 }}>Medications</span>
+        <span style={{ ...labelStyle, color: "#0f172a", marginBottom: 0 }}>Medications</span>
         <button type="button" onClick={add} style={{ fontSize: 11, color: "#C9921A", background: "none", border: "none", cursor: "pointer", fontWeight: 700, ...M }}>+ Add Medication</button>
       </div>
-      {list.length === 0 && <div style={{ fontSize: 10.5, color: "#6b4c10", marginTop: 6 }}>No medications added.</div>}
+      {list.length === 0 && <div style={{ fontSize: 10.5, color: "#64748b", marginTop: 6 }}>No medications added.</div>}
       {list.map((m, i) => (
-        <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid #e3dcc6", padding: 10, marginTop: 8 }}>
+        <div key={i} style={{ background: "#fff", borderRadius: 8, border: "1px solid #e2e8f0", padding: 10, marginTop: 8 }}>
           <Row>
             <Text label="Medication" value={m.name} onChange={v => upd(i, "name", v)} suggestions={COMMON_MEDICATIONS} placeholder="Start typing a name…" />
             <Text label="Dosage" value={m.dosage} onChange={v => upd(i, "dosage", v)} placeholder="e.g. 10 mg" />
@@ -667,10 +667,10 @@ function ActivityLog({ referral }) {
   return (
     <div>
       <span style={labelStyle}>Activity log</span>
-      {items.length === 0 && <div style={{ fontSize: 11, color: "#6b4c10" }}>No activity yet.</div>}
+      {items.length === 0 && <div style={{ fontSize: 11, color: "#64748b" }}>No activity yet.</div>}
       {items.map(a => (
-        <div key={a.id} style={{ fontSize: 11, color: "#5a4a20", padding: "5px 0", borderBottom: "1px solid #ece4cf" }}>
-          <span style={{ color: "#6b4c10", ...M }}>{new Date(a.created_at).toLocaleString()}</span> — {a.body}
+        <div key={a.id} style={{ fontSize: 11, color: "#5a4a20", padding: "5px 0", borderBottom: "1px solid #f1f5f9" }}>
+          <span style={{ color: "#64748b", ...M }}>{new Date(a.created_at).toLocaleString()}</span> — {a.body}
         </div>
       ))}
     </div>
@@ -712,10 +712,10 @@ export default function ReferralTracker({ userRole, onSignOut, onSwitchModule })
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f5f7fa", padding: "20px 24px" }}>
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
+    <div style={{ minHeight: "100vh", background: "#f6f7f9", padding: "20px 24px", fontFamily: "'Inter',system-ui,sans-serif" }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "-20px -24px 24px", padding: "16px 24px", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid #e6e9ef", position: "sticky", top: 0, zIndex: 20 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ fontFamily: "'Cinzel',serif", fontSize: 18, color: "#D4A520", letterSpacing: 2 }}>Referral & Intake Tracker</div>
+          <div><div style={{ fontSize: 12, fontWeight: 600, color: "#0E6B78", ...M }}>Intrinsic</div><div style={{ fontSize: 22, fontWeight: 700, color: "#0f172a", letterSpacing: -0.4, ...M }}>Referrals & intake</div></div>
           <select value={companyId ?? ""} onChange={e => setCompanyId(e.target.value)}
             style={{ ...inputStyle, width: "auto", padding: "6px 10px" }}>
             {companies.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -724,13 +724,13 @@ export default function ReferralTracker({ userRole, onSignOut, onSwitchModule })
         <div style={{ display: "flex", gap: 8 }}>
           {onSwitchModule && (
             <button type="button" onClick={onSwitchModule}
-              style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid #d0dae8", background: "#fff", color: "#5a3800", fontSize: 12, fontWeight: 700, cursor: "pointer", ...M }}>
+              style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid #e6e9ef", background: "#fff", color: "#0f172a", fontSize: 12, fontWeight: 700, cursor: "pointer", ...M }}>
               ← Financial Tool
             </button>
           )}
           {onSignOut && (
             <button type="button" onClick={onSignOut}
-              style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid #d0dae8", background: "#fff", color: "#8a6010", fontSize: 12, cursor: "pointer", ...M }}>
+              style={{ padding: "8px 14px", borderRadius: 8, border: "1px solid #e6e9ef", background: "#fff", color: "#475569", fontSize: 12, cursor: "pointer", ...M }}>
               Sign out
             </button>
           )}
@@ -742,7 +742,7 @@ export default function ReferralTracker({ userRole, onSignOut, onSwitchModule })
         {mode === "edit" && companyId ? (
           <ReferralForm key={selected?.id ?? "new"} role={userRole} companyId={companyId} existing={selected} onSaved={handleSaved} />
         ) : (
-          <div style={{ flex: 1, padding: 40, textAlign: "center", color: "#6b4c10", fontSize: 13, background: "#f8f6f0", borderRadius: 11, border: "1px solid #d0dae8" }}>
+          <div style={{ flex: 1, padding: 40, textAlign: "center", color: "#64748b", fontSize: 14, background: "#ffffff", borderRadius: 14, border: "1px dashed #d5dbe3" }}>
             Select a referral or capture a new one. A single detail is enough to save.
           </div>
         )}
