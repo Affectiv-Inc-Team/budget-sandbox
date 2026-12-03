@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchInviteEmailHistory } from "../supabase.js";
 
-const card  = { background: "#111a2e", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, marginBottom: 20 };
+const card  = { background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: 14, padding: 22, boxShadow: "0 1px 2px rgba(15,23,42,0.04)", marginBottom: 20 };
 const h2    = { fontSize: 15, fontWeight: 700, margin: "0 0 12px", letterSpacing: 0.5, textTransform: "uppercase", color: "#64748b", display: "flex", alignItems: "center", gap: 8 };
 const table = { width: "100%", borderCollapse: "collapse", fontSize: 13 };
 const th    = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid #e2e8f0", color: "#64748b", fontWeight: 600 };

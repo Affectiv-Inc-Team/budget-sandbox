@@ -3,8 +3,8 @@ import { adminResetPassword } from "../supabase.js";
 
 const btn = {
   background: "transparent",
-  border: "1px solid #334155",
-  color: "#cbd5e1",
+  border: "1px solid #cbd5e1",
+  color: "#334155",
   borderRadius: 6,
   padding: "6px 10px",
   fontSize: 12,
@@ -17,8 +17,8 @@ const menu = {
   right: 0,
   top: "calc(100% + 4px)",
   zIndex: 40,
-  background: "#0f172a",
-  border: "1px solid #334155",
+  background: "#ffffff",
+  border: "1px solid #e2e8f0",
   borderRadius: 8,
   padding: 8,
   minWidth: 250,
@@ -74,7 +74,7 @@ export default function ResetPasswordControl({ email, companyId = null }) {
 
       {open && (
         <div style={menu} role="dialog" aria-label={`Reset password for ${email}`}>
-          <div style={{ color: "#94a3b8", fontSize: 11, marginBottom: 8, wordBreak: "break-all" }}>
+          <div style={{ color: "#64748b", fontSize: 11, marginBottom: 8, wordBreak: "break-all" }}>
             {email}
           </div>
 
@@ -90,16 +90,16 @@ export default function ResetPasswordControl({ email, companyId = null }) {
               style={{
                 marginTop: 8,
                 padding: 8,
-                background: "#052e16",
-                border: "1px solid #14532d",
+                background: "#f0fdf4",
+                border: "1px solid #bbf7d0",
                 borderRadius: 6,
               }}
             >
-              <div style={{ color: "#86efac", fontSize: 11, marginBottom: 4 }}>
+              <div style={{ color: "#15803d", fontSize: 11, marginBottom: 4 }}>
                 One-time password — copy it now, it won’t be shown again. They must change it at
                 next sign-in.
               </div>
-              <code style={{ color: "#f8fafc", fontSize: 14, letterSpacing: 0.5 }}>{temp}</code>
+              <code style={{ color: "#0f172a", fontSize: 14, letterSpacing: 0.5 }}>{temp}</code>
               <div>
                 <button
                   style={{ ...btn, marginTop: 6 }}
@@ -111,8 +111,8 @@ export default function ResetPasswordControl({ email, companyId = null }) {
             </div>
           )}
 
-          {msg && <div style={{ color: "#4ade80", fontSize: 12, marginTop: 6 }}>{msg}</div>}
-          {err && <div style={{ color: "#fca5a5", fontSize: 12, marginTop: 6 }}>{err}</div>}
+          {msg && <div style={{ color: "#15803d", fontSize: 12, marginTop: 6 }}>{msg}</div>}
+          {err && <div style={{ color: "#b91c1c", fontSize: 12, marginTop: 6 }}>{err}</div>}
 
           <button style={{ ...item, marginTop: 8, marginBottom: 0 }} onClick={close}>
             Close

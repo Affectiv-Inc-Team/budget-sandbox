@@ -49,10 +49,10 @@ function AuthedApp({ effectiveRole, derivedRole, userEmail, module, setModule, d
           onClick={() => { posthog.capture('module_switched', { to: 'referrals' }); setModule("referrals"); }}
           style={{
             position: "fixed", bottom: 16, left: 16, zIndex: 9999,
-            padding: "9px 14px", borderRadius: 8, border: "none",
+            padding: "9px 16px", borderRadius: 999, border: "none",
             background: "#0E6B78", color: "#fff", fontSize: 12, fontWeight: 700,
-            cursor: "pointer", letterSpacing: 0.5, fontFamily: "'DM Mono',monospace",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+            cursor: "pointer", fontFamily: "'Inter',system-ui,sans-serif",
+            boxShadow: "0 6px 16px rgba(15,23,42,0.15)",
           }}
         >
           Referral Tracker →
@@ -65,10 +65,10 @@ function AuthedApp({ effectiveRole, derivedRole, userEmail, module, setModule, d
           onClick={() => navigate('/admin')}
           style={{
             position: "fixed", bottom: 16, left: canSeeReferrals(effectiveRole) && module === "tool" ? 180 : 16,
-            zIndex: 9999, padding: "9px 14px", borderRadius: 8, border: "none",
-            background: "#7c3aed", color: "#fff", fontSize: 12, fontWeight: 700,
-            cursor: "pointer", letterSpacing: 0.5, fontFamily: "'DM Mono',monospace",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+            zIndex: 9999, padding: "9px 16px", borderRadius: 999, border: "none",
+            background: "#0f172a", color: "#fff", fontSize: 12, fontWeight: 700,
+            cursor: "pointer", fontFamily: "'Inter',system-ui,sans-serif",
+            boxShadow: "0 6px 16px rgba(15,23,42,0.15)",
           }}
         >
           Admin Panel →
@@ -81,10 +81,10 @@ function AuthedApp({ effectiveRole, derivedRole, userEmail, module, setModule, d
         style={{
           position: "fixed", bottom: 16,
           left: (canSeeReferrals(effectiveRole) && module === "tool" ? 180 : 16) + (isSuperAdmin ? 140 : 0),
-          zIndex: 9999, padding: "9px 14px", borderRadius: 8, border: "none",
-          background: "#0E6B78", color: "#fff", fontSize: 12, fontWeight: 700,
-          cursor: "pointer", letterSpacing: 0.5, fontFamily: "'DM Mono',monospace",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
+          zIndex: 9999, padding: "9px 16px", borderRadius: 999, border: "none",
+          background: "#ffffff", color: "#0E6B78", fontSize: 12, fontWeight: 700, outline: "1px solid #cbd5e1",
+          cursor: "pointer", fontFamily: "'Inter',system-ui,sans-serif",
+          boxShadow: "0 6px 16px rgba(15,23,42,0.15)",
         }}
       >
         Team →
