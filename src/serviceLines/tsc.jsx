@@ -567,6 +567,94 @@ function CoordinatorCard({ coord, onUpdate, onRemove, onAddParticipant, onUpdate
 
 // ──────────────────────────────────────────────────────────────────────
 // Roster tab — main editing UI for TSC
+
+// ── Coordinator removal never deletes clients ─────────────────────────
+// Unassigned participants live in config.unassignedParticipants. A
+// coordinator id of "" (UNASSIGNED) means "no coordinator".
+export const UNASSIGNED = "";
+
+// assignments: { [participantId]: coordinatorId | "" }. Anyone missing goes to unassigned.
+export function removeCoordinatorKeepingParticipants(config, coordId, assignments = {}) {
+  const coord = (config.coordinators ?? []).find(c => c.id === coordId);
+  if (!coord) return config;
+  const moving = coord.participants ?? [];
+  const unassigned = [...(config.unassignedParticipants ?? [])];
+  const adds = {};
+  for (const p of moving) {
+    const target = assignments[p.id] ?? UNASSIGNED;
+    if (target && target !== coordId && config.coordinators.some(c => c.id === target)) {
+      (adds[target] ||= []).push(p);
+    } else {
+      unassigned.push(p);
+    }
+  }
+  return {
+    ...config,
+    unassignedParticipants: unassigned,
+    coordinators: config.coordinators
+      .filter(c => c.id !== coordId)
+      .map(c => adds[c.id] ? { ...c, participants: [...(c.participants ?? []), ...adds[c.id]] } : c),
+  };
+}
+
+function participantsOf(config, coordId) {
+  return coordId === UNASSIGNED
+    ? (config.unassignedParticipants ?? [])
+    : (config.coordinators.find(c => c.id === coordId)?.participants ?? []);
+}
+function withParticipants(config, coordId, fn) {
+  if (coordId === UNASSIGNED) return { ...config, unassignedParticipants: fn(config.unassignedParticipants ?? []) };
+  return { ...config, coordinators: config.coordinators.map(c => c.id === coordId ? { ...c, participants: fn(c.participants ?? []) } : c) };
+}
+export function moveParticipant(config, fromId, pId, toId) {
+  if (fromId === toId) return config;
+  const p = participantsOf(config, fromId).find(x => x.id === pId);
+  if (!p) return config;
+  return withParticipants(withParticipants(config, fromId, ps => ps.filter(x => x.id !== pId)), toId, ps => [...ps, p]);
+}
+
+function RemoveCoordinatorDialog({ config, coord, onCancel, onConfirm }) {
+  const others = config.coordinators.filter(c => c.id !== coord.id);
+  const ps = coord.participants ?? [];
+  const [assign, setAssign] = useState(() => Object.fromEntries(ps.map(p => [p.id, UNASSIGNED])));
+  const setAll = (v) => setAssign(Object.fromEntries(ps.map(p => [p.id, v])));
+  const sel = { ...textInput, fontSize:12, padding:"4px 8px" };
+  const opts = (<>
+    <option value={UNASSIGNED}>— Unassigned (no coordinator) —</option>
+    {others.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+  </>);
+  return (
+    <div role="dialog" aria-label="Remove coordinator" style={{ position:"fixed", inset:0, background:"rgba(15,23,42,0.45)", zIndex:1000, display:"flex", alignItems:"center", justifyContent:"center", padding:16 }}>
+      <div style={{ background:"#fff", borderRadius:12, padding:20, width:"min(560px, 100%)", maxHeight:"85vh", overflow:"auto", boxShadow:"0 20px 50px rgba(0,0,0,0.25)" }}>
+        <div style={{ fontSize:16, fontWeight:700, color:"#0A3D47", marginBottom:6 }}>Remove {coord.name}?</div>
+        {ps.length === 0 ? (
+          <div style={{ fontSize:13, color:"#475569", marginBottom:16 }}>This coordinator has no clients.</div>
+        ) : (<>
+          <div style={{ fontSize:13, color:"#475569", marginBottom:12 }}>
+            {coord.name} has {ps.length} client{ps.length === 1 ? "" : "s"}. They will not be deleted — choose where they go.
+          </div>
+          <div style={{ display:"flex", gap:8, alignItems:"center", marginBottom:12, flexWrap:"wrap" }}>
+            <span style={{ fontSize:12, fontWeight:600, color:"#0A3D47" }}>Move all to:</span>
+            <select aria-label="Move all clients to" style={sel} defaultValue="" onChange={e => setAll(e.target.value)}>{opts}</select>
+          </div>
+          <div style={{ display:"flex", flexDirection:"column", gap:6, marginBottom:16 }}>
+            {ps.map(p => (
+              <div key={p.id} style={{ display:"flex", justifyContent:"space-between", gap:8, alignItems:"center", padding:"6px 8px", background:"#f7f9fc", borderRadius:6 }}>
+                <span style={{ fontSize:12, color:"#0A3D47" }}>{p.name}</span>
+                <select aria-label={`Coordinator for ${p.name}`} style={sel} value={assign[p.id]} onChange={e => setAssign(a => ({ ...a, [p.id]: e.target.value }))}>{opts}</select>
+              </div>
+            ))}
+          </div>
+        </>)}
+        <div style={{ display:"flex", justifyContent:"flex-end", gap:8 }}>
+          <button onClick={onCancel} style={{ padding:"8px 14px", borderRadius:6, border:"1px solid #cbd5e1", background:"#fff", cursor:"pointer", fontSize:12 }}>Cancel</button>
+          <button onClick={() => onConfirm(assign)} style={{ padding:"8px 14px", borderRadius:6, border:"none", background:"#cf6e6e", color:"#fff", cursor:"pointer", fontSize:12, fontWeight:700 }}>Remove coordinator</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ──────────────────────────────────────────────────────────────────────
 export function TSCRosterTab({ config, onUpdate, userRole }) {
   const summary = calcTSCService(config);
@@ -579,11 +667,9 @@ export function TSCRosterTab({ config, onUpdate, userRole }) {
       ...config,
       coordinators: config.coordinators.map(c => c.id === coordId ? { ...c, [field]: value } : c),
     });
-  const removeCoord    = (coordId) =>
-    onUpdate({
-      ...config,
-      coordinators: config.coordinators.filter(c => c.id !== coordId),
-    });
+  const [removing, setRemoving] = useState(null);
+  const removeCoord = (coordId) => setRemoving(coordId);
+  const removingCoord = removing && config.coordinators.find(c => c.id === removing);
   const addCoord = () => onUpdate({
     ...config,
     coordinators: [
@@ -656,6 +742,9 @@ export function TSCRosterTab({ config, onUpdate, userRole }) {
         )}
       </div>
 
+      {removingCoord && <RemoveCoordinatorDialog config={config} coord={removingCoord}
+        onCancel={() => setRemoving(null)}
+        onConfirm={(a) => { onUpdate(removeCoordinatorKeepingParticipants(config, removing, a)); setRemoving(null); }}/>}
       {canEdit && <button onClick={addCoord} style={{
         marginTop:16, padding:"8px 18px",
         background:"#0E6B78", border:"none", borderRadius:6,
@@ -684,10 +773,11 @@ function ParticipantFlatRow({ p, rates, coordId, coordinators, onUpdate, onReass
         readOnly={ro}
         style={{ ...textInput, pointerEvents: ro ? "none" : "auto", opacity: ro ? 0.65 : 1 }}
       />
-      <select value={coordId}
+      <select value={coordId} aria-label={`Coordinator for ${p.name}`}
         onChange={e => onReassign(coordId, p.id, e.target.value)}
         disabled={ro}
         style={{ ...textInput, fontSize:11, padding:"3px 6px", pointerEvents: ro ? "none" : "auto", opacity: ro ? 0.65 : 1 }}>
+        <option value={UNASSIGNED}>— Unassigned —</option>
         {coordinators.map(c => (
           <option key={c.id} value={c.id}>{c.name}</option>
         ))}
@@ -738,11 +828,9 @@ function TSCCoordinatorsTab({ config, onUpdate, userRole }) {
       ...config,
       coordinators: config.coordinators.map(c => c.id === coordId ? { ...c, [field]: value } : c),
     });
-  const removeCoord = (coordId) =>
-    onUpdate({
-      ...config,
-      coordinators: config.coordinators.filter(c => c.id !== coordId),
-    });
+  const [removing, setRemoving] = useState(null);
+  const removeCoord = (coordId) => setRemoving(coordId);
+  const removingCoord = removing && config.coordinators.find(c => c.id === removing);
   const addCoord = () => onUpdate({
     ...config,
     coordinators: [
@@ -813,6 +901,9 @@ function TSCCoordinatorsTab({ config, onUpdate, userRole }) {
         )}
       </div>
 
+      {removingCoord && <RemoveCoordinatorDialog config={config} coord={removingCoord}
+        onCancel={() => setRemoving(null)}
+        onConfirm={(a) => { onUpdate(removeCoordinatorKeepingParticipants(config, removing, a)); setRemoving(null); }}/>}
       {canEdit && <button onClick={addCoord} style={{
         marginTop:16, padding:"8px 18px",
         background:"#0E6B78", border:"none", borderRadius:6,
@@ -896,46 +987,23 @@ function BulkAddParticipants({ config, onUpdate, startIndex }) {
 }
 
 function TSCParticipantsTab({ config, onUpdate, userRole }) {
-  const allParticipants = (config.coordinators ?? []).flatMap(c =>
-    (c.participants ?? []).map(p => ({ ...p, coordId: c.id, coordName: c.name }))
-  );
+  const allParticipants = [
+    ...(config.coordinators ?? []).flatMap(c =>
+      (c.participants ?? []).map(p => ({ ...p, coordId: c.id, coordName: c.name }))),
+    ...(config.unassignedParticipants ?? []).map(p => ({ ...p, coordId: UNASSIGNED, coordName: "Unassigned" })),
+  ];
   const totalUnitsCoord   = allParticipants.reduce((a, p) => a + (p.unitsCoord   ?? 0), 0);
   const totalUnitsPlanDev = allParticipants.reduce((a, p) => a + (p.unitsPlanDev ?? 0), 0);
   const canEdit = canEditServiceLines(userRole);
   const noCoords = (config.coordinators ?? []).length === 0;
   const rates = effectiveRates(config.rateOverrides);
 
-  const updateParticipant = (coordId, pId, field, value) => onUpdate({
-    ...config,
-    coordinators: config.coordinators.map(c =>
-      c.id === coordId
-        ? { ...c, participants: c.participants.map(p => p.id === pId ? { ...p, [field]: value } : p) }
-        : c
-    ),
-  });
-
-  const removeParticipant = (coordId, pId) => onUpdate({
-    ...config,
-    coordinators: config.coordinators.map(c =>
-      c.id === coordId
-        ? { ...c, participants: c.participants.filter(p => p.id !== pId) }
-        : c
-    ),
-  });
-
-  const reassignParticipant = (oldCoordId, pId, newCoordId) => {
-    if (oldCoordId === newCoordId) return;
-    const participant = (config.coordinators.find(c => c.id === oldCoordId)?.participants ?? []).find(p => p.id === pId);
-    if (!participant) return;
-    onUpdate({
-      ...config,
-      coordinators: config.coordinators.map(c => {
-        if (c.id === oldCoordId) return { ...c, participants: c.participants.filter(p => p.id !== pId) };
-        if (c.id === newCoordId) return { ...c, participants: [...c.participants, participant] };
-        return c;
-      }),
-    });
-  };
+  const updateParticipant = (coordId, pId, field, value) =>
+    onUpdate(withParticipants(config, coordId, ps => ps.map(p => p.id === pId ? { ...p, [field]: value } : p)));
+  const removeParticipant = (coordId, pId) =>
+    onUpdate(withParticipants(config, coordId, ps => ps.filter(p => p.id !== pId)));
+  const reassignParticipant = (oldCoordId, pId, newCoordId) =>
+    onUpdate(moveParticipant(config, oldCoordId, pId, newCoordId));
 
   const addParticipant = () => {
     const firstCoord = config.coordinators[0];

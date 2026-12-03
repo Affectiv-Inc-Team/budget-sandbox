@@ -548,3 +548,26 @@ test("new participants get 18 coordination units/month and 48 plan development u
   expect(p.unitsCoord).toBe(18);
   expect(p.unitsPlanDev).toBe(48);
 });
+
+import { removeCoordinatorKeepingParticipants, moveParticipant } from "../tsc.jsx";
+describe("removing a coordinator never deletes clients", () => {
+  const cfg = () => ({ coordinators: [
+    { id: "a", name: "A", participants: [{ id: "p1" }, { id: "p2" }] },
+    { id: "b", name: "B", participants: [] },
+  ] });
+  test("unassigned by default", () => {
+    const r = removeCoordinatorKeepingParticipants(cfg(), "a");
+    expect(r.coordinators.map(c => c.id)).toEqual(["b"]);
+    expect(r.unassignedParticipants.map(p => p.id)).toEqual(["p1", "p2"]);
+  });
+  test("mass or individual reassign", () => {
+    const r = removeCoordinatorKeepingParticipants(cfg(), "a", { p1: "b", p2: "" });
+    expect(r.coordinators[0].participants.map(p => p.id)).toEqual(["p1"]);
+    expect(r.unassignedParticipants.map(p => p.id)).toEqual(["p2"]);
+  });
+  test("unassigned client can be assigned later", () => {
+    const r = moveParticipant(removeCoordinatorKeepingParticipants(cfg(), "a"), "", "p1", "b");
+    expect(r.coordinators[0].participants.map(p => p.id)).toEqual(["p1"]);
+    expect(r.unassignedParticipants.map(p => p.id)).toEqual(["p2"]);
+  });
+});
