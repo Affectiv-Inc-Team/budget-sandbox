@@ -204,7 +204,7 @@ export function calcCSEService(config) {
 const $k  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const $r  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = n => `${(n * 100).toFixed(1)}%`;
-const M   = { fontFamily: "'DM Mono',monospace" };
+const M   = { fontFamily: "'Inter',system-ui,sans-serif" };
 
 const card = {
   background: "#ffffff", borderRadius: 10, padding: 14,
@@ -222,7 +222,7 @@ const numInput = {
 
 const textInput = {
   padding: "4px 8px", border: "1px solid #c8d4e4",
-  borderRadius: 5, fontSize: 13, fontFamily: "'Sora',sans-serif", background: "#fff",
+  borderRadius: 5, fontSize: 13, fontFamily: "'Inter',system-ui,sans-serif", background: "#fff",
 };
 
 const PAYER_STYLES = {
@@ -241,7 +241,7 @@ function PayerPill({ payer }) {
   );
 }
 
-function Stat({ label, value, color = "#5a3800" }) {
+function Stat({ label, value, color = "#334155" }) {
   return (
     <div style={{ background: "#eef1f6", borderRadius: 7, padding: "6px 12px", border: "1px solid #d0dae8" }}>
       <div style={labelStyle}>{label}</div>
@@ -309,7 +309,7 @@ function CSEParticipantRow({ p, rates, onUpdate, onRemove, userRole, canEdit }) 
         )}
       </div>
       <div style={{ textAlign: "right" }}>
-        {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#5a3800", ...M }}>{$k(m.monthlyRev)}/mo</div>}
+        {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", ...M }}>{$k(m.monthlyRev)}/mo</div>}
         <div style={{ fontSize: 9, color: "#64748b", ...M }}>
           {isDay ? `${((p.daysPerWeek ?? 5) * 4.33).toFixed(1)} days/mo` : `${m.monthlyHours.toFixed(1)} hr/mo`}
         </div>
@@ -339,7 +339,7 @@ function CSESpecialistCard({ s, rates, payrollBurdenPct, onUpdate, onRemove, onA
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
         <button onClick={() => setExpanded(e => !e)} style={{
           border: "none", background: "transparent", cursor: "pointer",
-          fontSize: 14, color: "#5a3800", width: 20,
+          fontSize: 14, color: "#334155", width: 20,
         }}>{expanded ? "▼" : "▶"}</button>
 
         <input type="text" value={s.name}
@@ -419,7 +419,7 @@ function CSESpecialistCard({ s, rates, payrollBurdenPct, onUpdate, onRemove, onA
           {canEdit && <button onClick={() => onAddParticipant(s.id)} style={{
             marginTop: 10, padding: "6px 14px",
             background: "#fff", border: "1px dashed #c8d4e4", borderRadius: 6,
-            color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+            color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
           }}>+ Add participant</button>}
         </div>
       )}
@@ -568,7 +568,7 @@ export function CSERosterTab({ config, onUpdate, userRole }) {
       {canEdit && <button onClick={addSpecialist} style={{
         marginTop: 16, padding: "8px 18px",
         background: "#D4A520", border: "none", borderRadius: 6,
-        color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 700, ...M,
+        color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 700, ...M,
       }}>+ Add specialist</button>}
     </div>
   );
@@ -595,7 +595,7 @@ export function CSERateScheduleTab({ config, onUpdate, userRole }) {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-        <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
+        <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
           Vocational Services Billing Codes
         </h3>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -711,7 +711,7 @@ export function CSEProductivityTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Employment specialist productivity
       </h3>
 
@@ -719,7 +719,7 @@ export function CSEProductivityTab({ config, userRole }) {
       <div style={{ ...card, marginBottom: 16, display: "flex", gap: 20, flexWrap: "wrap" }}>
         <div>
           <div style={labelStyle}>Billable hrs / day</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#5a3800", ...M }}>{prod.billableHrsPerDay ?? 5}</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#334155", ...M }}>{prod.billableHrsPerDay ?? 5}</div>
         </div>
         <div>
           <div style={labelStyle}>Drive time</div>
@@ -737,7 +737,7 @@ export function CSEProductivityTab({ config, userRole }) {
           <div style={labelStyle}>Effective billable</div>
           <div style={{ fontSize: 20, fontWeight: 800, color: effectivePct > 50 ? "#22c55e" : "#cf6e6e", ...M }}>{effectivePct.toFixed(0)}%</div>
         </div>
-        <div style={{ padding: "6px 10px", background: "#fff3cd", borderRadius: 6, fontSize: 10, color: "#7a5100", ...M, maxWidth: 200, lineHeight: 1.5 }}>
+        <div style={{ padding: "6px 10px", background: "#fff3cd", borderRadius: 6, fontSize: 10, color: "#475569", ...M, maxWidth: 200, lineHeight: 1.5 }}>
           Rural specialists: drive time often exceeds 30%+ of workday. Consider rural wage differential.
         </div>
       </div>
@@ -748,7 +748,7 @@ export function CSEProductivityTab({ config, userRole }) {
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
           {[
             { label: "Authorized", value: wf.authorized, color: "#94a3b8" },
-            { label: `Earned (${revenue.completionRate ?? 90}%)`, value: wf.earned, color: "#5a3800" },
+            { label: `Earned (${revenue.completionRate ?? 90}%)`, value: wf.earned, color: "#334155" },
             { label: `Billed (${revenue.billingSuccessRate ?? 95}%)`, value: wf.billed, color: "#D4A520" },
             { label: `Collected (${revenue.collectionRate ?? 99}%)`, value: wf.collected, color: "#22c55e" },
           ].map(({ label, value, color }) => (
@@ -816,7 +816,7 @@ export function CSEProductivityTab({ config, userRole }) {
               display: "grid", gridTemplateColumns: "1.6fr 0.7fr 0.8fr 1fr 1fr 0.8fr 0.8fr 0.8fr",
               padding: "10px 14px", borderBottom: "1px solid #f1f5f9", alignItems: "center", fontSize: 12, ...M,
             }}>
-              <span style={{ color: "#5a3800", fontWeight: 600 }}>{s.name}</span>
+              <span style={{ color: "#334155", fontWeight: 600 }}>{s.name}</span>
               <span style={{ textAlign: "right", fontSize: 10, color: "#475569" }}>{s.profile === 'rural' ? '🌾 Rural' : '🏙 Urban'}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{s.metrics.caseloadSize}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{s.metrics.monthlyBillable.toFixed(1)}</span>
@@ -863,7 +863,7 @@ export function CSEPLTab({ config, userRole }) {
 
   const renderSpecialistRow = (s) => (
     <div key={s.id} style={rowStyle}>
-      <span style={{ color: "#5a3800", fontWeight: 600 }}>{s.name}
+      <span style={{ color: "#334155", fontWeight: 600 }}>{s.name}
         <span style={{ fontSize: 9, color: "#94a3b8", marginLeft: 6 }}>{s.profile === 'rural' ? '🌾 Rural' : '🏙 Urban'}</span>
       </span>
       {showDollars && <span style={{ textAlign: "right", color: "#D4A520" }}>{$k(s.metrics.annualRev)}</span>}
@@ -892,7 +892,7 @@ export function CSEPLTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Vocational services line P&amp;L
       </h3>
 
@@ -923,7 +923,7 @@ export function CSEPLTab({ config, userRole }) {
 
         {/* Job development cost row */}
         {showDollars && (
-          <div style={{ ...rowStyle, background: "#fdf4e7", color: "#78350f" }}>
+          <div style={{ ...rowStyle, background: "#f8fafc", color: "#78350f" }}>
             <span style={{ fontStyle: "italic" }}>Job development staff ({jd.fteCount ?? 1} FTE × {$k(jd.salary ?? 52000)}/yr)</span>
             <span style={{ textAlign: "right" }}>—</span>
             <span style={{ textAlign: "right" }}>{$k(summary.jobDevCost)}</span>

@@ -261,14 +261,14 @@ function calcHourlyParticipant(p, rates, wage) {
   };
 }
 
-const M = { fontFamily:"'DM Mono',monospace" };
+const M = { fontFamily:"'Inter',system-ui,sans-serif", fontVariantNumeric:"tabular-nums" };
 
 function Slider({ label, value, min, max, step=1, onChange, color="#0E6B78", format, typeable=false, inputStep }) {
   const p = ((value-min)/(max-min))*100;
   return (
     <div>
       <div style={{ display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:8 }}>
-        <span style={{ fontSize:9.5, color:"#7a6030", textTransform:"uppercase", letterSpacing:1.2, fontFamily:"'DM Mono',monospace", fontWeight:500 }}>{label}</span>
+        <span style={{ fontSize:9.5, color:"#64748b", textTransform:"uppercase", letterSpacing:1.2, fontFamily:"'Inter',system-ui,sans-serif", fontWeight:500 }}>{label}</span>
         {typeable ? (
           <input
             type="number" min={min} max={max} step={inputStep ?? step} value={value}
@@ -280,15 +280,15 @@ function Slider({ label, value, min, max, step=1, onChange, color="#0E6B78", for
               if (Number.isNaN(n)) return;
               onChange(Math.min(max, Math.max(min, n)));
             }}
-            style={{ width:74, textAlign:"right", fontSize:14, fontWeight:800, color, fontFamily:"'DM Mono',monospace",
+            style={{ width:74, textAlign:"right", fontSize:14, fontWeight:800, color, fontFamily:"'Inter',system-ui,sans-serif",
                      border:"1px solid #d0dae8", borderRadius:6, padding:"2px 6px", background:"#fff" }}
           />
         ) : (
-          <span style={{ fontSize:15, fontWeight:800, color, fontFamily:"'DM Mono',monospace", letterSpacing:-0.5 }}>{format?format(value):value}</span>
+          <span style={{ fontSize:15, fontWeight:800, color, fontFamily:"'Inter',system-ui,sans-serif", letterSpacing:-0.5 }}>{format?format(value):value}</span>
         )}
       </div>
 
-      <div style={{ position:"relative", height:5, background:"#ddd8cc", borderRadius:3 }}>
+      <div style={{ position:"relative", height:5, background:"#e2e8f0", borderRadius:3 }}>
         <div style={{ position:"absolute", left:0, top:0, height:"100%", width:`${p}%`, background:`linear-gradient(90deg,${color}70,${color})`, borderRadius:3 }} />
         <input type="range" min={min} max={max} step={step} value={value}
           onChange={e=>onChange(Number(e.target.value))}
@@ -296,8 +296,8 @@ function Slider({ label, value, min, max, step=1, onChange, color="#0E6B78", for
         <div style={{ position:"absolute", top:"50%", left:`${p}%`, transform:"translate(-50%,-50%)", width:14, height:14, borderRadius:"50%", background:color, border:"2.5px solid #fff", pointerEvents:"none", boxShadow:`0 1px 4px ${color}50` }} />
       </div>
       <div style={{ display:"flex", justifyContent:"space-between", marginTop:5 }}>
-        <span style={{ fontSize:9, color:"#b5a880", fontFamily:"'DM Mono',monospace" }}>{format?format(min):min}</span>
-        <span style={{ fontSize:9, color:"#b5a880", fontFamily:"'DM Mono',monospace" }}>{format?format(max):max}</span>
+        <span style={{ fontSize:9, color:"#94a3b8", fontFamily:"'Inter',system-ui,sans-serif" }}>{format?format(min):min}</span>
+        <span style={{ fontSize:9, color:"#94a3b8", fontFamily:"'Inter',system-ui,sans-serif" }}>{format?format(max):max}</span>
       </div>
     </div>
   );
@@ -306,11 +306,11 @@ function Slider({ label, value, min, max, step=1, onChange, color="#0E6B78", for
 function Stepper({ label, value, min=0, max=3, onChange, color="#0A3D47", disabled }) {
   return (
     <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:5 }}>
-      <div style={{ fontSize:9, color:disabled?"#9a8050":"#5a4020", textTransform:"uppercase", letterSpacing:0.8, ...M, textAlign:"center" }}>{label}</div>
-      <div style={{ display:"flex", alignItems:"center", background:"#fff", borderRadius:8, border:`1px solid ${disabled?"#c8d4e4":"#d5c898"}`, overflow:"hidden", opacity:disabled?0.4:1, boxShadow:"0 1px 3px rgba(0,0,0,0.06)" }}>
-        <button onClick={()=>!disabled&&onChange(Math.max(min,value-1))} style={{ width:28, height:28, background:"none", border:"none", color:"#9a8050", cursor:disabled?"not-allowed":"pointer", fontSize:16, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center" }}>−</button>
-        <div style={{ width:30, textAlign:"center", fontWeight:800, color, fontFamily:"'DM Mono',monospace", fontSize:15, borderLeft:"1px solid #e8edf3", borderRight:"1px solid #e8edf3" }}>{value}</div>
-        <button onClick={()=>!disabled&&onChange(Math.min(max,value+1))} style={{ width:28, height:28, background:"none", border:"none", color:"#9a8050", cursor:disabled?"not-allowed":"pointer", fontSize:16, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center" }}>+</button>
+      <div style={{ fontSize:9, color:disabled?"#94a3b8":"#475569", textTransform:"uppercase", letterSpacing:0.8, ...M, textAlign:"center" }}>{label}</div>
+      <div style={{ display:"flex", alignItems:"center", background:"#fff", borderRadius:8, border:`1px solid ${disabled?"#c8d4e4":"#cbd5e1"}`, overflow:"hidden", opacity:disabled?0.4:1, boxShadow:"0 1px 3px rgba(0,0,0,0.06)" }}>
+        <button onClick={()=>!disabled&&onChange(Math.max(min,value-1))} style={{ width:28, height:28, background:"none", border:"none", color:"#94a3b8", cursor:disabled?"not-allowed":"pointer", fontSize:16, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center" }}>−</button>
+        <div style={{ width:30, textAlign:"center", fontWeight:800, color, fontFamily:"'Inter',system-ui,sans-serif", fontSize:15, borderLeft:"1px solid #e8edf3", borderRight:"1px solid #e8edf3" }}>{value}</div>
+        <button onClick={()=>!disabled&&onChange(Math.min(max,value+1))} style={{ width:28, height:28, background:"none", border:"none", color:"#94a3b8", cursor:disabled?"not-allowed":"pointer", fontSize:16, fontWeight:700, display:"flex", alignItems:"center", justifyContent:"center" }}>+</button>
       </div>
     </div>
   );
@@ -324,7 +324,7 @@ function Toggle({ value, options, onChange, small }) {
           flex:1, padding:small?"5px 8px":"7px 10px", border:"none", cursor:"pointer",
           fontSize:small?10:11, fontWeight:700, ...M, whiteSpace:"nowrap", transition:"all 0.15s",
           background:value===opt.value?opt.color+"22":"none",
-          color:value===opt.value?opt.color:"#7a5020",
+          color:value===opt.value?opt.color:"#475569",
           borderBottom:value===opt.value?`2px solid ${opt.color}`:"2px solid transparent",
         }}>{opt.label}</button>
       ))}
@@ -336,7 +336,7 @@ function MarginRing({ p, size=52 }) {
   const r=(size/2)-5, circ=2*Math.PI*r, col=mc(Math.max(0,p));
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#FAF4E8" strokeWidth={4.5}/>
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="#ffffff" strokeWidth={4.5}/>
       <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={col} strokeWidth={4.5}
         strokeDasharray={circ} strokeDashoffset={circ*(1-Math.max(0,Math.min(1,p)))}
         strokeLinecap="round" transform={`rotate(-90 ${size/2} ${size/2})`}/>
@@ -357,14 +357,14 @@ function Chip({ label, value, color, highlight }) {
       minWidth:110, flex:"1 1 auto",
       boxShadow: highlight ? `0 2px 8px ${color}20` : "0 1px 3px rgba(13,26,42,0.05)",
     }}>
-      <div style={{ fontSize:8, color:"#94a3b8", textTransform:"uppercase", letterSpacing:1.8, fontFamily:"'DM Mono',monospace", fontWeight:500, marginBottom:5 }}>{label}</div>
-      <div style={{ fontSize:18, fontWeight:800, color, fontFamily:"'DM Mono',monospace", lineHeight:1, letterSpacing:-0.5 }}>{value}</div>
+      <div style={{ fontSize:8, color:"#94a3b8", textTransform:"uppercase", letterSpacing:1.8, fontFamily:"'Inter',system-ui,sans-serif", fontWeight:500, marginBottom:5 }}>{label}</div>
+      <div style={{ fontSize:18, fontWeight:800, color, fontFamily:"'Inter',system-ui,sans-serif", lineHeight:1, letterSpacing:-0.5 }}>{value}</div>
     </div>
   );
 }
 
 function SL({ children }) {
-  return <div style={{ fontSize:9, color:"#5a4020", textTransform:"uppercase", letterSpacing:2, ...M, marginBottom:10 }}>{children}</div>;
+  return <div style={{ fontSize:9, color:"#475569", textTransform:"uppercase", letterSpacing:2, ...M, marginBottom:10 }}>{children}</div>;
 }
 
 function MixBadges({ nHigh, nIntense, size=22 }) {
@@ -373,9 +373,9 @@ function MixBadges({ nHigh, nIntense, size=22 }) {
       {Array(nHigh).fill("H").concat(Array(nIntense).fill("I")).concat(Array(Math.max(0,3-nHigh-nIntense)).fill(null)).map((s,i)=>(
         <div key={i} style={{ width:size, height:size, borderRadius:4, display:"flex", alignItems:"center", justifyContent:"center",
           fontSize:9, fontWeight:800, ...M,
-          background:s==="H"?"#C9921A20":s==="I"?"#D4A52020":"#FAF4E8",
+          background:s==="H"?"#C9921A20":s==="I"?"#D4A52020":"#ffffff",
           border:s==="H"?"1px solid #C9921A60":s==="I"?"1px solid #D4A52060":"1px dashed #d0dae8",
-          color:s==="H"?"#C9921A":s==="I"?"#D4A520":"#d5c898",
+          color:s==="H"?"#C9921A":s==="I"?"#D4A520":"#cbd5e1",
         }}>{s||"·"}</div>
       ))}
     </div>
@@ -435,29 +435,29 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
   const rb = t =>
     t==="net"||t==="npct"   ? (netIncome>=0 ? "#e7f4ec" : "#fcece9") :
     t==="ebitda"||t==="epct"? (ebitda>=0    ? "#e9f5ee" : "#fdedeb") :
-    t==="taxsub"            ? "#f6f0e4" :
-    t==="sub"               ? "#f0ece2" : "transparent";
+    t==="taxsub"            ? "#f1f5f9" :
+    t==="sub"               ? "#f1f5f9" : "transparent";
   // label (left cell) color — neutral and readable
   const lc = t =>
-    t==="hdr"               ? "#9a8050" :
-    t==="ebitda"||t==="net" ? "#33291a" :
-    t==="epct"||t==="npct"  ? "#6a5a40" :
-    t==="sub"||t==="rev"    ? "#33291a" :
-    t==="sl-rev"||t==="sl-labor" ? "#8a7a5a" : "#5a4838";
+    t==="hdr"               ? "#94a3b8" :
+    t==="ebitda"||t==="net" ? "#1e293b" :
+    t==="epct"||t==="npct"  ? "#64748b" :
+    t==="sub"||t==="rev"    ? "#1e293b" :
+    t==="sl-rev"||t==="sl-labor" ? "#64748b" : "#475569";
   // value (right cell) color — semantic
   const vc = t =>
     t==="net"||t==="npct"   ? (netIncome>=0 ? POS : NEG) :
     t==="ebitda"||t==="epct"? (ebitda>=0    ? POS : NEG) :
-    t==="rev"||t==="sub"    ? "#33291a" :
+    t==="rev"||t==="sub"    ? "#1e293b" :
     t==="cost"||t==="ded"||t==="fee"||t==="tax"||t==="taxsub"||t==="sl-labor" ? NEG :
-    t==="sl-rev"            ? "#6a5a30" : "#5a4838";
+    t==="sl-rev"            ? "#64748b" : "#475569";
   const bd = t => ["sub","ebitda","net","taxsub","rev"].includes(t);
   const emph = t => t==="ebitda" || t==="net";
   const fs = t => t==="ebitda"||t==="net" ? 15 : t==="epct"||t==="npct" ? 12 : t==="hdr" ? 9 : t==="sl-rev"||t==="sl-labor" ? 10 : 11.5;
   const fw = t => t==="ebitda"||t==="net" ? 800 : bd(t) ? 700 : t==="hdr" ? 600 : 400;
 
   return (
-    <div style={{ background:"#FAF4E8", borderRadius:13, border:"1px solid #d0dae8", overflow:"hidden" }}>
+    <div style={{ background:"#ffffff", borderRadius:13, border:"1px solid #d0dae8", overflow:"hidden" }}>
       <div style={{ padding:"16px 20px", borderBottom:"1px solid #d0dae8" }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:12 }}>
           <SL>{title ?? `Annual P&L — ${co.totalHomes} homes / ${co.totalClients} clients`}</SL>
@@ -471,8 +471,8 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
           <tbody>
             {rows.map((row,i)=> !row
               ? <tr key={i}><td colSpan={2} style={{ height:8 }}/></tr>
-              : <tr key={i} style={{ borderBottom: row.t==="hdr" ? "none" : "1px solid #ece7dd", background:rb(row.t) }}>
-                  <td style={{ padding: row.t==="hdr" ? "10px 12px 4px" : emph(row.t) ? "11px 12px" : "7px 12px", color:lc(row.t), fontWeight:fw(row.t), fontFamily: row.t==="hdr" ? "'DM Mono',monospace" : "'Sora',sans-serif", fontSize:fs(row.t), letterSpacing: row.t==="hdr" ? 1.5 : 0, textTransform: row.t==="hdr" ? "uppercase" : "none", borderLeft: emph(row.t) ? `3px solid ${vc(row.t)}` : "3px solid transparent" }}>{row.l}</td>
+              : <tr key={i} style={{ borderBottom: row.t==="hdr" ? "none" : "1px solid #f1f5f9", background:rb(row.t) }}>
+                  <td style={{ padding: row.t==="hdr" ? "10px 12px 4px" : emph(row.t) ? "11px 12px" : "7px 12px", color:lc(row.t), fontWeight:fw(row.t), fontFamily: row.t==="hdr" ? "'Inter',system-ui,sans-serif" : "'Inter',system-ui,sans-serif", fontSize:fs(row.t), letterSpacing: row.t==="hdr" ? 1.5 : 0, textTransform: row.t==="hdr" ? "uppercase" : "none", borderLeft: emph(row.t) ? `3px solid ${vc(row.t)}` : "3px solid transparent" }}>{row.l}</td>
                   <td style={{ padding: row.t==="hdr" ? "10px 12px 4px" : emph(row.t) ? "11px 12px" : "7px 12px", textAlign:"right", color:vc(row.t), fontWeight:fw(row.t), ...M, fontSize:fs(row.t), whiteSpace:"nowrap" }}>
                     {row.t==="hdr" ? "" : row.t==="epct"||row.t==="npct" ? row.v : typeof row.v==="number" ? (showDollars ? $k(row.v) : (annualRevNet > 0 ? pct(row.v / annualRevNet) : "—")) : ""}
                   </td>
@@ -490,9 +490,9 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
               <SL>{sec.title}</SL>
               {sec.items.map(r=>(
                 <div key={r.id} style={{ display:"flex", alignItems:"center", gap:6, marginBottom:7 }}>
-                  <span style={{ fontSize:10, color:"#5a4020", flex:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r[sec.labelKey]}</span>
+                  <span style={{ fontSize:10, color:"#475569", flex:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r[sec.labelKey]}</span>
                   <div style={{ display:"flex", alignItems:"center", gap:3, background:"#ebebeb", borderRadius:5, padding:"2px 7px", border:"1px solid #d0dae8" }}>
-                    <span style={{ fontSize:9, color:"#9a8050" }}>$</span>
+                    <span style={{ fontSize:9, color:"#94a3b8" }}>$</span>
                     <input type="number" value={r[sec.valKey]} min={0} step={sec.step}
                       onChange={e=>sec.onEdit(r.id, Number(e.target.value))}
                       style={{ width:68, background:"none", border:"none", color:"#0A3D47", ...M, fontSize:11, fontWeight:700, outline:"none", textAlign:"right" }}/>
@@ -500,7 +500,7 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
                 </div>
               ))}
               <div style={{ paddingTop:7, borderTop:"1px solid #d0dae8", display:"flex", justifyContent:"space-between", fontSize:11 }}>
-                <span style={{ color:"#5a4020" }}>{sec.totalLabel}</span>
+                <span style={{ color:"#475569" }}>{sec.totalLabel}</span>
                 <span style={{ fontWeight:800, color:"#D4A520", ...M }}>{$k(sec.total)}</span>
               </div>
             </div>
@@ -518,7 +518,7 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
                   style={{ flex:1, fontSize:10, padding:"4px 8px", borderRadius:5, cursor:"pointer", ...M,
                     border:`1px solid ${overheadMode===opt.k ? "#0E6B78" : "#d0dae8"}`,
                     background: overheadMode===opt.k ? "#0E6B78" : "transparent",
-                    color: overheadMode===opt.k ? "#FAF4E8" : "#5a4020" }}>
+                    color: overheadMode===opt.k ? "#ffffff" : "#475569" }}>
                   {opt.l}
                 </button>
               ))}
@@ -527,15 +527,15 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
             {overheadMode === 'percent' ? (
               <>
                 <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:7 }}>
-                  <span style={{ fontSize:10, color:"#5a4020", flex:1 }}>% of net revenue</span>
+                  <span style={{ fontSize:10, color:"#475569", flex:1 }}>% of net revenue</span>
                   <div style={{ display:"flex", alignItems:"center", gap:3, background:"#ebebeb", borderRadius:5, padding:"2px 7px", border:"1px solid #d0dae8" }}>
                     <input type="number" value={overheadPct} min={0} max={40} step={0.5}
                       onChange={e=>onOverheadPct?.(Number(e.target.value))}
                       style={{ width:54, background:"none", border:"none", color:"#0A3D47", ...M, fontSize:11, fontWeight:700, outline:"none", textAlign:"right" }}/>
-                    <span style={{ fontSize:9, color:"#9a8050" }}>%</span>
+                    <span style={{ fontSize:9, color:"#94a3b8" }}>%</span>
                   </div>
                 </div>
-                <div style={{ fontSize:9.5, color:"#8a7a5a", lineHeight:1.5, marginBottom:8 }}>
+                <div style={{ fontSize:9.5, color:"#64748b", lineHeight:1.5, marginBottom:8 }}>
                   Default {DEFAULT_OVERHEAD_PCT}% covers rent &amp; occupancy, insurance, admin software
                   &amp; billing systems, vehicles/travel, training &amp; compliance, professional fees,
                   office supplies, recruiting and technology — on top of the management and billing fees.
@@ -545,9 +545,9 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
               <>
                 {overhead.map(r=>(
                   <div key={r.id} style={{ display:"flex", alignItems:"center", gap:6, marginBottom:7 }}>
-                    <span style={{ fontSize:10, color:"#5a4020", flex:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r.item}</span>
+                    <span style={{ fontSize:10, color:"#475569", flex:1, overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap" }}>{r.item}</span>
                     <div style={{ display:"flex", alignItems:"center", gap:3, background:"#ebebeb", borderRadius:5, padding:"2px 7px", border:"1px solid #d0dae8" }}>
-                      <span style={{ fontSize:9, color:"#9a8050" }}>$</span>
+                      <span style={{ fontSize:9, color:"#94a3b8" }}>$</span>
                       <input type="number" value={r.amount} min={0} step={1000}
                         onChange={e=>onOvhd(r.id, Number(e.target.value))}
                         style={{ width:68, background:"none", border:"none", color:"#0A3D47", ...M, fontSize:11, fontWeight:700, outline:"none", textAlign:"right" }}/>
@@ -555,7 +555,7 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
                   </div>
                 ))}
                 {overhead.length === 0 && (
-                  <div style={{ fontSize:9.5, color:"#8a7a5a", lineHeight:1.5, marginBottom:8 }}>
+                  <div style={{ fontSize:9.5, color:"#64748b", lineHeight:1.5, marginBottom:8 }}>
                     No overhead line items yet — this company is modeling $0 of G&amp;A.
                     Switch back to Standard % to apply the {DEFAULT_OVERHEAD_PCT}% benchmark.
                   </div>
@@ -564,7 +564,7 @@ function CompanyPL({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode = 'percent
             )}
 
             <div style={{ paddingTop:7, borderTop:"1px solid #d0dae8", display:"flex", justifyContent:"space-between", fontSize:11 }}>
-              <span style={{ color:"#5a4020" }}>Total Overhead</span>
+              <span style={{ color:"#475569" }}>Total Overhead</span>
               <span style={{ fontWeight:800, color:"#D4A520", ...M }}>{$k(overheadTotal)}</span>
             </div>
           </div>
@@ -643,7 +643,7 @@ function ApprovalPill({ approval, ratio, size = "sm" }) {
       <span style={{ fontSize:big?14:10, color:approval.color, lineHeight:1 }}>{approval.icon}</span>
       <div>
         {big && <div style={{ fontSize:7, color:approval.color, textTransform:"uppercase", letterSpacing:2, ...M, opacity:0.7 }}>Intrinsic</div>}
-        <div style={{ fontSize:big?12:9, fontWeight:big?800:700, color:approval.color, fontFamily:big?"'Cinzel',serif":undefined, ...(big?{}:M) }}>
+        <div style={{ fontSize:big?12:9, fontWeight:big?800:700, color:approval.color, fontFamily:big?"'Inter',system-ui,sans-serif":undefined, ...(big?{}:M) }}>
           {approval.label}{ratio !== undefined && ratio !== null ? ` · ${(ratio*100).toFixed(0)}%` : ""}
         </div>
       </div>
@@ -655,7 +655,7 @@ function ApprovalPill({ approval, ratio, size = "sm" }) {
 function LaborRatioBar({ ratio, height = 6 }) {
   const w = Math.max(0, Math.min(1, ratio)) * 100;
   return (
-    <div style={{ position:"relative", height, background:"#e6e1d8", borderRadius:height, overflow:"hidden" }}>
+    <div style={{ position:"relative", height, background:"#e2e8f0", borderRadius:height, overflow:"hidden" }}>
       <div style={{ width:`${w}%`, height:"100%", background:laborRatioColor(ratio), borderRadius:height, transition:"width .2s" }}/>
       <div style={{ position:"absolute", left:"47%", top:0, bottom:0, width:1, background:"#0A3D4755" }}/>
     </div>
@@ -696,7 +696,7 @@ function CompanyTab({ co, mgmt, overhead, onMgmt, onOvhd, overheadMode, overhead
       {showMargin ? (
         <CompanyPL co={co} mgmt={mgmt} overhead={overhead} onMgmt={onMgmt} onOvhd={onOvhd} overheadMode={overheadMode} overheadPct={overheadPct} onOverheadMode={onOverheadMode} onOverheadPct={onOverheadPct} entityType={entityType} ownerRate={ownerRate} mgmtFeePct={mgmtFeePct} billingFeePct={billingFeePct} slBreakdown={slBreakdown} userRole={userRole}/>
       ) : (
-        <div style={{ background:"#FAF4E8", borderRadius:13, border:"1px solid #d0dae8", padding:"18px 20px", fontSize:11, color:"#7a6040", ...M }}>
+        <div style={{ background:"#ffffff", borderRadius:13, border:"1px solid #d0dae8", padding:"18px 20px", fontSize:11, color:"#64748b", ...M }}>
           Financial P&amp;L is restricted to Regional Director and above. Operational metrics remain available in the service-line tabs.
         </div>
       )}
@@ -770,7 +770,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
       {/* Header + approval badge row */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
         <div>
-          <div style={{ fontFamily: "'Cinzel',serif", fontSize: 14, color: "#0E6B78", letterSpacing: 2, marginBottom: 3 }}>Home Labor Efficiency</div>
+          <div style={{ fontFamily: "'Inter',system-ui,sans-serif", fontSize: 14, color: "#0E6B78", letterSpacing: 2, marginBottom: 3 }}>Home Labor Efficiency</div>
           <div style={{ fontSize: 10, color: "#64748b", ...M }}>Model a home's staffing ratios — all figures expressed as percentages of revenue</div>
         </div>
         {total > 0 && (
@@ -778,7 +778,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
             <span style={{ fontSize: 14, color: approval.color }}>{approval.icon}</span>
             <div>
               <div style={{ fontSize: 7, color: approval.color, textTransform: "uppercase", letterSpacing: 2, ...M, opacity: 0.7 }}>Intrinsic</div>
-              <div style={{ fontSize: 12, fontWeight: 800, color: approval.color, fontFamily: "'Cinzel',serif" }}>{approval.label}</div>
+              <div style={{ fontSize: 12, fontWeight: 800, color: approval.color, fontFamily: "'Inter',system-ui,sans-serif" }}>{approval.label}</div>
             </div>
           </div>
         )}
@@ -807,7 +807,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
             <Slider label="Night Group Hours" value={groupHrs} min={0} max={20} step={1}
               onChange={setGroupHrs} color="#f59e0b" format={v => `${v}hr`}/>
           )}
-          {allHigh && total > 0 && <div style={{ padding: "7px 12px", background: "#e6ebf3", borderRadius: 7, borderLeft: "2px solid #C9921A", fontSize: 10, color: "#7a5020" }}>All-high: 1 staff (1:{total}) → 24 labor hrs</div>}
+          {allHigh && total > 0 && <div style={{ padding: "7px 12px", background: "#e6ebf3", borderRadius: 7, borderLeft: "2px solid #C9921A", fontSize: 10, color: "#475569" }}>All-high: 1 staff (1:{total}) → 24 labor hrs</div>}
           {!allHigh && total === 1 && <div style={{ padding: "7px 12px", background: "#e6ebf3", borderRadius: 7, borderLeft: "2px solid #f87171", fontSize: 10, color: "#b04040" }}>Single intense: 1:1 all 24 hrs — grouping not possible</div>}
 
           {nIntense > 0 && (
@@ -815,7 +815,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
               <SL>Intense Billing Method</SL>
               <Toggle value={billing} onChange={setBilling} options={[
                 { value: "normal",  label: "Normal (Daily Rate)", color: "#0E6B78" },
-                { value: "blended", label: "Blended (Unit Rates)", color: "#E8C44A" },
+                { value: "blended", label: "Blended (Unit Rates)", color: "#0E6B78" },
               ]} small/>
             </div>
           )}
@@ -870,7 +870,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
             </div>
             {useGlobal
               ? <div style={{ fontSize: 13, fontWeight: 700, color: "#f87171", ...M }}>${globalWage.toFixed(2)}/hr (from global)</div>
-              : <Slider label="" value={custWage} min={12} max={32} step={0.25} onChange={setCustWage} color="#E8C44A" format={v => `$${v.toFixed(2)}/hr`}/>
+              : <Slider label="" value={custWage} min={12} max={32} step={0.25} onChange={setCustWage} color="#0E6B78" format={v => `$${v.toFixed(2)}/hr`}/>
             }
           </div>}
         </div>
@@ -886,13 +886,13 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
                 { l: "Daily Gross",    v: $d(m.gross),            c: mc(m.margin), sz: 20 },
                 { l: "Gross Margin",   v: pct(m.margin),          c: mc(m.margin), sz: 28 },
                 wageDisplayMode(userRole) !== 'hidden' && { l: "$/Labor Hr", v: `$${m.plHr.toFixed(2)}`, c: "#f59e0b", sz: 20 },
-                { l: "Annual Revenue", v: $k(m.annualRev),        c: "#6a4c10", sz: 16 },
+                { l: "Annual Revenue", v: $k(m.annualRev),        c: "#475569", sz: 16 },
                 { l: "Annual Gross",   v: $k(m.annualGross),      c: "#1d7a35", sz: 16 },
                 { l: "Annual Labor",   v: $k(m.annualLabor),      c: "#f87171", sz: 16 },
-                { l: "Labor Hrs/Day",  v: m.laborHrs + "hrs",     c: "#5a4020", sz: 16 },
+                { l: "Labor Hrs/Day",  v: m.laborHrs + "hrs",     c: "#475569", sz: 16 },
               ].filter(Boolean).map((s, i) => (
-                <div key={i} style={{ background: "#FAF4E8", borderRadius: 10, padding: "13px 15px", border: "1px solid #d0dae8" }}>
-                  <div style={{ fontSize: 9, color: "#5a4020", textTransform: "uppercase", letterSpacing: 1.5, ...M, marginBottom: 5 }}>{s.l}</div>
+                <div key={i} style={{ background: "#ffffff", borderRadius: 10, padding: "13px 15px", border: "1px solid #d0dae8" }}>
+                  <div style={{ fontSize: 9, color: "#475569", textTransform: "uppercase", letterSpacing: 1.5, ...M, marginBottom: 5 }}>{s.l}</div>
                   <div style={{ fontSize: s.sz, fontWeight: 800, color: s.c, ...M }}>{s.v}</div>
                 </div>
               ))}
@@ -930,7 +930,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>
                 {[
                   { l: "Labor Ratio",     v: pct(laborRatio),          c: lrc(laborRatio),          desc: "of revenue goes to staffing" },
-                  { l: "Labor Hrs / Day", v: m.laborHrs + "hrs",        c: "#6a4c10",                desc: "direct care hours required" },
+                  { l: "Labor Hrs / Day", v: m.laborHrs + "hrs",        c: "#475569",                desc: "direct care hours required" },
                   wageDisplayMode(userRole) !== 'hidden' && { l: "Wage Rate", v: `$${wage.toFixed(2)}/hr`, c: "#5a7498", desc: "per direct care staff hour" },
                 ].filter(Boolean).map((s, i) => (
                   <div key={i} style={{ background: "#e6ebf3", borderRadius: 9, padding: "10px 12px", border: "1px solid #d0dae8" }}>
@@ -950,15 +950,15 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
               {allHigh ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 10px", background: "#e6ebf3", borderRadius: 7 }}>
-                    <span style={{ fontSize: 11, color: "#6a4818" }}>1 staff · {total} client{total > 1 ? "s" : ""} · all 24 hrs</span>
-                    <span style={{ fontSize: 13, fontWeight: 800, color: "#6a4c10", ...M }}>{m.laborHrs}hrs{canSeeCompanyDollars(userRole) ? ` · ${$d(m.labor)}` : ""}</span>
+                    <span style={{ fontSize: 11, color: "#475569" }}>1 staff · {total} client{total > 1 ? "s" : ""} · all 24 hrs</span>
+                    <span style={{ fontSize: 13, fontWeight: 800, color: "#475569", ...M }}>{m.laborHrs}hrs{canSeeCompanyDollars(userRole) ? ` · ${$d(m.labor)}` : ""}</span>
                   </div>
                   <div style={{ fontSize: 10, color: "#64748b" }}>All-high ratio: 1 staff per {total} client{total > 1 ? "s" : ""}</div>
                 </div>
               ) : total === 1 ? (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 10px", background: "#e6ebf3", borderRadius: 7 }}>
-                  <span style={{ fontSize: 11, color: "#6a4818" }}>1:1 staffing · all 24 hrs</span>
-                  <span style={{ fontSize: 13, fontWeight: 800, color: "#6a4c10", ...M }}>24hrs{canSeeCompanyDollars(userRole) ? ` · ${$d(m.labor)}` : ""}</span>
+                  <span style={{ fontSize: 11, color: "#475569" }}>1:1 staffing · all 24 hrs</span>
+                  <span style={{ fontSize: 13, fontWeight: 800, color: "#475569", ...M }}>24hrs{canSeeCompanyDollars(userRole) ? ` · ${$d(m.labor)}` : ""}</span>
                 </div>
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -970,10 +970,10 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
                   ].filter(Boolean).map((r, i) => (
                     <div key={i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "6px 10px", background: r.bold ? "#ebebeb" : "transparent", borderRadius: r.bold ? 7 : 0, borderTop: r.bold ? "1px solid #d0dae8" : "none" }}>
                       <div>
-                        <span style={{ fontSize: 11, color: r.bold ? "#6a4c10" : "#5a7498" }}>{r.l}</span>
+                        <span style={{ fontSize: 11, color: r.bold ? "#475569" : "#5a7498" }}>{r.l}</span>
                         {r.sub && <div style={{ fontSize: 9, color: "#64748b", ...M, marginTop: 1 }}>{r.sub}</div>}
                       </div>
-                      <span style={{ fontSize: r.bold ? 15 : 12, fontWeight: r.bold ? 800 : 600, color: r.bold ? "#0A3D47" : "#6a4818", ...M }}>
+                      <span style={{ fontSize: r.bold ? 15 : 12, fontWeight: r.bold ? 800 : 600, color: r.bold ? "#0A3D47" : "#475569", ...M }}>
                         {r.hrs}hrs{canSeeCompanyDollars(userRole) ? ` · ${$d(r.cost)}` : ""}
                       </span>
                     </div>
@@ -1015,7 +1015,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
 
       {/* 5-year projection — tier 1–3 only */}
       {canSeeCompanyDollars(userRole) && (
-        <div style={{ background: "#FAF4E8", borderRadius: 12, border: "1px solid #d0dae8", overflow: "hidden" }}>
+        <div style={{ background: "#ffffff", borderRadius: 12, border: "1px solid #d0dae8", overflow: "hidden" }}>
           <div style={{ padding: "14px 20px", borderBottom: "1px solid #e0e8f0" }}>
             <SL>5-Year Projection — 5% Annual Growth</SL>
           </div>
@@ -1023,7 +1023,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
             <thead>
               <tr style={{ borderBottom: "2px solid #d0dae8" }}>
                 {["Year", "Annual Revenue", "Annual Labor", "Annual Gross", "Gross Margin"].map(h => (
-                  <th key={h} style={{ padding: "8px 14px", textAlign: "left", fontSize: 9, color: "#5a4020", textTransform: "uppercase", letterSpacing: 1, ...M }}>{h}</th>
+                  <th key={h} style={{ padding: "8px 14px", textAlign: "left", fontSize: 9, color: "#475569", textTransform: "uppercase", letterSpacing: 1, ...M }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -1033,7 +1033,7 @@ function LaborEfficiencyTab({ wage: globalWage, rates = RATES_DEF, graveyardWage
                 const mp = r.rev > 0 ? r.gross / r.rev : 0;
                 return (
                   <tr key={i} style={{ borderBottom: "1px solid #e8edf3", background: i === 0 ? "#ebebeb" : "transparent" }}>
-                    <td style={{ padding: "9px 14px", fontWeight: 700, color: "#6a4c10", ...M }}>{yr + i}{i === 0 ? " (Yr 1)" : ""}</td>
+                    <td style={{ padding: "9px 14px", fontWeight: 700, color: "#475569", ...M }}>{yr + i}{i === 0 ? " (Yr 1)" : ""}</td>
                     <td style={{ padding: "9px 14px", color: "#0A3D47", ...M }}>{$k(r.rev)}</td>
                     <td style={{ padding: "9px 14px", color: "#f87171", ...M }}>{$k(r.labor)}</td>
                     <td style={{ padding: "9px 14px", fontWeight: 700, color: mc(mp), ...M }}>{$k(r.gross)}</td>
@@ -1179,28 +1179,28 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
             return (
               <div key={h.id} onClick={()=>setSelId(h.id)} style={{
                 padding:"9px 12px", borderRadius:8, cursor:"pointer",
-                background: s ? "#fff" : "#f4f1ea",
-                border: s ? "1px solid #d0ccc4" : "1px solid #e0dbd4",
+                background: s ? "#fff" : "#f8fafc",
+                border: s ? "1px solid #cbd5e1" : "1px solid #e2e8f0",
                 borderLeft:s?`4px solid ${ap.color}`:`2px solid ${ap.color}50`,
                 boxShadow: s ? "0 2px 8px rgba(13,26,42,0.08)" : "none",
                 transition:"all 0.15s",
               }}>
                 <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-                  <span style={{ fontSize:11, fontWeight:700, color:s?"#0A3D47":"#7a6040" }}>{h.label}</span>
+                  <span style={{ fontSize:11, fontWeight:700, color:s?"#0A3D47":"#64748b" }}>{h.label}</span>
                   {showMargin && <span style={{ fontSize:11, fontWeight:700, color:mc(hm.margin), ...M }}>{pct(hm.margin)}</span>}
                 </div>
                 <div style={{ marginTop:6 }}><ApprovalPill approval={ap} ratio={ap.status==="incomplete"?undefined:ratio}/></div>
                 <div style={{ marginTop:6 }}><LaborRatioBar ratio={ratio} height={5}/></div>
                 <div style={{ display:"flex", alignItems:"center", gap:6, marginTop:6 }}>
                   <MixBadges nHigh={h.nHigh} nIntense={h.nIntense} size={18}/>
-                  <span style={{ fontSize:9, color:"#9a8050", ...M }}>{showDollars ? `${$d(hm.gross)}/day` : (showMargin ? `${pct(hm.margin)} margin` : `${h.nHigh+h.nIntense} client${h.nHigh+h.nIntense===1?'':'s'}`)}</span>
+                  <span style={{ fontSize:9, color:"#94a3b8", ...M }}>{showDollars ? `${$d(hm.gross)}/day` : (showMargin ? `${pct(hm.margin)} margin` : `${h.nHigh+h.nIntense} client${h.nHigh+h.nIntense===1?'':'s'}`)}</span>
                 </div>
               </div>
             );
           })}
         </div>
         {/* Approval summary */}
-        <div style={{ marginTop:10, padding:"12px 14px", background:"#FAF4E8", borderRadius:9, border:"1px solid #e0dbd4" }}>
+        <div style={{ marginTop:10, padding:"12px 14px", background:"#ffffff", borderRadius:9, border:"1px solid #e2e8f0" }}>
           <SL>Intrinsic Approval</SL>
           {STATUS_KEYS.filter(k=>portfolioStats.counts[k.key]).map(k=>(
             <div key={k.key} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"3px 0" }}>
@@ -1210,14 +1210,14 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
           ))}
           <div style={{ marginTop:8 }}>
             <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4 }}>
-              <span style={{ fontSize:9, color:"#5a4020", ...M }}>Labor / Revenue</span>
+              <span style={{ fontSize:9, color:"#475569", ...M }}>Labor / Revenue</span>
               <span style={{ fontSize:10, fontWeight:700, color:laborRatioColor(portfolioStats.avgLaborRatio), ...M }}>{(portfolioStats.avgLaborRatio*100).toFixed(1)}%</span>
             </div>
             <LaborRatioBar ratio={portfolioStats.avgLaborRatio}/>
           </div>
         </div>
         {/* Portfolio stats */}
-        <div style={{ marginTop:10, padding:"12px 14px", background:"#FAF4E8", borderRadius:9, border:"1px solid #e0dbd4" }}>
+        <div style={{ marginTop:10, padding:"12px 14px", background:"#ffffff", borderRadius:9, border:"1px solid #e2e8f0" }}>
           <SL>Portfolio</SL>
           {[
             ["Homes",       homes.length],
@@ -1227,7 +1227,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
             showDollars && ["Annual Gross",$k(portfolioStats.annualGross)],
           ].filter(Boolean).map(([l,v])=>(
             <div key={l} style={{ display:"flex", justifyContent:"space-between", padding:"3px 0" }}>
-              <span style={{ fontSize:10, color:"#5a4020", ...M }}>{l}</span>
+              <span style={{ fontSize:10, color:"#475569", ...M }}>{l}</span>
               <span style={{ fontSize:10, fontWeight:700, color:"#0A3D47", ...M }}>{v}</span>
             </div>
           ))}
@@ -1236,7 +1236,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
 
       {/* Right: editor */}
       {sel && m && (
-        <div style={{ background:"#FAF4E8", borderRadius:13, border:`1px solid ${showMargin?mc(m.margin)+'22':'#e0dbd4'}`, borderLeft:`3px solid ${showMargin?mc(m.margin):'#9a8050'}`, overflow:"hidden" }}>
+        <div style={{ background:"#ffffff", borderRadius:13, border:`1px solid ${showMargin?mc(m.margin)+'22':'#e2e8f0'}`, borderLeft:`3px solid ${showMargin?mc(m.margin):'#94a3b8'}`, overflow:"hidden" }}>
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"14px 20px", borderBottom:"1px solid #e0e8f0" }}>
             <div style={{ display:"flex", alignItems:"center", gap:12 }}>
               {showMargin && <MarginRing p={m.margin} size={48}/>}
@@ -1244,8 +1244,8 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                 <input value={sel.label} onChange={(canEdit || canAdd) ? e=>onUpdate(sel.id,"label",e.target.value) : undefined}
                   readOnly={!(canEdit || canAdd)}
                   placeholder="Home name"
-                  style={{ background:"none", border:"none", color:"#0A3D47", fontWeight:800, fontSize:15, fontFamily:"'Sora',sans-serif", padding:0, width:200, outline:"none", cursor: (canEdit || canAdd) ? undefined : "default" }}/>
-                <div style={{ fontSize:10, color:"#9a8050", ...M, marginTop:2 }}>
+                  style={{ background:"none", border:"none", color:"#0A3D47", fontWeight:800, fontSize:15, fontFamily:"'Inter',system-ui,sans-serif", padding:0, width:200, outline:"none", cursor: (canEdit || canAdd) ? undefined : "default" }}/>
+                <div style={{ fontSize:10, color:"#94a3b8", ...M, marginTop:2 }}>
                   {m.laborHrs}hr labor{showDollars ? ` · ${$d(m.rev)} rev` : ""}{showDollars ? ` · ${$d(m.labor)} labor cost/day` : ""}
                 </div>
               </div>
@@ -1253,7 +1253,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
             <div style={{ display:"flex", alignItems:"center", gap:12 }}>
               <div style={{ minWidth:150 }}>
                 <div style={{ display:"flex", justifyContent:"space-between", marginBottom:4 }}>
-                  <span style={{ fontSize:8, color:"#9a8050", letterSpacing:1.5, textTransform:"uppercase", ...M }}>Labor / Revenue</span>
+                  <span style={{ fontSize:8, color:"#94a3b8", letterSpacing:1.5, textTransform:"uppercase", ...M }}>Labor / Revenue</span>
                   <span style={{ fontSize:10, fontWeight:700, color:laborRatioColor(selRatio), ...M }}>{(selRatio*100).toFixed(1)}%</span>
                 </div>
                 <LaborRatioBar ratio={selRatio}/>
@@ -1278,9 +1278,9 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                 <div>
                   <div style={{ display:"flex", alignItems:"center", gap:6, marginBottom:6 }}>
                     <MixBadges nHigh={sel.nHigh} nIntense={sel.nIntense}/>
-                    <span style={{ fontSize:11, color:"#5a4020" }}>{sel.nHigh+sel.nIntense}/3 occupied</span>
+                    <span style={{ fontSize:11, color:"#475569" }}>{sel.nHigh+sel.nIntense}/3 occupied</span>
                   </div>
-                  <div style={{ fontSize:10, color:"#7a5020", lineHeight:1.6, maxWidth:260 }}>
+                  <div style={{ fontSize:10, color:"#475569", lineHeight:1.6, maxWidth:260 }}>
                     {sel.nIntense===0 && `All-high: 1 staff (1:${sel.nHigh||"—"}) all 24 hrs = 24 labor hrs`}
                     {sel.nIntense>0 && (sel.nHigh+sel.nIntense)<2 && "Single intense: 1:1 all 24 hrs, no group possible"}
                     {canGroup && `Mixed: ${sel.groupHrs}hr group night (1 staff) + ${24-sel.groupHrs}hr day (${sel.nHigh>0?Math.ceil(sel.nHigh/2)+" high staff + ":""}${sel.nIntense} intense 1:1)`}
@@ -1293,7 +1293,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
             {canGroup && (
               <div>
                 <SL>Night Group Hours</SL>
-                <div style={{ fontSize:9, color:"#7a6a4a", marginTop:-4, marginBottom:6, ...M }}>
+                <div style={{ fontSize:9, color:"#64748b", marginTop:-4, marginBottom:6, ...M }}>
                   Hours overnight when intense clients can be covered together with the high-support clients — 1 staff covers the whole home, lowering total night labor hours.
                 </div>
                 <div style={{ pointerEvents: canOperate ? "auto" : "none", opacity: canOperate ? 1 : 0.65 }}>
@@ -1305,10 +1305,10 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                     const tm=calcHome({...sel,groupHrs:gh},wage,rates,graveyardWage);
                     return (
                       <div key={gh} onClick={canOperate ? ()=>onUpdate(sel.id,"groupHrs",gh) : undefined}
-                        style={{ padding:"7px 0", background:sel.groupHrs===gh?"#e8f1fb":"#f4f1ea", borderRadius:7, border:sel.groupHrs===gh?"1px solid #0E6B7840":"1px solid #e0e8f0", cursor: canOperate ? "pointer" : "default", textAlign:"center" }}>
-                        <div style={{ fontSize:9, color:"#5a4020", ...M }}>{gh}hr</div>
+                        style={{ padding:"7px 0", background:sel.groupHrs===gh?"#e8f1fb":"#f8fafc", borderRadius:7, border:sel.groupHrs===gh?"1px solid #0E6B7840":"1px solid #e0e8f0", cursor: canOperate ? "pointer" : "default", textAlign:"center" }}>
+                        <div style={{ fontSize:9, color:"#475569", ...M }}>{gh}hr</div>
                         <div style={{ fontSize:11, fontWeight:700, color:mc(tm.margin), ...M }}>{pct(tm.margin)}</div>
-                        {showDollars && <div style={{ fontSize:9, color:"#7a5020", ...M }}>{$d(tm.gross)}</div>}
+                        {showDollars && <div style={{ fontSize:9, color:"#475569", ...M }}>{$d(tm.gross)}</div>}
                       </div>
                     );
                   })}
@@ -1318,8 +1318,8 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
             )}
 
             {/* ── Home Settings ── */}
-            <div style={{ background:"#f5f3ee", borderRadius:10, border:"1px solid #ddd8ce", padding:"14px 16px", pointerEvents: canOperate ? "auto" : "none", opacity: canOperate ? 1 : 0.65 }}>
-              <div style={{ fontSize:9, color:"#9a8050", letterSpacing:2, textTransform:"uppercase", fontWeight:700, marginBottom:12 }}>Home Settings</div>
+            <div style={{ background:"#f8fafc", borderRadius:10, border:"1px solid #e2e8f0", padding:"14px 16px", pointerEvents: canOperate ? "auto" : "none", opacity: canOperate ? 1 : 0.65 }}>
+              <div style={{ fontSize:9, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", fontWeight:700, marginBottom:12 }}>Home Settings</div>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"10px 24px" }}>
                 {wageDisplayMode(userRole) === 'dollars' && (
                   <Slider label="Staff Wage" value={wage} min={12} max={32} step={0.25}
@@ -1342,7 +1342,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                 <SL>Intense Billing</SL>
                 <Toggle value={sel.billingType} onChange={v=>onUpdate(sel.id,"billingType",v)} options={[
                   { value:"normal",  label:showDollars ? `Normal (Daily $${rates.intenseDaily.toFixed(2)})` : "Normal (Daily Rate)", color:"#0E6B78" },
-                  { value:"blended", label:"Blended (Unit Billing)",  color:"#E8C44A" },
+                  { value:"blended", label:"Blended (Unit Billing)",  color:"#0E6B78" },
                 ]}/>
               </div>
             )}
@@ -1403,13 +1403,13 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                   showWageCost   && { l:"Daily Labor",    v:$d(m.labor),             c:"#f87171" },
                   showDollars    && { l:"Daily Gross",    v:$d(m.gross),             c:mc(m.margin) },
                                     showMargin     && { l:"Margin",         v:pct(m.margin),           c:mc(m.margin) },
-                                    { l:"Labor Hrs/Day",  v:m.laborHrs+"hrs",        c:"#5a4020" },
+                                    { l:"Labor Hrs/Day",  v:m.laborHrs+"hrs",        c:"#475569" },
                   showWageCost   && { l:"$/Labor Hr",     v:`$${m.plHr.toFixed(2)}`, c:"#f59e0b" },
-                  showDollars    && { l:"Annual Revenue", v:$k(m.annualRev),         c:"#6a4c10" },
+                  showDollars    && { l:"Annual Revenue", v:$k(m.annualRev),         c:"#475569" },
                   showDollars    && { l:"Annual Gross",   v:$k(m.annualGross),       c:"#1d7a35" },
                 ].filter(Boolean).map((s,i)=>(
                   <div key={i} style={{ padding:"10px 14px", borderRight:i%4<3?"1px solid #e8edf3":"none", borderTop:i>=4?"1px solid #e8edf3":"none" }}>
-                    <div style={{ fontSize:8, color:"#9a8050", textTransform:"uppercase", letterSpacing:0.8, ...M, marginBottom:3 }}>{s.l}</div>
+                    <div style={{ fontSize:8, color:"#94a3b8", textTransform:"uppercase", letterSpacing:0.8, ...M, marginBottom:3 }}>{s.l}</div>
                     <div style={{ fontSize:13, fontWeight:700, color:s.c, ...M }}>{s.v}</div>
                   </div>
                 ))}
@@ -1418,7 +1418,7 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
 
             {/* Labor breakdown */}
             {canGroup && showWageCost && (
-              <div style={{ background:"#f4f2ec", borderRadius:10, border:"1px solid #e0e8f0", padding:"14px 16px" }}>
+              <div style={{ background:"#f8fafc", borderRadius:10, border:"1px solid #e0e8f0", padding:"14px 16px" }}>
                 <SL>Labor Breakdown</SL>
                 {[
                   { l:"🌙 Night group (1 staff)",  hrs:m.gHrs,                       cost:m.gHrs*wage },
@@ -1427,8 +1427,8 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                   { l:"📊 Total",                  hrs:m.laborHrs,                   cost:m.labor, bold:true },
                 ].filter(r=>r.hrs>0||r.bold).map((r,i)=>(
                   <div key={i} style={{ display:"flex", justifyContent:"space-between", padding:"5px 8px", background:r.bold?"#ebebeb":"transparent", borderRadius:r.bold?6:0, borderTop:r.bold?"1px solid #d0dae8":"none" }}>
-                    <span style={{ fontSize:11, color:r.bold?"#6a4c10":"#5a4020" }}>{r.l}</span>
-                    <span style={{ fontSize:11, fontWeight:r.bold?800:600, color:r.bold?"#0A3D47":"#6a4818", ...M }}>{r.hrs}hr · {$d(r.cost)}</span>
+                    <span style={{ fontSize:11, color:r.bold?"#475569":"#475569" }}>{r.l}</span>
+                    <span style={{ fontSize:11, fontWeight:r.bold?800:600, color:r.bold?"#0A3D47":"#475569", ...M }}>{r.hrs}hr · {$d(r.cost)}</span>
                   </div>
                 ))}
               </div>
@@ -1456,12 +1456,12 @@ const RATE_FIELDS = [
 function ResHabRatesTab({ rates = RATES_DEF, setRates, canEdit = true }) {
   return (
     <div style={{ maxWidth: 520 }}>
-      <div style={{ fontSize:10, color:"#9a8050", letterSpacing:2, textTransform:"uppercase", fontWeight:700, marginBottom:16 }}>
+      <div style={{ fontSize:10, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", fontWeight:700, marginBottom:16 }}>
         Reimbursement Rates
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
         {RATE_FIELDS.map(f => (
-          <div key={f.key} style={{ padding:"14px 16px", background:"#FAF4E8", borderRadius:9,
+          <div key={f.key} style={{ padding:"14px 16px", background:"#ffffff", borderRadius:9,
             border:"1px solid #e0e8f0", pointerEvents: canEdit ? "auto" : "none", opacity: canEdit ? 1 : 0.65 }}>
             <div style={{ fontSize:11, color:"#5a7498", marginBottom:8 }}>
               {f.label} <span style={{ color:"#64748b" }}>{f.unit}</span>
@@ -1492,7 +1492,7 @@ function ResHabRatesTab({ rates = RATES_DEF, setRates, canEdit = true }) {
                 </button>
               </div>
             </div>
-            <div style={{ fontSize:9, color:"#9a8050", marginTop:6 }}>Baseline: ${f.baseline}</div>
+            <div style={{ fontSize:9, color:"#94a3b8", marginTop:6 }}>Baseline: ${f.baseline}</div>
           </div>
         ))}
       </div>
@@ -1508,7 +1508,7 @@ function Sidebar({ entityType, setEntityType, ownerRate, setOwnerRate, mgmtFeePc
   const showTaxStruct = canSeeControl(userRole, 'entityType');
 
   return (
-    <div data-tour="sidebar" style={{ borderRight:"1px solid #d0dae8", padding:"16px 14px", display:"flex", flexDirection:"column", gap:18, background:"#f4f2ec", overflowY:"auto" }}>
+    <div data-tour="sidebar" style={{ borderRight:"1px solid #d0dae8", padding:"16px 14px", display:"flex", flexDirection:"column", gap:18, background:"#f8fafc", overflowY:"auto" }}>
       {showFees && (
         <div>
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom: feesOpen ? 12 : 0 }}>
@@ -1520,17 +1520,17 @@ function Sidebar({ entityType, setEntityType, ownerRate, setOwnerRate, mgmtFeePc
           {feesOpen && (
             <div style={{ display:"flex", flexDirection:"column", gap:18 }}>
               <div>
-                <Slider label="Management Fee" value={mgmtFeePct} min={1} max={12} step={0.5} onChange={setMgmtFeePct} color="#E8C44A" format={v=>`${v}%`}/>
+                <Slider label="Management Fee" value={mgmtFeePct} min={1} max={12} step={0.5} onChange={setMgmtFeePct} color="#0E6B78" format={v=>`${v}%`}/>
                 <div style={{ display:"flex", justifyContent:"space-between", marginTop:5 }}>
-                  <span style={{ fontSize:9, color:"#7a5020", ...M }}>Standard 5%</span>
-                  <span style={{ fontSize:9, color: mgmtFeePct===5?"#7a5020":"#E8C44A", fontWeight:700, ...M }}>{mgmtFeePct !== 5 ? `${mgmtFeePct > 5 ? "+" : ""}${(mgmtFeePct - 5).toFixed(1)}pp vs. standard` : "at standard"}</span>
+                  <span style={{ fontSize:9, color:"#475569", ...M }}>Standard 5%</span>
+                  <span style={{ fontSize:9, color: mgmtFeePct===5?"#475569":"#0E6B78", fontWeight:700, ...M }}>{mgmtFeePct !== 5 ? `${mgmtFeePct > 5 ? "+" : ""}${(mgmtFeePct - 5).toFixed(1)}pp vs. standard` : "at standard"}</span>
                 </div>
               </div>
               <div>
                 <Slider label="Billing Fee" value={billingFeePct} min={1} max={5} step={0.25} onChange={setBillingFeePct} color="#0A5260" format={v=>`${v}%`}/>
                 <div style={{ display:"flex", justifyContent:"space-between", marginTop:5 }}>
-                  <span style={{ fontSize:9, color:"#7a5020", ...M }}>Standard 1%</span>
-                  <span style={{ fontSize:9, color: billingFeePct===1?"#7a5020":"#C9921A", fontWeight:700, ...M }}>{billingFeePct !== 1 ? `+${(billingFeePct - 1).toFixed(2)}pp vs. standard` : "at standard"}</span>
+                  <span style={{ fontSize:9, color:"#475569", ...M }}>Standard 1%</span>
+                  <span style={{ fontSize:9, color: billingFeePct===1?"#475569":"#C9921A", fontWeight:700, ...M }}>{billingFeePct !== 1 ? `+${(billingFeePct - 1).toFixed(2)}pp vs. standard` : "at standard"}</span>
                 </div>
               </div>
             </div>
@@ -1550,21 +1550,21 @@ function Sidebar({ entityType, setEntityType, ownerRate, setOwnerRate, mgmtFeePc
             <>
               <Toggle value={entityType} onChange={setEntityType} options={[
                 { value:"ccorp",       label:"C-Corp",      color:"#0E6B78" },
-                { value:"passthrough", label:"Pass-Through", color:"#E8C44A" },
+                { value:"passthrough", label:"Pass-Through", color:"#0E6B78" },
               ]} small/>
               {entityType==="ccorp" ? (
                 <div style={{ marginTop:8, display:"flex", flexDirection:"column", gap:4 }}>
                   {[["Idaho State","5.8%","#f59e0b"],["Federal Corp","21.0%","#fb923c"],["Effective","~25.6%","#f87171"]].map(([l,r,c])=>(
                     <div key={l} style={{ display:"flex", justifyContent:"space-between", padding:"5px 8px", background:"#f0f4f8", borderRadius:6, border:"1px solid #e8edf5" }}>
-                      <span style={{ fontSize:10, color:"#5a4020", ...M }}>{l}</span>
+                      <span style={{ fontSize:10, color:"#475569", ...M }}>{l}</span>
                       <span style={{ fontSize:10, fontWeight:700, color:c, ...M }}>{r}</span>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div style={{ marginTop:8 }}>
-                  <Slider label="Owner Blended Rate" value={ownerRate} min={15} max={50} step={1} onChange={setOwnerRate} color="#E8C44A" format={v=>`${v}%`}/>
-                  <div style={{ marginTop:6, fontSize:9, color:"#9a8050", lineHeight:1.6 }}>Idaho 5.8% + federal personal. Adjust to your bracket.</div>
+                  <Slider label="Owner Blended Rate" value={ownerRate} min={15} max={50} step={1} onChange={setOwnerRate} color="#0E6B78" format={v=>`${v}%`}/>
+                  <div style={{ marginTop:6, fontSize:9, color:"#94a3b8", lineHeight:1.6 }}>Idaho 5.8% + federal personal. Adjust to your bracket.</div>
                 </div>
               )}
             </>
@@ -1574,11 +1574,11 @@ function Sidebar({ entityType, setEntityType, ownerRate, setOwnerRate, mgmtFeePc
 
       <div>
         <SL>Margin Guide</SL>
-        <div style={{ fontSize:9, color:"#5a4020", fontFamily:"'DM Mono',monospace", marginBottom:6 }}>Labor % of revenue · gross margin</div>
+        <div style={{ fontSize:9, color:"#475569", fontFamily:"'Inter',system-ui,sans-serif", marginBottom:6 }}>Labor % of revenue · gross margin</div>
         {[["approved","Efficient <47% · GM ≥45%"],["needs_review","Watch 47–58% · GM 34–45%"],["concerning","Cost-Heavy 58–62% · GM 30–34%"],["rejected","Unsustainable ≥62% · GM <30%"]].map(([k,l])=>[l,RATING_BANDS[k].color]).map(([l,c])=>(
           <div key={l} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
             <div style={{ width:9, height:9, borderRadius:3, background:c, flexShrink:0, boxShadow:`0 0 6px ${c}50` }}/>
-            <span style={{ fontSize:10, color:"#5a4020", fontFamily:"'DM Mono',monospace" }}>{l}</span>
+            <span style={{ fontSize:10, color:"#475569", fontFamily:"'Inter',system-ui,sans-serif" }}>{l}</span>
           </div>
         ))}
       </div>
@@ -1687,11 +1687,11 @@ function HourlyTab({ participants, onUpdate, onAdd, onRemove, wage, rates, setRa
           </div>
 
           {/* Reimbursement rates — edits the shared U2/U3 15-min rates (company-wide, shared with Res Hab Daily) */}
-          {canSeeControl(userRole, 'resHabRates') && <div style={{ marginTop:10, padding:"10px 12px", background:"#FAF4E8", borderRadius:9, border:"1px solid #e0e8f0", pointerEvents: canEditRates ? "auto" : "none", opacity: canEditRates ? 1 : 0.65 }}>
+          {canSeeControl(userRole, 'resHabRates') && <div style={{ marginTop:10, padding:"10px 12px", background:"#ffffff", borderRadius:9, border:"1px solid #e0e8f0", pointerEvents: canEditRates ? "auto" : "none", opacity: canEditRates ? 1 : 0.65 }}>
             <button onClick={() => setRatesOpen(o => !o)} style={{
               background:"none", border:"none", cursor:"pointer", padding:0,
               display:"flex", alignItems:"center", gap:6, width:"100%",
-              fontSize:9, color:"#9a8050", letterSpacing:2, textTransform:"uppercase", fontWeight:700,
+              fontSize:9, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", fontWeight:700,
             }}>
               <span style={{ fontSize:11, transition:"transform 200ms", transform: ratesOpen ? "rotate(90deg)" : "rotate(0deg)" }}>▶</span>
               Reimbursement Rates
@@ -1729,7 +1729,7 @@ function HourlyTab({ participants, onUpdate, onAdd, onRemove, wage, rates, setRa
                     </div>
                   </div>
                 ))}
-                <div style={{ fontSize:8.5, color:"#9a8050", ...M, lineHeight:1.5 }}>
+                <div style={{ fontSize:8.5, color:"#94a3b8", ...M, lineHeight:1.5 }}>
                   Shared with Res Hab Daily (intense individual/group add-ons).
                 </div>
               </div>
@@ -1739,12 +1739,12 @@ function HourlyTab({ participants, onUpdate, onAdd, onRemove, wage, rates, setRa
 
         {/* Editor */}
         {sel && selM && (
-          <div style={{ background:"#FAF4E8", borderRadius:13, border:`1px solid ${mc(selM.margin)}30`, borderLeft:`3px solid ${mc(selM.margin)}`, overflow:"hidden" }}>
+          <div style={{ background:"#ffffff", borderRadius:13, border:`1px solid ${mc(selM.margin)}30`, borderLeft:`3px solid ${mc(selM.margin)}`, overflow:"hidden" }}>
             {/* Header */}
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", padding:"14px 20px", borderBottom:"1px solid #d0dae8" }}>
               <div>
                 <input value={sel.name} onChange={e=>onUpdate(sel.id,"name",e.target.value)}
-                  style={{ background:"none", border:"none", color:"#0A3D47", fontWeight:800, fontSize:16, fontFamily:"'Sora',sans-serif", padding:0, outline:"none", width:220 }}/>
+                  style={{ background:"none", border:"none", color:"#0A3D47", fontWeight:800, fontSize:16, fontFamily:"'Inter',system-ui,sans-serif", padding:0, outline:"none", width:220 }}/>
                 <div style={{ fontSize:10, color:"#64748b", ...M, marginTop:3 }}>
                   {selM.totalWeeklyHrs}hr/wk authorized{showDollars ? ` · ${$k(selM.weeklyRev)}/wk revenue est.` : ""}
                 </div>
@@ -1817,31 +1817,31 @@ function HourlyTab({ participants, onUpdate, onAdd, onRemove, wage, rates, setRa
                   { l:"Hourly Individual Rate", v:`$${IU_HR.toFixed(2)}/hr (U2)`, c:"#D4A520" },
                   { l:"Hourly Group Rate",       v:`$${IG_HR.toFixed(2)}/hr (U3)`, c:"#C9921A" },
                 ].map((r,i)=>(
-                  <div key={i} style={{ padding:"8px 12px", background:"#FAF4E8", borderRadius:7, border:"1px solid #e6ddca", borderLeft:`2px solid ${r.c}` }}>
-                    <div style={{ fontSize:9, color:"#5a4838", ...M, marginBottom:2 }}>{r.l}</div>
-                    <div style={{ fontSize:12, fontWeight:700, color:"#33291a", ...M }}>{r.v}</div>
+                  <div key={i} style={{ padding:"8px 12px", background:"#ffffff", borderRadius:7, border:"1px solid #e2e8f0", borderLeft:`2px solid ${r.c}` }}>
+                    <div style={{ fontSize:9, color:"#475569", ...M, marginBottom:2 }}>{r.l}</div>
+                    <div style={{ fontSize:12, fontWeight:700, color:"#1e293b", ...M }}>{r.v}</div>
                   </div>
                 ))}
               </div>}
 
               {/* Revenue/labor breakdown */}
-              {showDollars && <div style={{ background:"#FAF4E8", borderRadius:10, border:"1px solid #d0dae8", overflow:"hidden" }}>
+              {showDollars && <div style={{ background:"#ffffff", borderRadius:10, border:"1px solid #d0dae8", overflow:"hidden" }}>
                 <div style={{ padding:"10px 14px", borderBottom:"1px solid #d0dae8" }}>
                   <SL>Annual Revenue & Labor Breakdown</SL>
                 </div>
                 <table style={{ width:"100%", borderCollapse:"collapse" }}>
                   <tbody>
                     {[
-                      { l:"Individual Hours Revenue", v:$k(selM.annualIndRev),   sub:`${selM.annualIndHrs} hrs × $${IU_HR.toFixed(2)}`, c:"#5a4838" },
-                      { l:"Group Hours Revenue",      v:$k(selM.annualGroupRev), sub:`${selM.annualGroupHrs} hrs × $${IG_HR.toFixed(2)}`, c:"#5a4838" },
-                      { l:"Total Revenue",            v:$k(selM.annualRev),      sub:null, c:"#33291a", bold:true },
+                      { l:"Individual Hours Revenue", v:$k(selM.annualIndRev),   sub:`${selM.annualIndHrs} hrs × $${IU_HR.toFixed(2)}`, c:"#475569" },
+                      { l:"Group Hours Revenue",      v:$k(selM.annualGroupRev), sub:`${selM.annualGroupHrs} hrs × $${IG_HR.toFixed(2)}`, c:"#475569" },
+                      { l:"Total Revenue",            v:$k(selM.annualRev),      sub:null, c:"#1e293b", bold:true },
                       { l:"Individual Labor Cost",    v:`(${$k(selM.annualIndLabor)})`,   sub:`1:1 staffing`, c:"#c0453a" },
                       { l:"Group Labor Cost",         v:`(${$k(selM.annualGroupLabor)})`, sub:`÷ ${sel.groupSize} participants`, c:"#c0453a" },
                       { l:"Total Labor",              v:`(${$k(selM.annualLabor)})`,      sub:null, c:"#c0453a", bold:true },
                       { l:"Gross Profit",             v:$k(selM.gross),          sub:null, c:(selM.margin>=0?"#0f7a4f":"#c0453a"), bold:true, bg:true },
                       { l:"Gross Margin",             v:pct(selM.margin),        sub:null, c:(selM.margin>=0?"#0f7a4f":"#c0453a"), bold:true, bg:true },
                     ].map((row,i)=>(
-                      <tr key={i} style={{ borderBottom:"1px solid #e6ddca", background:row.bg?(selM.gross>=0?"#e7f4ec":"#fcece9"):"transparent" }}>
+                      <tr key={i} style={{ borderBottom:"1px solid #e2e8f0", background:row.bg?(selM.gross>=0?"#e7f4ec":"#fcece9"):"transparent" }}>
                         <td style={{ padding:"7px 14px", color:row.c, fontWeight:row.bold?700:400, ...M, fontSize:12 }}>
                           {row.l}
                           {row.sub && <div style={{ fontSize:9, color:"#64748b", marginTop:2 }}>{row.sub}</div>}
@@ -1854,8 +1854,8 @@ function HourlyTab({ participants, onUpdate, onAdd, onRemove, wage, rates, setRa
               </div>}
 
               {/* Note on grouping with 24hr clients */}
-              <div style={{ padding:"10px 14px", background:"#FBF3DC", borderRadius:8, border:"1px solid #e6d9a8", fontSize:11, color:"#6a5320", lineHeight:1.7 }}>
-                <strong style={{ color:"#5a4308" }}>Note on 24-Hour Home Grouping:</strong> In rare cases, hourly participants may share evening group time with 24-hour supported living clients. When this occurs, add them to the relevant home in the Home Mix Editor (still not to exceed 3 total participants). Their revenue still bills at the unit rates above; the 24-hour clients' billing is unaffected.
+              <div style={{ padding:"10px 14px", background:"#f1f5f9", borderRadius:8, border:"1px solid #cbd5e1", fontSize:11, color:"#475569", lineHeight:1.7 }}>
+                <strong style={{ color:"#334155" }}>Note on 24-Hour Home Grouping:</strong> In rare cases, hourly participants may share evening group time with 24-hour supported living clients. When this occurs, add them to the relevant home in the Home Mix Editor (still not to exceed 3 total participants). Their revenue still bills at the unit rates above; the 24-hour clients' billing is unaffected.
               </div>
             </div>
           </div>
@@ -1948,7 +1948,7 @@ function BudgetBuilderTab({ co, hourlyTotals, wage, userRole }) {
                         <span style={{ fontSize:10, color:"#64748b" }}>$</span>
                         <input type="number" value={Math.round(amt)} min={0} step={1000}
                           onChange={e=>setCustom(c=>({...c,[cat.id]:Number(e.target.value)}))}
-                          style={{ width:90, background:"none", border:"none", color:custom[cat.id]!=null?"#E8C44A":"#0A3D47", ...M, fontSize:13, fontWeight:700, outline:"none", textAlign:"right" }}/>
+                          style={{ width:90, background:"none", border:"none", color:custom[cat.id]!=null?"#0E6B78":"#0A3D47", ...M, fontSize:13, fontWeight:700, outline:"none", textAlign:"right" }}/>
                       </div>
                     ) : (
                       <span style={{ fontSize:13, fontWeight:700, color:"#5a7498", ...M }}>
@@ -2201,7 +2201,7 @@ function FAQTab({ userRole }) {
                     width:"100%", padding:"12px 16px", background:"none", border:"none", cursor:"pointer",
                     display:"flex", justifyContent:"space-between", alignItems:"center", gap:8, textAlign:"left",
                   }}>
-                    <span style={{ fontSize:12, color:"#0A3D47", fontFamily:"'Sora',sans-serif", fontWeight:600, lineHeight:1.5 }}>{item.q}</span>
+                    <span style={{ fontSize:12, color:"#0A3D47", fontFamily:"'Inter',system-ui,sans-serif", fontWeight:600, lineHeight:1.5 }}>{item.q}</span>
                     <span style={{ color:"#0E6B78", fontSize:14, flexShrink:0 }}>{open[key]?"▲":"▼"}</span>
                   </button>
                   {open[key] && (
@@ -2255,13 +2255,13 @@ function FAQTab({ userRole }) {
             style={{
               flex:1, background:"#ffffff", border:"1px solid #c8d4e4", borderRadius:8,
               padding:"9px 14px", color:"#0A3D47", fontSize:12, outline:"none",
-              fontFamily:"'Sora',sans-serif",
+              fontFamily:"'Inter',system-ui,sans-serif",
             }}/>
           <button onClick={sendMessage} disabled={loading || !input.trim()} style={{
             padding:"9px 18px", borderRadius:8, border:"none", cursor:"pointer",
             background: input.trim() && !loading ? "#0E6B78" : "#b5c8de",
             color: input.trim() && !loading ? "#ebebeb" : "#64748b",
-            fontWeight:700, fontSize:12, fontFamily:"'Sora',sans-serif", transition:"all 0.15s",
+            fontWeight:700, fontSize:12, fontFamily:"'Inter',system-ui,sans-serif", transition:"all 0.15s",
           }}>Send</button>
         </div>
       </div>
@@ -2416,7 +2416,7 @@ function PortfolioComparison({ userRole, companies = [] }) {
       {/* Header */}
       <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
         <div>
-          <div style={{ fontFamily:"'Cinzel',serif", fontSize:14, color:"#0E6B78", letterSpacing:2, marginBottom:4 }}>Portfolio Comparison</div>
+          <div style={{ fontFamily:"'Inter',system-ui,sans-serif", fontSize:14, color:"#0E6B78", letterSpacing:2, marginBottom:4 }}>Portfolio Comparison</div>
           <div style={{ fontSize:9, color:"#64748b", textTransform:"uppercase", letterSpacing:1.5, ...M }}>
             {active.length} active · {rows.length} total companies
             <span style={{ color:"#0E6B7860", marginLeft:8 }}>· your assigned companies — live from your saved models</span>
@@ -2637,7 +2637,7 @@ function AddServiceLineButton({ existingTypes, onAdd }) {
             <div key={group.archetype} style={{ marginBottom:6 }}>
               <div style={{
                 padding:"6px 14px 4px", fontSize:9, color:"#94a3b8",
-                fontFamily:"'DM Mono',monospace", textTransform:"uppercase", letterSpacing:1.5,
+                fontFamily:"'Inter',system-ui,sans-serif", textTransform:"uppercase", letterSpacing:1.5,
               }}>{group.label}</div>
               {group.types.map(t => {
                 const existing = existingTypes.includes(t.type);
@@ -2650,7 +2650,7 @@ function AddServiceLineButton({ existingTypes, onAdd }) {
                       border:"none", background: existing ? "#f5f5f5" : "transparent",
                       cursor: existing ? "not-allowed" : "pointer",
                       color: existing ? "#94a3b8" : "#0A3D47",
-                      fontSize:12, fontFamily:"'Sora',sans-serif",
+                      fontSize:12, fontFamily:"'Inter',system-ui,sans-serif",
                     }}
                     onMouseEnter={(e) => { if (!existing) e.currentTarget.style.background = "#f7f9fc"; }}
                     onMouseLeave={(e) => { if (!existing) e.currentTarget.style.background = "transparent"; }}>
@@ -2684,8 +2684,8 @@ function CatalogPlaceholder({ type }) {
         <h2 style={{ margin:"0 0 6px", color:"#0A3D47", fontSize:18, fontWeight:700 }}>{def.label}</h2>
         <div style={{ color:"#64748b", fontSize:13, marginBottom:14 }}>{def.description}</div>
         <div style={{
-          padding:14, background:"#fffbe8", border:"1px solid #f4e4a8", borderRadius:8,
-          color:"#0A3D47", fontSize:12, fontFamily:"'DM Mono',monospace", lineHeight:1.6,
+          padding:14, background:"#fffbe8", border:"1px solid #e2e8f0", borderRadius:8,
+          color:"#0A3D47", fontSize:12, fontFamily:"'Inter',system-ui,sans-serif", lineHeight:1.6,
         }}>
           <strong>Coming soon.</strong> The full UI for this service line is on the roadmap.
           For now, the rate catalog below shows the codes and rates that apply. Once the
@@ -2698,12 +2698,12 @@ function CatalogPlaceholder({ type }) {
           <div style={{
             padding:"10px 16px", background:"#eef1f6", borderBottom:"1px solid #d0dae8",
             fontSize:10, color:"#64748b", textTransform:"uppercase", letterSpacing:1.5,
-            fontFamily:"'DM Mono',monospace",
+            fontFamily:"'Inter',system-ui,sans-serif",
           }}>
             Idaho rate catalog — {lineRates.length} codes
           </div>
           <div style={{ maxHeight:520, overflowY:"auto" }}>
-            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12, fontFamily:"'DM Mono',monospace" }}>
+            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:12, fontFamily:"'Inter',system-ui,sans-serif" }}>
               <thead style={{ position:"sticky", top:0, background:"#f7f9fc" }}>
                 <tr style={{ borderBottom:"1px solid #d0dae8" }}>
                   <th style={{ padding:"8px 12px", textAlign:"left", fontSize:10, color:"#94a3b8" }}>Code</th>
@@ -3290,7 +3290,7 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
   // than the primary UX for this case.
   if (!company) {
     return (
-      <div style={{ padding:60, textAlign:"center", fontFamily:"'Sora',sans-serif" }}>
+      <div style={{ padding:60, textAlign:"center", fontFamily:"'Inter',system-ui,sans-serif" }}>
         <h2 style={{ color:"#0A3D47", fontSize:18, marginBottom:8 }}>No company loaded</h2>
         <p style={{ color:"#64748b", fontSize:13 }}>Something went wrong loading your workspace.<br/>Try refreshing, or contact your Intrinsic administrator if this continues.</p>
       </div>
@@ -3316,16 +3316,16 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
 
   return (
     <>
-      <div style={{ fontFamily:"'Sora',sans-serif", background:"#f5f7fa", color:"#e4eaf2", minHeight:"100vh", display:"flex", flexDirection:"column" }}>
+      <div style={{ fontFamily:"'Inter',system-ui,sans-serif", background:"#f8fafc", color:"#0f172a", minHeight:"100vh", display:"flex", flexDirection:"column" }}>
 
         {/* ── Header ── */}
-        <div style={{ padding:"0 24px 0", borderBottom:"1px solid #c8d4e4", background:"linear-gradient(160deg,#e8f0fa,#f5f7fa)", flexShrink:0 }}>
-          <div style={{ height:2, background:"linear-gradient(90deg,#D4A520,#0A526080,transparent)", marginBottom:0, marginLeft:-24, marginRight:-24 }}/>
+        <div style={{ padding:"0 24px 0", borderBottom:"1px solid #e2e8f0", background:"rgba(255,255,255,0.92)", backdropFilter:"blur(8px)", position:"sticky", top:0, zIndex:30, flexShrink:0 }}>
+          
           <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:12, paddingTop:12 }}>
             <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-              <a href="/" aria-label="Intrinsic home" style={{ display:"inline-flex" }}><img src={LOGO} alt="Intrinsic Inc" style={{ height:52, width:"auto", objectFit:"contain", filter:"drop-shadow(0 2px 12px #D4A52035)", cursor:"pointer" }}/></a>
+              <a href="/" aria-label="Intrinsic home" style={{ display:"inline-flex" }}><img src={LOGO} alt="Intrinsic Inc" style={{ height:52, width:"auto", objectFit:"contain", cursor:"pointer" }}/></a>
               <div style={{ borderLeft:"1px solid #c8d4e4", paddingLeft:14 }}>
-                <div style={{ fontFamily:"'Cinzel',serif", fontSize:13, color:"#0E6B78", letterSpacing:2.5, marginBottom:3 }}>Financial Model Builder</div>
+                <div style={{ fontFamily:"'Inter',system-ui,sans-serif", fontSize:17, fontWeight:700, color:"#0f172a", letterSpacing:-0.3, marginBottom:2 }}>Financial Model Builder</div>
                 <div style={{ fontSize:9, color:"#64748b", letterSpacing:2, textTransform:"uppercase", ...M, lineHeight:1.5 }}>
                   {legacyCompanyName ? legacyCompanyName + " · " : ""}Idaho HCBS Operations
                 </div>
@@ -3334,13 +3334,13 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
               {/* Company picker — Model 1: read-only list of assigned companies, no add */}
               {config.companies.filter(c => !c.archived).length > 1 && (
                 <div data-tour="company-switcher" style={{ borderLeft:"1px solid #c8d4e4", paddingLeft:14, display:"flex", flexDirection:"column", gap:4 }}>
-                  <span style={{ fontSize:8, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", ...M, fontFamily:"'DM Mono',monospace" }}>Company</span>
+                  <span style={{ fontSize:8, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", ...M, fontFamily:"'Inter',system-ui,sans-serif" }}>Company</span>
                   <select value={config.selectedCompanyId || ""}
                     onChange={(e) => setConfig(prev => ({ ...prev, selectedCompanyId: e.target.value }))}
                     style={{
                       padding:"3px 8px", borderRadius:5, border:"1px solid #c8d4e4",
                       background:"#fff", fontSize:12, fontWeight:700, color:"#0A3D47",
-                      fontFamily:"'Sora',sans-serif", minWidth:180,
+                      fontFamily:"'Inter',system-ui,sans-serif", minWidth:180,
                     }}>
                     {config.companies.filter(c => !c.archived).map(c => (
                       <option key={c.id} value={c.id}>{c.name}</option>
@@ -3374,9 +3374,9 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
               {onSave && (canEditServiceLines(userRole) || canAddHome(userRole)) && (
                 <button data-tour="save-button" onClick={handleSave} disabled={saveStatus === "saving"} style={{
                   padding:"7px 18px", borderRadius:8, border:"none", cursor:"pointer",
-                  fontWeight:700, fontSize:11, fontFamily:"'Sora',sans-serif",
+                  fontWeight:700, fontSize:11, fontFamily:"'Inter',system-ui,sans-serif",
                   letterSpacing:0.5, transition:"background 0.2s, box-shadow 0.2s, transform 0.1s",
-                  background: saveStatus === "saved" ? "#0f4a1a" : saveStatus === "error" ? "#4a1010" : saveStatus === "saving" ? "#c8b87a" : "#0E6B78",
+                  background: saveStatus === "saved" ? "#0f4a1a" : saveStatus === "error" ? "#4a1010" : saveStatus === "saving" ? "#cbd5e1" : "#0E6B78",
                   color: saveStatus === "saved" ? "#7defa8" : saveStatus === "error" ? "#fca5a5" : saveStatus === "saving" ? "#0A2C35" : "#fff",
                   boxShadow: saveStatus === "idle" ? "0 2px 8px rgba(212,165,32,0.30)" : "none",
                 }}>
@@ -3395,21 +3395,21 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
                   {userEmail && (
                     <span style={{
                       fontSize:11, fontWeight:700, color:"#2a3f5f",
-                      fontFamily:"'Sora',sans-serif",
+                      fontFamily:"'Inter',system-ui,sans-serif",
                       overflow:"hidden", textOverflow:"ellipsis", whiteSpace:"nowrap", maxWidth:200,
                     }}>{userEmail}</span>
                   )}
                   <span style={{
                     fontSize:9, fontWeight:700, color:"#5a7498",
                     textTransform:"uppercase", letterSpacing:1,
-                    fontFamily:"'DM Mono',monospace",
+                    fontFamily:"'Inter',system-ui,sans-serif",
                   }}>{ROLE_LABELS[userRole] || userRole || 'No role'}</span>
                 </div>
               )}
               {onSignOut && (
                 <button onClick={onSignOut} style={{
                   padding:"7px 14px", borderRadius:8, cursor:"pointer",
-                  fontWeight:700, fontSize:11, fontFamily:"'Sora',sans-serif",
+                  fontWeight:700, fontSize:11, fontFamily:"'Inter',system-ui,sans-serif",
                   letterSpacing:0.5, border:"1px solid #c8d4e4",
                   background:"#fff", color:"#5a7498",
                 }}>Sign Out</button>

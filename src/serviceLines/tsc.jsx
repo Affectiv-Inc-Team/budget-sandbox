@@ -348,7 +348,7 @@ export function calcTSCScenario(config) {
 const $k = n => n.toLocaleString("en-US", { style:"currency", currency:"USD", maximumFractionDigits:0 });
 const $d = n => `$${n.toFixed(2)}`;
 const pct = n => `${(n * 100).toFixed(1)}%`;
-const M = { fontFamily:"'DM Mono',monospace" };
+const M = { fontFamily:"'Inter',system-ui,sans-serif" };
 
 const card = {
   background:"#ffffff",
@@ -369,7 +369,7 @@ const numInput = {
 
 const textInput = {
   padding:"4px 8px", border:"1px solid #c8d4e4",
-  borderRadius:5, fontSize:13, fontFamily:"'Sora',sans-serif", background:"#fff",
+  borderRadius:5, fontSize:13, fontFamily:"'Inter',system-ui,sans-serif", background:"#fff",
 };
 
 // ──────────────────────────────────────────────────────────────────────
@@ -1014,7 +1014,7 @@ function TSCProductivityTab({ config, userRole }) {
         })}
       </div>
 
-      <div style={{ marginTop:16, padding:14, background:"#fffbe8", border:"1px solid #f4e4a8", borderRadius:8, fontSize:11, color:"#0A3D47", ...M, lineHeight:1.6 }}>
+      <div style={{ marginTop:16, padding:14, background:"#fffbe8", border:"1px solid #e2e8f0", borderRadius:8, fontSize:11, color:"#0A3D47", ...M, lineHeight:1.6 }}>
         <strong>Utilization color key:</strong> green = healthy 85-105% of an FTE (160 hr/month), amber = under-loaded
         (65-85%), red = either over-capacity (&gt;105%, burnout risk) or significantly under-utilized (&lt;65%, margin
         suffers). Billable share &lt; 75% suggests admin overhead is too high for the caseload.
@@ -1402,7 +1402,7 @@ function TSCStaffingTab({ config, onUpdate, userRole }) {
             readOnly={ro}
             style={{ ...numInput, width:64, pointerEvents: ro ? "none" : "auto", opacity: ro ? 0.65 : 1 }}/>
         </div>
-        <div style={{ padding:"10px 14px", background:"#fffbe8", border:"1px solid #f4e4a8", borderRadius:8, fontSize:10, color:"#0A3D47", ...M, lineHeight:1.6, maxWidth:260 }}>
+        <div style={{ padding:"10px 14px", background:"#fffbe8", border:"1px solid #e2e8f0", borderRadius:8, fontSize:10, color:"#0A3D47", ...M, lineHeight:1.6, maxWidth:260 }}>
           <strong>Note:</strong> These fields are operational planning inputs. Face-to-face and plan dev rates inform compliance risk; churn rate informs recruitment/onboarding cost modeling; denial write-off reduces net collected revenue.
         </div>
       </div>
@@ -1459,11 +1459,11 @@ function TSCScenarioTab({ config, onUpdate, userRole, hideRates = false }) {
     <div style={{ display: hideRates ? "block" : "grid", gridTemplateColumns: hideRates ? undefined : "260px 1fr", gap:16, alignItems:"start" }}>
       {/* Left: reimbursement rates (compact — matches Home Mix Editor) */}
       {!hideRates && (canSeeControl(userRole, 'tscRates') ? (
-        <div style={{ padding:"10px 12px", background:"#FAF4E8", borderRadius:9, border:"1px solid #e0e8f0", pointerEvents: canEditRates ? "auto" : "none", opacity: canEditRates ? 1 : 0.65 }}>
+        <div style={{ padding:"10px 12px", background:"#ffffff", borderRadius:9, border:"1px solid #e0e8f0", pointerEvents: canEditRates ? "auto" : "none", opacity: canEditRates ? 1 : 0.65 }}>
           <button onClick={() => setRatesOpen(o => !o)} style={{
             background:"none", border:"none", cursor:"pointer", padding:0,
             display:"flex", alignItems:"center", gap:6, width:"100%",
-            fontSize:9, color:"#9a8050", letterSpacing:2, textTransform:"uppercase", fontWeight:700,
+            fontSize:9, color:"#94a3b8", letterSpacing:2, textTransform:"uppercase", fontWeight:700,
           }}>
             <span style={{ fontSize:11, transition:"transform 200ms", transform: ratesOpen ? "rotate(90deg)" : "rotate(0deg)" }}>▶</span>
             Reimbursement Rates

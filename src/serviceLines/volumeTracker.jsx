@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 
-const M = { fontFamily: "'DM Mono',monospace" };
+const M = { fontFamily: "'Inter',system-ui,sans-serif" };
 
 const card = {
   background: "#ffffff",
@@ -297,7 +297,7 @@ function GrowthTrendPanel({ volumeLog, activeSLs, scope, setScope, months, setMo
                 return (
                   <g key={i}>
                     <line x1={PAD_L} x2={W - PAD_R} y1={yy} y2={yy} stroke="#e6edf6" strokeWidth="1" />
-                    <text x={PAD_L - 6} y={yy + 3} textAnchor="end" fontSize="9" fill="#94a3b8" fontFamily="'DM Mono',monospace">{t}</text>
+                    <text x={PAD_L - 6} y={yy + 3} textAnchor="end" fontSize="9" fill="#94a3b8" fontFamily="'Inter',system-ui,sans-serif">{t}</text>
                   </g>
                 );
               })}
@@ -307,7 +307,7 @@ function GrowthTrendPanel({ volumeLog, activeSLs, scope, setScope, months, setMo
                 if (!showLabel) return null;
                 const [yy, mm] = p.month.split("-");
                 return (
-                  <text key={p.month} x={chart.x(i)} y={H - 8} textAnchor="middle" fontSize="8.5" fill="#94a3b8" fontFamily="'DM Mono',monospace">
+                  <text key={p.month} x={chart.x(i)} y={H - 8} textAnchor="middle" fontSize="8.5" fill="#94a3b8" fontFamily="'Inter',system-ui,sans-serif">
                     {MONTH_LABELS[+mm - 1]}{+mm === 1 || i === 0 ? ` ’${yy.slice(2)}` : ""}
                   </text>
                 );
@@ -499,7 +499,7 @@ export function VolumeTrackerTab({ shared, serviceLines, onUpsert, onDelete }) {
             <div style={labelStyle}>Notes (optional)</div>
             <input type="text" value={formNotes} onChange={e => setFormNotes(e.target.value)}
               placeholder="e.g. Mid-month census"
-              style={{ width: "100%", padding: "4px 8px", border: "1px solid #c8d4e4", borderRadius: 5, fontSize: 13, fontFamily: "'Sora',sans-serif", background: "#fff", boxSizing: "border-box" }}/>
+              style={{ width: "100%", padding: "4px 8px", border: "1px solid #c8d4e4", borderRadius: 5, fontSize: 13, fontFamily: "'Inter',system-ui,sans-serif", background: "#fff", boxSizing: "border-box" }}/>
           </div>
 
           <button onClick={handleSubmit} disabled={!hasAnyLevel}

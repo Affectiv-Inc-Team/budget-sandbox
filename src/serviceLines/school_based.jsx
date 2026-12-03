@@ -488,7 +488,7 @@ export function calcSchoolScenario(config = {}) {
 const $k  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const $r  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = n => `${(n * 100).toFixed(1)}%`;
-const M   = { fontFamily: "'DM Mono',monospace" };
+const M   = { fontFamily: "'Inter',system-ui,sans-serif" };
 
 const card = {
   background: "#ffffff", borderRadius: 10, padding: 14,
@@ -506,10 +506,10 @@ const numInput = {
 
 const textInput = {
   padding: "4px 8px", border: "1px solid #c8d4e4",
-  borderRadius: 5, fontSize: 13, fontFamily: "'Sora',sans-serif", background: "#fff",
+  borderRadius: 5, fontSize: 13, fontFamily: "'Inter',system-ui,sans-serif", background: "#fff",
 };
 
-function Stat({ label, value, color = "#5a3800" }) {
+function Stat({ label, value, color = "#334155" }) {
   return (
     <div style={{ background: "#eef1f6", borderRadius: 7, padding: "6px 12px", border: "1px solid #d0dae8" }}>
       <div style={labelStyle}>{label}</div>
@@ -552,14 +552,14 @@ function SchoolStudentRow({ s, clinician, rates, schoolYear, productivity, onUpd
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px" }}>
         <button onClick={() => setExpanded(e => !e)} style={{
           border: "none", background: "transparent", cursor: "pointer",
-          fontSize: 12, color: "#5a3800", width: 18, flexShrink: 0,
+          fontSize: 12, color: "#334155", width: 18, flexShrink: 0,
         }}>{expanded ? "▼" : "▶"}</button>
         <input type="text" value={s.name}
           onChange={e => onUpdate(s.id, "name", e.target.value)}
           readOnly={ro}
           style={{ ...textInput, flex: 1, fontSize: 12, minWidth: 100, pointerEvents: ro ? "none" : "auto", opacity: ro ? 0.65 : 1 }}/>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#5a3800", ...M }}>{$k(m.annualRev)}/yr</div>}
+          {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", ...M }}>{$k(m.annualRev)}/yr</div>}
           <div style={{ fontSize: 9, color: "#64748b", ...M }}>
             {m.billedHrsPerWk.toFixed(1)} billed · {m.clinicianHrsPerWk.toFixed(1)} clin hr/wk
           </div>
@@ -677,7 +677,7 @@ function SchoolClinicianCard({ cl, payrollBurdenPct, rates, schoolYear, producti
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
         <button onClick={() => setExpanded(e => !e)} style={{
           border: "none", background: "transparent", cursor: "pointer",
-          fontSize: 14, color: "#5a3800", width: 20,
+          fontSize: 14, color: "#334155", width: 20,
         }}>{expanded ? "▼" : "▶"}</button>
 
         <input type="text" value={cl.name}
@@ -736,7 +736,7 @@ function SchoolClinicianCard({ cl, payrollBurdenPct, rates, schoolYear, producti
 
         <div>
           <div style={labelStyle}>District</div>
-          <div style={{ fontSize: 11, color: district ? "#5a3800" : "#94a3b8", ...M, padding: "4px 0", fontWeight: 600 }}>
+          <div style={{ fontSize: 11, color: district ? "#334155" : "#94a3b8", ...M, padding: "4px 0", fontWeight: 600 }}>
             {district?.name ?? '—'}
           </div>
         </div>
@@ -776,7 +776,7 @@ function SchoolClinicianCard({ cl, payrollBurdenPct, rates, schoolYear, producti
           {canEdit && <button onClick={() => onAddStudent(cl.id)} style={{
             marginTop: 10, padding: "6px 14px",
             background: "#fff", border: "1px dashed #c8d4e4", borderRadius: 6,
-            color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+            color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
           }}>+ Add student</button>}
         </div>
       )}
@@ -906,7 +906,7 @@ export function SchoolBasedRosterTab({ config, onUpdate, userRole }) {
     <button onClick={() => addClinician(schoolId)} style={{
       marginTop: 10, padding: "6px 14px",
       background: "#fff", border: "1px dashed #c8d4e4", borderRadius: 6,
-      color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+      color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
     }}>+ Add clinician</button>
   );
 
@@ -917,8 +917,8 @@ export function SchoolBasedRosterTab({ config, onUpdate, userRole }) {
       <div key={school.id} style={{ marginBottom: 8, border: "1px solid #d0dae8", borderRadius: 8, overflow: "hidden" }}>
         <div onClick={() => toggleSchool(school.id)}
           style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#f0f4fa", cursor: "pointer" }}>
-          <span style={{ fontSize: 11, color: "#5a3800" }}>{open ? "▼" : "▶"}</span>
-          <span style={{ fontWeight: 700, fontSize: 12, color: "#5a3800", ...M }}>{school.name}</span>
+          <span style={{ fontSize: 11, color: "#334155" }}>{open ? "▼" : "▶"}</span>
+          <span style={{ fontWeight: 700, fontSize: 12, color: "#334155", ...M }}>{school.name}</span>
           <span style={{ fontSize: 10, color: "#64748b", ...M }}>{here.length} clinician{here.length !== 1 ? 's' : ''}</span>
         </div>
         {open && (
@@ -1025,7 +1025,7 @@ export function SchoolBasedRosterTab({ config, onUpdate, userRole }) {
         <button onClick={() => setSchoolsPanelOpen(o => !o)} style={{
           background: "none", border: "none", cursor: "pointer", padding: 0,
           display: "flex", alignItems: "center", gap: 6,
-          fontSize: 9, color: "#9a8050", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700, ...M,
+          fontSize: 9, color: "#94a3b8", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700, ...M,
         }}>
           <span style={{ fontSize: 11, transition: "transform 200ms", transform: schoolsPanelOpen ? "rotate(90deg)" : "rotate(0deg)" }}>▶</span>
           Manage Schools ({schools.length})
@@ -1061,7 +1061,7 @@ export function SchoolBasedRosterTab({ config, onUpdate, userRole }) {
               <button onClick={addSchool} style={{
                 marginTop: 6, padding: "5px 12px", background: "#fff",
                 border: "1px dashed #c8d4e4", borderRadius: 6,
-                color: "#5a3800", cursor: "pointer", fontSize: 11, fontWeight: 600, ...M,
+                color: "#334155", cursor: "pointer", fontSize: 11, fontWeight: 600, ...M,
               }}>+ Add school</button>
             )}
           </div>
@@ -1119,14 +1119,14 @@ export function SchoolBasedProductivityTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Clinician productivity
       </h3>
 
       <div style={{ ...card, marginBottom: 16, display: "flex", gap: 20, flexWrap: "wrap" }}>
         <div>
           <div style={labelStyle}>Billable hrs / day assumption</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#5a3800", ...M }}>{prod.billableHrsPerDay ?? 5}</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#334155", ...M }}>{prod.billableHrsPerDay ?? 5}</div>
         </div>
         <div>
           <div style={labelStyle}>Student absence rate</div>
@@ -1148,7 +1148,7 @@ export function SchoolBasedProductivityTab({ config, userRole }) {
         </div>
         <div>
           <div style={labelStyle}>Service weeks / year</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#5a3800", ...M }}>{summary.weeks}</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#334155", ...M }}>{summary.weeks}</div>
         </div>
       </div>
 
@@ -1174,7 +1174,7 @@ export function SchoolBasedProductivityTab({ config, userRole }) {
               display: "grid", gridTemplateColumns: "1.6fr 1.1fr 0.8fr 1fr 1fr 1fr 0.8fr 0.8fr",
               padding: "10px 14px", borderBottom: "1px solid #f1f5f9", alignItems: "center", fontSize: 12, ...M,
             }}>
-              <span style={{ color: "#5a3800", fontWeight: 600 }}>{cl.name}</span>
+              <span style={{ color: "#334155", fontWeight: 600 }}>{cl.name}</span>
               <span style={{ textAlign: "right", fontSize: 10, color: "#475569" }}>{disciplineLabel(cl.discipline)} · {tierLabel(cl.discipline, cl.tier)}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{cl.metrics.caseloadSize}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{cl.metrics.weeklyBilledHrs.toFixed(1)}</span>
@@ -1187,7 +1187,7 @@ export function SchoolBasedProductivityTab({ config, userRole }) {
         })}
       </div>
 
-      <div style={{ marginTop: 16, padding: 14, background: "#fffbe8", border: "1px solid #f4e4a8", borderRadius: 8, fontSize: 11, color: "#5a3800", ...M, lineHeight: 1.6 }}>
+      <div style={{ marginTop: 16, padding: 14, background: "#fffbe8", border: "1px solid #e2e8f0", borderRadius: 8, fontSize: 11, color: "#334155", ...M, lineHeight: 1.6 }}>
         <strong>School-year note:</strong> All annual figures are annualized over {summary.weeks} service weeks
         ({config.schoolYear?.weeksPerYear ?? 36} school weeks{(config.schoolYear?.esyWeeks ?? 0) > 0 ? ` + ${config.schoolYear.esyWeeks} ESY weeks` : ''}), not 52.
         The student absence rate ({prod.absenceRate ?? 10}%) directly reduces billable sessions and is applied to revenue and service hours.
@@ -1233,7 +1233,7 @@ export function SchoolBasedPLTab({ config, userRole }) {
 
   const renderClinicianRow = (cl) => (
     <div key={cl.id} style={rowStyle}>
-      <span style={{ color: "#5a3800", fontWeight: 600 }}>{cl.name}
+      <span style={{ color: "#334155", fontWeight: 600 }}>{cl.name}
         <span style={{ fontSize: 9, color: "#94a3b8", marginLeft: 6 }}>{disciplineLabel(cl.discipline)} · {tierLabel(cl.discipline, cl.tier)}</span>
       </span>
       {showDollars && <span style={{ textAlign: "right", color: "#D4A520" }}>{$k(cl.metrics.annualRev)}</span>}
@@ -1262,7 +1262,7 @@ export function SchoolBasedPLTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         School-based services line P&amp;L
       </h3>
 
@@ -1292,7 +1292,7 @@ export function SchoolBasedPLTab({ config, userRole }) {
         }
 
         {showDollars && summary.supervisionCost > 0 && (
-          <div style={{ ...rowStyle, background: "#fdf4e7", color: "#78350f" }}>
+          <div style={{ ...rowStyle, background: "#f8fafc", color: "#78350f" }}>
             <span style={{ fontStyle: "italic" }}>Clinical supervision ({config.supervision?.count ?? 0} supervisor{(config.supervision?.count ?? 0) !== 1 ? 's' : ''})</span>
             <span style={{ textAlign: "right" }}>—</span>
             <span style={{ textAlign: "right" }}>{$k(summary.supervisionCost)}</span>
@@ -1302,7 +1302,7 @@ export function SchoolBasedPLTab({ config, userRole }) {
         )}
 
         {showDollars && summary.adminStaffCost > 0 && (
-          <div style={{ ...rowStyle, background: "#fdf4e7", color: "#78350f" }}>
+          <div style={{ ...rowStyle, background: "#f8fafc", color: "#78350f" }}>
             <span style={{ fontStyle: "italic" }}>Admin staff ({(config.adminStaff ?? []).length})</span>
             <span style={{ textAlign: "right" }}>—</span>
             <span style={{ textAlign: "right" }}>{$k(summary.adminStaffCost)}</span>
@@ -1512,17 +1512,17 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
             onKeyDown={e => { if (e.key === 'Enter') commitRename(id); if (e.key === 'Escape') setRenamingId(null); }}
             style={{
               padding: "4px 10px", fontSize: 11, borderRadius: "20px 0 0 20px", ...M,
-              border: "1px solid #5a3800", background: "#5a3800", color: "#fff",
+              border: "1px solid #334155", background: "#334155", color: "#fff",
               fontWeight: 700, width: Math.max(80, renameVal.length * 7 + 20),
-              outline: "2px solid #c8a040",
+              outline: "2px solid #64748b",
             }}
           />
         ) : (
           <button onClick={() => setSelectedDistrictId(id)} style={{
             padding: "5px 14px", fontSize: 11, cursor: "pointer",
             borderRadius: id ? (canEdit ? "20px 0 0 20px" : 20) : 20, ...M,
-            border: active ? "1px solid #5a3800" : "1px solid #d0dae8",
-            background: active ? "#5a3800" : "#fff",
+            border: active ? "1px solid #334155" : "1px solid #d0dae8",
+            background: active ? "#334155" : "#fff",
             color: active ? "#fff" : "#475569",
             fontWeight: active ? 700 : 400,
           }}>{label}</button>
@@ -1530,8 +1530,8 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
         {id && canEdit && !isRenaming && active && (
           <button onClick={() => startRename(dist)} title="Rename district" style={{
             padding: "5px 6px", fontSize: 10, cursor: "pointer",
-            border: "1px solid #5a3800", borderLeft: "none", borderRight: "none",
-            background: "#5a3800", color: "#ffda80", ...M,
+            border: "1px solid #334155", borderLeft: "none", borderRight: "none",
+            background: "#334155", color: "#ffda80", ...M,
           }}>✎</button>
         )}
         {id && canEdit && (
@@ -1541,9 +1541,9 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
           }} style={{
             padding: "5px 7px", fontSize: 10, cursor: "pointer",
             borderRadius: "0 20px 20px 0", ...M,
-            border: active ? "1px solid #5a3800" : "1px solid #d0dae8",
+            border: active ? "1px solid #334155" : "1px solid #d0dae8",
             borderLeft: "none",
-            background: active ? "#5a3800" : "#fff",
+            background: active ? "#334155" : "#fff",
             color: active ? "#ffb" : "#cf6e6e",
           }}>✕</button>
         )}
@@ -1554,7 +1554,7 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-        <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
+        <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
           Idaho School-Based Rate Schedule
         </h3>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -1598,8 +1598,8 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
             onClick={() => setSelectedSchoolId(null)}
             style={{
               padding: "4px 10px", fontSize: 10, cursor: "pointer", borderRadius: 15, ...M,
-              border: selectedSchoolId === null ? "1px solid #5a3800" : "1px solid #d0dae8",
-              background: selectedSchoolId === null ? "#5a3800" : "#fff",
+              border: selectedSchoolId === null ? "1px solid #334155" : "1px solid #d0dae8",
+              background: selectedSchoolId === null ? "#334155" : "#fff",
               color: selectedSchoolId === null ? "#fff" : "#475569",
               fontWeight: selectedSchoolId === null ? 600 : 400,
             }}
@@ -1610,8 +1610,8 @@ export function SchoolBasedRateScheduleTab({ config, onUpdate, userRole }) {
               onClick={() => setSelectedSchoolId(sc.id)}
               style={{
                 padding: "4px 10px", fontSize: 10, cursor: "pointer", borderRadius: 15, ...M,
-                border: selectedSchoolId === sc.id ? "1px solid #5a3800" : "1px solid #d0dae8",
-                background: selectedSchoolId === sc.id ? "#5a3800" : "#fff",
+                border: selectedSchoolId === sc.id ? "1px solid #334155" : "1px solid #d0dae8",
+                background: selectedSchoolId === sc.id ? "#334155" : "#fff",
                 color: selectedSchoolId === sc.id ? "#fff" : "#475569",
                 fontWeight: selectedSchoolId === sc.id ? 600 : 400,
               }}
@@ -1676,7 +1676,7 @@ export function SchoolBasedStaffingTab({ config, onUpdate, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Administrative & management staffing
       </h3>
 
@@ -1686,7 +1686,7 @@ export function SchoolBasedStaffingTab({ config, onUpdate, userRole }) {
           <div style={{ display: "flex", gap: 16 }}>
             <div>
               <div style={labelStyle}>Admin staff count</div>
-              <div style={{ fontSize: 18, fontWeight: 800, color: "#5a3800", ...M }}>{(config.adminStaff ?? []).length}</div>
+              <div style={{ fontSize: 18, fontWeight: 800, color: "#334155", ...M }}>{(config.adminStaff ?? []).length}</div>
             </div>
             {showCosts && (
               <div>
@@ -1697,7 +1697,7 @@ export function SchoolBasedStaffingTab({ config, onUpdate, userRole }) {
           </div>
           {canEdit && <button onClick={addStaff} style={{
             padding: "6px 14px", background: "#fff", border: "1px dashed #c8d4e4",
-            borderRadius: 6, color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+            borderRadius: 6, color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
           }}>+ Add staff</button>}
         </div>
 
@@ -1764,7 +1764,7 @@ export function SchoolBasedStaffingTab({ config, onUpdate, userRole }) {
       </div>
 
       {/* Productivity assumptions */}
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Productivity assumptions
       </h3>
 
@@ -1878,11 +1878,11 @@ export function SchoolBasedScenarioTab({ config, onUpdate, userRole }) {
     <div style={{ display: "grid", gridTemplateColumns: "260px 1fr", gap: 16, alignItems: "start" }}>
       {/* Left: reimbursement rate overrides */}
       {canEdit ? (
-        <div style={{ padding: "10px 12px", background: "#f8f6f0", borderRadius: 9, border: "1px solid #e0e8f0" }}>
+        <div style={{ padding: "10px 12px", background: "#f8fafc", borderRadius: 9, border: "1px solid #e0e8f0" }}>
           <button onClick={() => setRatesOpen(o => !o)} style={{
             background: "none", border: "none", cursor: "pointer", padding: 0,
             display: "flex", alignItems: "center", gap: 6, width: "100%",
-            fontSize: 9, color: "#9a8050", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700,
+            fontSize: 9, color: "#94a3b8", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700,
           }}>
             <span style={{ fontSize: 11, transition: "transform 200ms", transform: ratesOpen ? "rotate(90deg)" : "rotate(0deg)" }}>▶</span>
             Reimbursement Rates
@@ -1902,7 +1902,7 @@ export function SchoolBasedScenarioTab({ config, onUpdate, userRole }) {
                         <span style={{ fontSize: 10, color: "#64748b" }}>$</span>
                         <input type="number" step="0.01" value={val}
                           onChange={e => setRate(key, parseFloat(e.target.value) || 0)}
-                          style={{ width: 60, fontSize: 12, fontWeight: 600, color: "#5a3800",
+                          style={{ width: 60, fontSize: 12, fontWeight: 600, color: "#334155",
                             background: "#f8f8f8", border: "1px solid #d0dae8", borderRadius: 5,
                             padding: "3px 6px", textAlign: "right" }}/>
                       </div>
@@ -1936,7 +1936,7 @@ export function SchoolBasedScenarioTab({ config, onUpdate, userRole }) {
 
       {/* Right: scenario modeling */}
       <div>
-        <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+        <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
           Scenario modeling
         </h3>
 
@@ -1987,7 +1987,7 @@ export function SchoolBasedScenarioTab({ config, onUpdate, userRole }) {
               padding: "10px 14px", borderBottom: "1px solid #f1f5f9", fontSize: 12, ...M,
             }}>
               <span style={{ color: "#475569" }}>{label}</span>
-              <span style={{ textAlign: "right", color: "#5a3800" }}>{fmt(b)}</span>
+              <span style={{ textAlign: "right", color: "#334155" }}>{fmt(b)}</span>
               <span style={{ textAlign: "right", color: "#D4A520", fontWeight: 700 }}>{fmt(scen)}</span>
               <span style={{ textAlign: "right", color: deltaColor(d), fontWeight: 700 }}>{fmtD(d)}</span>
             </div>
@@ -2015,8 +2015,8 @@ export function SchoolBasedCurrentServicesTab({ config, onUpdate, userRole }) {
         {[['clinicians', '👤 Clinicians'], ['participants', '👥 Participants']].map(([id, label]) => (
           <button key={id} onClick={() => setInnerTab(id)} style={{
             padding: "5px 16px", borderRadius: 20, fontSize: 11, cursor: "pointer", ...M,
-            border: innerTab === id ? "1px solid #5a3800" : "1px solid #d0dae8",
-            background: innerTab === id ? "#5a3800" : "#fff",
+            border: innerTab === id ? "1px solid #334155" : "1px solid #d0dae8",
+            background: innerTab === id ? "#334155" : "#fff",
             color: innerTab === id ? "#fff" : "#475569",
             fontWeight: innerTab === id ? 700 : 400,
           }}>{label}</button>
@@ -2138,7 +2138,7 @@ export function SchoolBasedParticipantsTab({ config, onUpdate, userRole }) {
         {hasClinician
           ? <button onClick={() => addParticipant(school.id)} style={{
               padding: "6px 14px", background: "#fff", border: "1px dashed #c8d4e4",
-              borderRadius: 6, color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+              borderRadius: 6, color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
             }}>+ Add participant</button>
           : <div style={{ fontSize: 10, color: "#94a3b8", ...M }}>
               Assign a clinician to this school in the Roster tab to add participants.
@@ -2154,8 +2154,8 @@ export function SchoolBasedParticipantsTab({ config, onUpdate, userRole }) {
       <div key={school.id} style={{ marginBottom: 8, border: "1px solid #d0dae8", borderRadius: 8, overflow: "hidden" }}>
         <div onClick={() => toggleSchool(school.id)}
           style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#f0f4fa", cursor: "pointer" }}>
-          <span style={{ fontSize: 11, color: "#5a3800" }}>{open ? "▼" : "▶"}</span>
-          <span style={{ fontWeight: 700, fontSize: 12, color: "#5a3800", ...M }}>{school.name}</span>
+          <span style={{ fontSize: 11, color: "#334155" }}>{open ? "▼" : "▶"}</span>
+          <span style={{ fontWeight: 700, fontSize: 12, color: "#334155", ...M }}>{school.name}</span>
           <span style={{ fontSize: 10, color: "#64748b", ...M }}>{studentsHere.length} student{studentsHere.length !== 1 ? 's' : ''}</span>
         </div>
         {open && (
@@ -2215,7 +2215,7 @@ export function SchoolBasedParticipantsTab({ config, onUpdate, userRole }) {
         <button onClick={() => setSchoolsPanelOpen(o => !o)} style={{
           background: "none", border: "none", cursor: "pointer", padding: 0,
           display: "flex", alignItems: "center", gap: 6,
-          fontSize: 9, color: "#9a8050", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700, ...M,
+          fontSize: 9, color: "#94a3b8", letterSpacing: 2, textTransform: "uppercase", fontWeight: 700, ...M,
         }}>
           <span style={{ fontSize: 11, transition: "transform 200ms", transform: schoolsPanelOpen ? "rotate(90deg)" : "rotate(0deg)" }}>▶</span>
           Manage Schools ({schools.length})
@@ -2251,7 +2251,7 @@ export function SchoolBasedParticipantsTab({ config, onUpdate, userRole }) {
               <button onClick={addSchool} style={{
                 marginTop: 6, padding: "5px 12px", background: "#fff",
                 border: "1px dashed #c8d4e4", borderRadius: 6,
-                color: "#5a3800", cursor: "pointer", fontSize: 11, fontWeight: 600, ...M,
+                color: "#334155", cursor: "pointer", fontSize: 11, fontWeight: 600, ...M,
               }}>+ Add school</button>
             )}
           </div>

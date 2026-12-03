@@ -344,7 +344,7 @@ export function calcChildrensDDAService(config) {
 const $k  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const $r  = n => n.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pct = n => `${(n * 100).toFixed(1)}%`;
-const M   = { fontFamily: "'DM Mono',monospace" };
+const M   = { fontFamily: "'Inter',system-ui,sans-serif" };
 
 const card = {
   background: "#ffffff", borderRadius: 10, padding: 14,
@@ -362,10 +362,10 @@ const numInput = {
 
 const textInput = {
   padding: "4px 8px", border: "1px solid #c8d4e4",
-  borderRadius: 5, fontSize: 13, fontFamily: "'Sora',sans-serif", background: "#fff",
+  borderRadius: 5, fontSize: 13, fontFamily: "'Inter',system-ui,sans-serif", background: "#fff",
 };
 
-function Stat({ label, value, color = "#5a3800" }) {
+function Stat({ label, value, color = "#334155" }) {
   return (
     <div style={{ background: "#eef1f6", borderRadius: 7, padding: "6px 12px", border: "1px solid #d0dae8" }}>
       <div style={labelStyle}>{label}</div>
@@ -405,7 +405,7 @@ function DDAParticipantRow({ p, tier, rates, onUpdate, onRemove, userRole, canEd
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px" }}>
         <button onClick={() => setExpanded(e => !e)} style={{
           border: "none", background: "transparent", cursor: "pointer",
-          fontSize: 12, color: "#5a3800", width: 18, flexShrink: 0,
+          fontSize: 12, color: "#334155", width: 18, flexShrink: 0,
         }}>{expanded ? "▼" : "▶"}</button>
         <input type="text" value={p.name}
           onChange={e => onUpdate(p.id, "name", e.target.value)}
@@ -419,7 +419,7 @@ function DDAParticipantRow({ p, tier, rates, onUpdate, onRemove, userRole, canEd
           {DDA_PHASES.map(ph => <option key={ph} value={ph}>{DDA_PHASE_LABELS[ph]}</option>)}
         </select>
         <div style={{ textAlign: "right", flexShrink: 0 }}>
-          {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#5a3800", ...M }}>{$k(m.monthlyRev)}/mo</div>}
+          {canSeeCompanyDollars(userRole) && <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", ...M }}>{$k(m.monthlyRev)}/mo</div>}
           <div style={{ fontSize: 9, color: "#64748b", ...M }}>
             {m.billedHrsPerMonth.toFixed(1)} billed · {m.providerHrsPerMonth.toFixed(1)} prov hr/mo
           </div>
@@ -552,7 +552,7 @@ function DDAProviderCard({ pv, payrollBurdenPct, rates, onUpdate, onRemove, onAd
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
         <button onClick={() => setExpanded(e => !e)} style={{
           border: "none", background: "transparent", cursor: "pointer",
-          fontSize: 14, color: "#5a3800", width: 20,
+          fontSize: 14, color: "#334155", width: 20,
         }}>{expanded ? "▼" : "▶"}</button>
 
         <input type="text" value={pv.name}
@@ -623,7 +623,7 @@ function DDAProviderCard({ pv, payrollBurdenPct, rates, onUpdate, onRemove, onAd
           {canEdit && <button onClick={() => onAddParticipant(pv.id)} style={{
             marginTop: 10, padding: "6px 14px",
             background: "#fff", border: "1px dashed #c8d4e4", borderRadius: 6,
-            color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
+            color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 600, ...M,
           }}>+ Add participant</button>}
         </div>
       )}
@@ -766,7 +766,7 @@ export function ChildrensDDARosterTab({ config, onUpdate, userRole }) {
       {canEdit && <button onClick={addProvider} style={{
         marginTop: 16, padding: "8px 18px",
         background: "#D4A520", border: "none", borderRadius: 6,
-        color: "#5a3800", cursor: "pointer", fontSize: 12, fontWeight: 700, ...M,
+        color: "#334155", cursor: "pointer", fontSize: 12, fontWeight: 700, ...M,
       }}>+ Add provider</button>}
     </div>
   );
@@ -789,14 +789,14 @@ export function ChildrensDDAProductivityTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Provider productivity
       </h3>
 
       <div style={{ ...card, marginBottom: 16, display: "flex", gap: 20, flexWrap: "wrap" }}>
         <div>
           <div style={labelStyle}>Billable hrs / day assumption</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#5a3800", ...M }}>{prod.billableHrsPerDay ?? 5.5}</div>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#334155", ...M }}>{prod.billableHrsPerDay ?? 5.5}</div>
         </div>
         <div>
           <div style={labelStyle}>Cancellation rate</div>
@@ -818,7 +818,7 @@ export function ChildrensDDAProductivityTab({ config, userRole }) {
         </div>
         <div>
           <div style={labelStyle}>Supervision ratio</div>
-          <div style={{ fontSize: 20, fontWeight: 800, color: "#5a3800", ...M }}>
+          <div style={{ fontSize: 20, fontWeight: 800, color: "#334155", ...M }}>
             {summary.providerCount} : {summary.supervisorCount}
           </div>
         </div>
@@ -846,7 +846,7 @@ export function ChildrensDDAProductivityTab({ config, userRole }) {
               display: "grid", gridTemplateColumns: "1.6fr 0.7fr 1fr 1fr 1fr 1fr 0.8fr 0.8fr",
               padding: "10px 14px", borderBottom: "1px solid #f1f5f9", alignItems: "center", fontSize: 12, ...M,
             }}>
-              <span style={{ color: "#5a3800", fontWeight: 600 }}>{pv.name}</span>
+              <span style={{ color: "#334155", fontWeight: 600 }}>{pv.name}</span>
               <span style={{ textAlign: "right", fontSize: 10, color: "#475569" }}>{TIER_LABELS[pv.tier] ?? pv.tier}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{pv.metrics.caseloadSize}</span>
               <span style={{ textAlign: "right", color: "#334155" }}>{pv.metrics.monthlyBillable.toFixed(1)}</span>
@@ -859,7 +859,7 @@ export function ChildrensDDAProductivityTab({ config, userRole }) {
         })}
       </div>
 
-      <div style={{ marginTop: 16, padding: 14, background: "#fffbe8", border: "1px solid #f4e4a8", borderRadius: 8, fontSize: 11, color: "#5a3800", ...M, lineHeight: 1.6 }}>
+      <div style={{ marginTop: 16, padding: 14, background: "#fffbe8", border: "1px solid #e2e8f0", borderRadius: 8, fontSize: 11, color: "#334155", ...M, lineHeight: 1.6 }}>
         {(() => {
           const supCount   = summary.supervisorCount;
           const ratioBase  = Math.max(1, supCount);
@@ -914,7 +914,7 @@ export function ChildrensDDAPLTab({ config, userRole }) {
 
   const renderProviderRow = (pv) => (
     <div key={pv.id} style={rowStyle}>
-      <span style={{ color: "#5a3800", fontWeight: 600 }}>{pv.name}
+      <span style={{ color: "#334155", fontWeight: 600 }}>{pv.name}
         <span style={{ fontSize: 9, color: "#94a3b8", marginLeft: 6 }}>{TIER_LABELS[pv.tier] ?? pv.tier}</span>
       </span>
       {showDollars && <span style={{ textAlign: "right", color: "#D4A520" }}>{$k(pv.metrics.annualRev)}</span>}
@@ -943,7 +943,7 @@ export function ChildrensDDAPLTab({ config, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 14px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Children's DDA service line P&amp;L
       </h3>
 
@@ -973,7 +973,7 @@ export function ChildrensDDAPLTab({ config, userRole }) {
         }
 
         {showDollars && (
-          <div style={{ ...rowStyle, background: "#fdf4e7", color: "#78350f" }}>
+          <div style={{ ...rowStyle, background: "#f8fafc", color: "#78350f" }}>
             <span style={{ fontStyle: "italic" }}>Clinical supervision ({summary.supervisorCount} supervisor{summary.supervisorCount !== 1 ? 's' : ''})</span>
             <span style={{ textAlign: "right" }}>—</span>
             <span style={{ textAlign: "right" }}>{$k(summary.supervisionCost)}</span>
@@ -1031,7 +1031,7 @@ export function ChildrensDDARateScheduleTab({ config, onUpdate, userRole }) {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-        <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
+        <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: 0, letterSpacing: 1, textTransform: "uppercase" }}>
           Idaho CHIS Rate Schedule
         </h3>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -1184,7 +1184,7 @@ export function ChildrensDDAParticipantsTab({ config, onUpdate, userRole }) {
         {rows.map(({ p, pv }) => (
           <div key={p.id}>
             <div style={{ ...labelStyle, fontSize: 9, marginBottom: 2, marginLeft: 2 }}>
-              Provider: <span style={{ color: "#5a3800" }}>{pv.name}</span> · {TIER_LABELS[pv.tier] ?? pv.tier}
+              Provider: <span style={{ color: "#334155" }}>{pv.name}</span> · {TIER_LABELS[pv.tier] ?? pv.tier}
             </div>
             <DDAParticipantRow p={p} tier={pv.tier} rates={rates}
               onUpdate={(id, f, v) => crud.updateParticipant(pv.id, id, f, v)}
@@ -1290,7 +1290,7 @@ export function ChildrensDDACaseloadTab({ config, onUpdate, userRole }) {
             style={{ ...textInput, fontWeight: 700, fontSize: 13, minWidth: 140, color: "#141d2c", pointerEvents: ro ? "none" : "auto", opacity: ro ? 0.8 : 1 }}/>
           {wageDisplayMode(userRole) === 'dollars' && (
             <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-              <span style={{ ...labelStyle, color: "#c8b06a" }}>Salary</span>
+              <span style={{ ...labelStyle, color: "#cbd5e1" }}>Salary</span>
               <input type="number" min={30000} max={200000} step={1000} value={sup.salary ?? 65000}
                 onChange={e => updateSupervisor(sup.id, "salary", +e.target.value)}
                 readOnly={ro}
@@ -1302,7 +1302,7 @@ export function ChildrensDDACaseloadTab({ config, onUpdate, userRole }) {
             {' '}· ratio {counts.providers}:1 {over ? "⚠️" : ""}
           </span>
           {canEdit && <button onClick={() => removeSupervisor(sup.id)} style={{
-            marginLeft: "auto", border: "1px solid #5a3800", background: "transparent",
+            marginLeft: "auto", border: "1px solid #334155", background: "transparent",
             color: "#D4A520", padding: "3px 9px", borderRadius: 5, fontSize: 10, cursor: "pointer", ...M,
           }}>Remove</button>}
         </div>
@@ -1386,8 +1386,8 @@ export function ChildrensDDACurrentServicesTab({ config, onUpdate, userRole }) {
         {[['providers', '👤 Providers'], ['participants', '👥 Participants']].map(([id, label]) => (
           <button key={id} onClick={() => setInnerTab(prev => prev === id ? null : id)} style={{
             padding: "5px 16px", borderRadius: 20, fontSize: 11, cursor: "pointer", ...M,
-            border: innerTab === id ? "1px solid #5a3800" : "1px solid #d0dae8",
-            background: innerTab === id ? "#5a3800" : "#fff",
+            border: innerTab === id ? "1px solid #334155" : "1px solid #d0dae8",
+            background: innerTab === id ? "#334155" : "#fff",
             color: innerTab === id ? "#fff" : "#475569",
             fontWeight: innerTab === id ? 700 : 400,
           }}>{label}</button>
@@ -1406,7 +1406,7 @@ export function ChildrensDDACurrentServicesTab({ config, onUpdate, userRole }) {
         <div style={{ ...labelStyle, fontSize: 10, alignSelf: "center" }}>Productivity</div>
         <div>
           <div style={labelStyle}>Billable hr/day</div>
-          <div style={{ fontSize: 15, fontWeight: 800, color: "#5a3800", ...M }}>{prod.billableHrsPerDay ?? 5.5}</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: "#334155", ...M }}>{prod.billableHrsPerDay ?? 5.5}</div>
         </div>
         <div>
           <div style={labelStyle}>Cancellation</div>
@@ -1423,7 +1423,7 @@ export function ChildrensDDACurrentServicesTab({ config, onUpdate, userRole }) {
           </div>
           <div>
             <div style={labelStyle}>Avg billable share</div>
-            <div style={{ fontSize: 15, fontWeight: 800, color: "#5a3800", ...M }}>{pct(avgBillable)}</div>
+            <div style={{ fontSize: 15, fontWeight: 800, color: "#334155", ...M }}>{pct(avgBillable)}</div>
           </div>
           <div>
             <div style={labelStyle}>Supervision ratio</div>
@@ -1529,7 +1529,7 @@ export function ChildrensDDASandboxTab({ config, onUpdate, userRole }) {
 
   return (
     <div>
-      <h3 style={{ ...M, fontSize: 14, color: "#5a3800", margin: "0 0 4px 0", letterSpacing: 1, textTransform: "uppercase" }}>
+      <h3 style={{ ...M, fontSize: 14, color: "#334155", margin: "0 0 4px 0", letterSpacing: 1, textTransform: "uppercase" }}>
         Sandbox — scenario modeling
       </h3>
       <p style={{ fontSize: 11, color: "#64748b", margin: "0 0 16px 0", lineHeight: 1.6 }}>
@@ -1570,7 +1570,7 @@ export function ChildrensDDASandboxTab({ config, onUpdate, userRole }) {
               <button onClick={applyToModel} style={{
                 flex: 1, padding: "6px 0", fontSize: 10, cursor: "pointer",
                 border: "none", borderRadius: 5, background: "#D4A520",
-                color: "#5a3800", fontWeight: 700, ...M,
+                color: "#334155", fontWeight: 700, ...M,
               }}>Apply to model</button>
             )}
           </div>
