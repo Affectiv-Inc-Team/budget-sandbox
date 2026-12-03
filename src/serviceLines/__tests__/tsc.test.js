@@ -517,3 +517,27 @@ describe("calcTSCScenario", () => {
     expect(result.scenario.totalCaseload).toBe(5);
   });
 });
+
+import { bulkAddParticipants, parseBulkNames } from "../tsc.jsx";
+describe("bulk add participants", () => {
+  const cfg = { defaultUnitsPerParticipant: 16, coordinators: [
+    { id: "a", name: "A", participants: [{ id: "p1" }, { id: "p2" }] },
+    { id: "b", name: "B", participants: [] },
+  ] };
+  it("parses one name per line or comma", () => {
+    expect(parseBulkNames("Jane\nJohn, Ann")).toEqual(["Jane", "John", "Ann"]);
+  });
+  it("a bare number adds that many numbered participants", () => {
+    expect(parseBulkNames("3", 5)).toEqual(["Participant 5", "Participant 6", "Participant 7"]);
+  });
+  it("adds all to the chosen coordinator", () => {
+    const out = bulkAddParticipants(cfg, ["x", "y"], "b");
+    expect(out.coordinators[1].participants.map(p => p.name)).toEqual(["x", "y"]);
+    expect(out.coordinators[0].participants).toHaveLength(2);
+  });
+  it("spread evenly fills the lightest caseload first", () => {
+    const out = bulkAddParticipants(cfg, ["1", "2", "3", "4"], "spread");
+    expect(out.coordinators[0].participants).toHaveLength(3);
+    expect(out.coordinators[1].participants).toHaveLength(3);
+  });
+});

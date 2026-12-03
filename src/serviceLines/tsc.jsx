@@ -822,6 +822,76 @@ function TSCCoordinatorsTab({ config, onUpdate, userRole }) {
 // ──────────────────────────────────────────────────────────────────────
 // Participants tab — flat cross-coordinator participant list
 // ──────────────────────────────────────────────────────────────────────
+
+// Bulk-add participants (new-agency onboarding). `names` is a list of names;
+// target is a coordinator id or "spread" to round-robin across coordinators,
+// starting with whoever has the fewest participants.
+export function bulkAddParticipants(config, names, target = "spread") {
+  const coords = config.coordinators ?? [];
+  const clean = (names ?? []).map(n => String(n).trim()).filter(Boolean);
+  if (!coords.length || !clean.length) return config;
+  const adds = Object.fromEntries(coords.map(c => [c.id, []]));
+  const counts = Object.fromEntries(coords.map(c => [c.id, (c.participants ?? []).length]));
+  clean.forEach(name => {
+    let id = target;
+    if (target === "spread" || !adds[target]) {
+      id = coords.reduce((best, c) => counts[c.id] < counts[best] ? c.id : best, coords[0].id);
+    }
+    adds[id].push(mkParticipant(name, config.defaultUnitsPerParticipant));
+    counts[id] += 1;
+  });
+  return { ...config, coordinators: coords.map(c => adds[c.id].length ? { ...c, participants: [...(c.participants ?? []), ...adds[c.id]] } : c) };
+}
+
+// Turns pasted text into names; a bare number N means "N unnamed participants".
+export function parseBulkNames(text, startIndex = 1) {
+  const t = String(text ?? "").trim();
+  if (/^\d+$/.test(t)) {
+    const n = Math.min(+t, 500);
+    return Array.from({ length: n }, (_, i) => `Participant ${startIndex + i}`);
+  }
+  return t.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+}
+
+function BulkAddParticipants({ config, onUpdate, startIndex }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [target, setTarget] = useState("spread");
+  const names = parseBulkNames(text, startIndex);
+  const box = { background:"#fff", border:"1px solid #e2e8f0", borderRadius:12, padding:16, marginTop:12 };
+  if (!open) return (
+    <button onClick={() => setOpen(true)} style={{ marginTop:4, marginLeft:8, padding:"8px 18px", background:"#fff", border:"1px solid #cbd5e1", borderRadius:6, color:"#0E6B78", cursor:"pointer", fontSize:12, fontWeight:700, ...M }}>
+      + Add several at once
+    </button>
+  );
+  return (
+    <div style={box}>
+      <div style={{ fontSize:14, fontWeight:700, color:"#0f172a", marginBottom:4 }}>Add several participants</div>
+      <div style={{ fontSize:12, color:"#64748b", marginBottom:10 }}>
+        Paste names one per line (or separated by commas), or type just a number like 25 to add that many unnamed participants.
+      </div>
+      <textarea aria-label="Participant names" value={text} onChange={e => setText(e.target.value)} rows={6}
+        placeholder={"Jane Doe\nJohn Smith\n…  or  25"}
+        style={{ width:"100%", boxSizing:"border-box", border:"1px solid #cbd5e1", borderRadius:8, padding:10, fontSize:13, fontFamily:"inherit" }}/>
+      <div style={{ display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", marginTop:10 }}>
+        <label style={{ fontSize:12, color:"#334155" }}>Assign to{" "}
+          <select aria-label="Assign to" value={target} onChange={e => setTarget(e.target.value)}
+            style={{ border:"1px solid #cbd5e1", borderRadius:6, padding:"5px 8px", fontSize:12 }}>
+            <option value="spread">Spread evenly across coordinators</option>
+            {(config.coordinators ?? []).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </label>
+        <button disabled={!names.length}
+          onClick={() => { onUpdate(bulkAddParticipants(config, names, target)); setText(""); setOpen(false); }}
+          style={{ padding:"7px 16px", background: names.length ? "#0E6B78" : "#e2e8f0", color: names.length ? "#fff" : "#94a3b8", border:"none", borderRadius:6, fontSize:12, fontWeight:700, cursor: names.length ? "pointer" : "not-allowed" }}>
+          Add {names.length || ""} participant{names.length === 1 ? "" : "s"}
+        </button>
+        <button onClick={() => { setText(""); setOpen(false); }} style={{ padding:"7px 12px", background:"transparent", border:"1px solid #cbd5e1", borderRadius:6, fontSize:12, color:"#334155", cursor:"pointer" }}>Cancel</button>
+      </div>
+    </div>
+  );
+}
+
 function TSCParticipantsTab({ config, onUpdate, userRole }) {
   const allParticipants = (config.coordinators ?? []).flatMap(c =>
     (c.participants ?? []).map(p => ({ ...p, coordId: c.id, coordName: c.name }))
@@ -948,6 +1018,7 @@ function TSCParticipantsTab({ config, onUpdate, userRole }) {
           fontSize:12, fontWeight:700, ...M,
         }}
       >+ Add participant</button>}
+      {canEdit && !noCoords && <BulkAddParticipants config={config} onUpdate={onUpdate} startIndex={allParticipants.length + 1}/>}
     </div>
   );
 }
