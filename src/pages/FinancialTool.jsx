@@ -68,7 +68,7 @@ const calcTax = (ebitda, entityType, ownerRate) => {
    ▸ Normal Intense billing : $678.77/day regardless of group hrs
    ▸ Blended billing        : dHrs × IU_HR + gHrs × IG_HR per intense client
 ══════════════════════════════════════════════════════════ */
-function calcHome({ nHigh, nIntense, groupHrs, billingType, hhrsPerWeek = 0, graveyardSleepHrs = 0, sleepingGraves }, wage, rates = RATES_DEF, graveyardWage = null) {
+function calcHome({ nHigh, nIntense, groupHrs, billingType, hhrsPerWeek = 0, graveyardSleepHrs = 0, sleepingGraves, blendedMode, u2UnitsPerWeek = 0, u3UnitsPerWeek = 0 }, wage, rates = RATES_DEF, graveyardWage = null) {
   const IU_HR  = rates.iuUnit * 4;   // $28.28/hr
   const IG_HR  = rates.igUnit * 4;   // $14.44/hr
   const sleepWage = (graveyardWage != null && graveyardWage > 0) ? graveyardWage : wage;
@@ -78,6 +78,12 @@ function calcHome({ nHigh, nIntense, groupHrs, billingType, hhrsPerWeek = 0, gra
   const canGroup  = nIntense > 0 && total >= 2;
   const gHrs      = canGroup ? Math.max(0, Math.min(groupHrs, 20)) : 0;
   const dHrs      = 24 - gHrs;
+  // Blended intense by weekly authorized units (U2 individual / U3 group, 15-min units per client).
+  // Converted to an average day; intense 1:1 staff only work the authorized individual hours.
+  const weeklyUnits = billingType === "blended" && blendedMode === "weekly";
+  const u2DayHrs = weeklyUnits ? (u2UnitsPerWeek / 4) / 7 : 0;
+  const u3DayHrs = weeklyUnits ? (u3UnitsPerWeek / 4) / 7 : 0;
+  const intIndHrs = weeklyUnits ? Math.min(dHrs, u2DayHrs) : dHrs;
 
   // ── Graveyard sleep hours apply to ALL home types ────────────────────────
   // A home only pays the lower graveyard/sleeping wage if it is flagged as a
@@ -99,17 +105,19 @@ function calcHome({ nHigh, nIntense, groupHrs, billingType, hhrsPerWeek = 0, gra
   if (nIntense === 0) {
     laborHrs = 24;
   } else if (total === 1) {
-    laborHrs = 24;
+    laborHrs = weeklyUnits ? Math.min(24, u2DayHrs + u3DayHrs) : 24;
   } else {
     const highDayStaff = nHigh > 0 ? Math.ceil(nHigh / 2) : 0;
-    laborHrs = gHrs + dHrs * (highDayStaff + nIntense);
+    laborHrs = gHrs + dHrs * highDayStaff + intIndHrs * nIntense;
   }
 
   // ── Revenue ───────────────────────────────────────────────────────────────
   const highRev    = nHigh * rates.highDaily;
   const intenseRev = billingType === "normal"
     ? nIntense * rates.intenseDaily
-    : nIntense * (dHrs * IU_HR + gHrs * IG_HR);
+    : weeklyUnits
+      ? nIntense * (u2UnitsPerWeek * rates.iuUnit + u3UnitsPerWeek * rates.igUnit) / 7
+      : nIntense * (dHrs * IU_HR + gHrs * IG_HR);
 
   // ── Labor cost with graveyard sleep wage ─────────────────────────────────
   let laborCost;
@@ -120,13 +128,14 @@ function calcHome({ nHigh, nIntense, groupHrs, billingType, hhrsPerWeek = 0, gra
     const highDayStaff = nHigh > 0 ? Math.ceil(nHigh / 2) : 0;
     const nightCost = awakeNightHrs * wage + groupSleepHrs * sleepWage;
     const spill     = highDayStaff > 0 ? spillSleepHrs : 0;
-    const dayCost   = dHrs * (highDayStaff + nIntense) * wage - spill * (wage - sleepWage);
+    const dayCost   = (dHrs * highDayStaff + intIndHrs * nIntense) * wage - spill * (wage - sleepWage);
     laborCost = nightCost + dayCost;
   } else {
     // All-high or single-client: 1 staff covers all hours
     // sleepHrs at sleepWage, remaining at regular wage
-    const awakeHrs = 24 - sleepHrs;
-    laborCost = sleepHrs * sleepWage + awakeHrs * wage;
+    const coverHrs = laborHrs;
+    const sHrs = Math.min(sleepHrs, coverHrs);
+    laborCost = sHrs * sleepWage + (coverHrs - sHrs) * wage;
   }
 
 
@@ -1345,6 +1354,26 @@ function HomeMixEditor({ homes, onUpdate, onAdd, onRemove, wage, setWage, rates 
                   { value:"normal",  label:showDollars ? `Normal (Daily $${rates.intenseDaily.toFixed(2)})` : "Normal (Daily Rate)", color:"#0E6B78" },
                   { value:"blended", label:"Blended (Unit Billing)",  color:"#0E6B78" },
                 ]}/>
+                {sel.billingType === "blended" && (
+                  <div style={{ marginTop:10, background:"#f0f6ff", borderRadius:9, border:"1px solid #c8d4e4", padding:"10px 14px" }}>
+                    <SL>Blended Hours Basis</SL>
+                    <Toggle value={sel.blendedMode === "weekly" ? "weekly" : "24hr"} onChange={v=>onUpdate(sel.id,"blendedMode",v)} options={[
+                      { value:"24hr",   label:"Assume 24 hrs/day", color:"#0E6B78" },
+                      { value:"weekly", label:"Weekly units by code", color:"#0E6B78" },
+                    ]} small/>
+                    {sel.blendedMode === "weekly" ? (<div style={{ marginTop:8, display:"flex", flexDirection:"column", gap:8 }}>
+                      <Slider typeable label="U2 Individual — 15-min units/week per intense client" value={sel.u2UnitsPerWeek||0} min={0} max={672} step={1}
+                        onChange={v=>onUpdate(sel.id,"u2UnitsPerWeek",Math.round(v))} color="#00a37a" format={v=>`${v} units (${(v/4).toFixed(1)} hrs)`}/>
+                      <Slider typeable label="U3 Group — 15-min units/week per intense client" value={sel.u3UnitsPerWeek||0} min={0} max={672} step={1}
+                        onChange={v=>onUpdate(sel.id,"u3UnitsPerWeek",Math.round(v))} color="#f59e0b" format={v=>`${v} units (${(v/4).toFixed(1)} hrs)`}/>
+                      <div style={{ fontSize:9, color:"#475569", ...M }}>
+                        {(((sel.u2UnitsPerWeek||0)+(sel.u3UnitsPerWeek||0))/4).toFixed(1)} of 168 hrs/week · annual: {((sel.u2UnitsPerWeek||0)*52).toLocaleString()} U2 + {((sel.u3UnitsPerWeek||0)*52).toLocaleString()} U3 units · 1:1 intense staff paid only for U2 hours
+                      </div>
+                    </div>) : (
+                      <div style={{ fontSize:9, color:"#475569", marginTop:6, ...M }}>Bills every hour of the day: night group hours at U3, the rest at U2.</div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 
@@ -3755,3 +3784,4 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
     </>
   );
 }
+export { calcHome };
