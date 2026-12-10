@@ -164,7 +164,8 @@ function maxSleepFor({ nHigh = 0, nIntense = 0, groupHrs = 0 }) {
 /* ══════════════════════════════════════════════════════════
    ID FACTORY & DEFAULTS
 ══════════════════════════════════════════════════════════ */
-let _uid = 400;
+// Unique across reloads so new items never reuse an id already saved.
+let _uid = Date.now() * 1000;
 const uid = () => ++_uid;
 
 const mkHome = (label, nHigh, nIntense, groupHrs, billingType) =>
@@ -3264,6 +3265,17 @@ export default function App({ initialConfig, onSave, userRole, userEmail, onSign
   // Hourly handlers
   const updateHourly = (id, f, v) => setHourlyPx(p => p.map(h => h.id === id ? { ...h, [f]: v } : h));
   const addHourly    = ()         => setHourlyPx(p => [...p, mkHourly(`Client ${p.length + 1}`)]);
+  // Repair saved data where two clients share an id (caused by an old id counter reset).
+  useEffect(() => {
+    const seen = new Set();
+    if (hourlyPx.some(p => seen.size === seen.add(p.id).size)) {
+      const used = new Set();
+      setHourlyPx(list => list.map(p => {
+        if (used.has(p.id)) { const np = { ...p, id: uid() }; used.add(np.id); return np; }
+        used.add(p.id); return p;
+      }));
+    }
+  }, [hourlyPx]);
   const removeHourly = id         => setHourlyPx(p => p.filter(h => h.id !== id));
 
   // Save (Track A: hand the v2 blob to onSave verbatim; Track B handles the schema split)
